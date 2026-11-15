@@ -4,6 +4,7 @@
 
 Adhyayan is an AI-powered study companion for Class 10 NCERT Science and Mathematics. It provides chapter-focused conversations grounded in textbook material, helping students explore concepts through natural language questions.
 
+**Try it live:** https://adhyayan-deviantecho.vercel.app/
 > **Note:** This is an independent student project and is not affiliated with NCERT.
 
 ---
@@ -270,8 +271,8 @@ Adhyayan/
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/deviantecho/ncert-rag-chatbot.git
-cd ncert-rag-chatbot
+git clone https://github.com/deviantecho/adhyayan.git
+cd adhyayan
 ```
 
 ### 2. Backend Setup
