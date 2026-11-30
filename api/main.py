@@ -28,7 +28,7 @@ class ChatRequest(BaseModel):
     message: str = Field(..., description="User's question")
     chat_history: List[Message] = Field(default=[], description="Previous conversation messages")
     subject_filter: str = Field(default="All Subjects", description="Subject filter: 'All Subjects', 'Science', or 'Mathematics'")
-    stream: bool = Field(default=False, description="Enable streaming response (currently returns complete answer)")
+    stream: bool = Field(default=False, description="Enable incremental SSE answer events")
 
 class RetrievalDetail(BaseModel):
     rank: int
@@ -93,10 +93,11 @@ async def health_check():
     }
 
 @app.post("/api/chat")
-async def chat(request: ChatRequest):
+def chat(request: ChatRequest):
     """
     Process a chat message through the RAG engine.
-    Uses the existing ask_question() function from scripts/rag_engine.py
+    FastAPI runs this synchronous route in its bounded worker pool. The provider
+    and ONNX calls are blocking and must never occupy the async event loop.
     """
 
     if not all([llm_provider, index, chunks]):
@@ -114,7 +115,10 @@ async def chat(request: ChatRequest):
 
         # If streaming is requested, use true LLM provider streaming
         if request.stream:
-            async def generate_stream():
+            def generate_stream():
+                # StreamingResponse advances synchronous iterators in the worker
+                # pool, including the blocking work before each yielded event.
+                terminal_seen = False
                 try:
                     # Call streaming RAG engine - Phase 3.16O with explicit termination
                     for event in ask_question_stream(
@@ -123,10 +127,11 @@ async def chat(request: ChatRequest):
                         request.subject_filter
                     ):
                         yield f"data: {json.dumps(event)}\n\n"
-
-                    # CRITICAL: If no done event was emitted, emit one now
-                    # This ensures the stream ALWAYS terminates explicitly
-                    # (The RAG engine should emit done, but this is a safety net)
+                        if event.get("type") in {"done", "error"}:
+                            terminal_seen = True
+                            break
+                    if not terminal_seen:
+                        yield f"data: {json.dumps({'type': 'error', 'error': 'Stream ended without a terminal event.'})}\n\n"
 
                 except Exception as e:
                     # CRITICAL: Emit explicit error event with terminal state
@@ -144,8 +149,6 @@ async def chat(request: ChatRequest):
                     "Cache-Control": "no-cache",
                     "Connection": "keep-alive",
                     "X-Accel-Buffering": "no",
-                    # Add timeout header for long-running streams
-                    "X-Stream-Timeout": "300"
                 }
             )
 

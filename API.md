@@ -305,3 +305,21 @@ Required packages (already in requirements.txt):
 - Startup takes ~5-10 seconds to load the embedding model
 - Resources are kept in memory for fast inference
 - Same RAG logic as Streamlit app - single source of truth
+# Runtime scheduling and provider budgets
+
+Chat handling runs in FastAPI's worker pool. StreamingResponse advances the
+synchronous provider iterator through Starlette's worker pool, so blocking
+embedding/provider work does not run on the async event loop. This pool is
+bounded by the installed framework; this is not an unlimited concurrency claim.
+
+`LLM_TIMEOUT_SECONDS` (default 30) and `LLM_MAX_RETRIES` (default 1) configure
+provider SDK I/O behavior. Retries, query rewriting, and a continuing stream
+can make an entire conversation request last longer than one timeout interval.
+These settings do not implement a hard end-to-end stream deadline, and client
+disconnects cannot instantly cancel an already running synchronous SDK call.
+
+Streaming must end with a `done` or `error` event. If a generator unexpectedly
+finishes without either, the API emits an explicit error rather than pretending
+completion. Non-streaming generation exceptions return HTTP 500, not HTTP 200
+with an error string in the answer. No application authentication or production
+load guarantee is implied by these changes.

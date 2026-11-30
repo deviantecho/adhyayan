@@ -4,7 +4,9 @@ Gemini LLM provider implementation.
 
 from typing import Iterator
 from google import genai
+from google.genai import types
 from .provider import LLMProvider
+from .settings import request_budget
 
 
 class GeminiProvider(LLMProvider):
@@ -23,7 +25,9 @@ class GeminiProvider(LLMProvider):
             api_key: Gemini API key
             model: Model identifier (default: gemini-2.5-flash)
         """
-        self.client = genai.Client(api_key=api_key)
+        timeout,retries = request_budget()
+        self.client = genai.Client(api_key=api_key, http_options=types.HttpOptions(
+            timeout=max(1,int(timeout*1000)), retry_options=types.HttpRetryOptions(attempts=retries+1)))
         self.model = model
 
     def generate(self, prompt: str) -> str:

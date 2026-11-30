@@ -1,0 +1,96 @@
+{
+  "summary": {
+    "dense": {
+      "n": 54,
+      "hits_at_1": 37,
+      "hits_at_5": 51,
+      "mrr_at_5": 0.7842592592592593,
+      "ood_rejected": 11,
+      "ood_n": 12,
+      "ranking_ms": {
+        "n": 54,
+        "p50": 1.4400500222109258,
+        "p95": 12.564660020871083,
+        "max": 18.7080999603495
+      }
+    },
+    "hybrid": {
+      "n": 54,
+      "hits_at_1": 36,
+      "hits_at_5": 50,
+      "mrr_at_5": 0.778395061728395,
+      "ood_rejected": 11,
+      "ood_n": 12,
+      "ranking_ms": {
+        "n": 54,
+        "p50": 7.885750033892691,
+        "p95": 43.21795995929276,
+        "max": 225.40659992955625
+      }
+    },
+    "dense_rerank": {
+      "n": 54,
+      "hits_at_1": 36,
+      "hits_at_5": 50,
+      "mrr_at_5": 0.7901234567901234,
+      "ood_rejected": 11,
+      "ood_n": 12,
+      "ranking_ms": {
+        "n": 54,
+        "p50": 1440.0864499621093,
+        "p95": 3816.1935500160316,
+        "max": 32079.322599922307
+      }
+    },
+    "hybrid_rerank": {
+      "n": 54,
+      "hits_at_1": 35,
+      "hits_at_5": 50,
+      "mrr_at_5": 0.7808641975308641,
+      "ood_rejected": 11,
+      "ood_n": 12,
+      "ranking_ms": {
+        "n": 54,
+        "p50": 1288.7092999881133,
+        "p95": 3296.0748799785497,
+        "max": 3411.1317999195307
+      }
+    }
+  },
+  "provenance": "AI-authored corpus-informed development diagnostic; not held out or human validated",
+  "config": {
+    "dense_candidates": 30,
+    "lexical_candidates": 30,
+    "rrf_constant": 60,
+    "rerank_candidates": 20,
+    "output_k": 5,
+    "threshold": 0.35,
+    "reranker": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "reranker_threads": 4,
+    "timings_exclude_embedding": true
+  },
+  "manifest": {
+    "created_utc": "2026-11-30T04:55:44.727330+00:00",
+    "git_commit": "ab484dec1fdabab0b6a167be2f24e38f46036e9b",
+    "git_dirty": true,
+    "source_sha256": {
+      "scripts/hybrid_retrieval.py": "befac7470c8e261e257c331129d5d2d4e61e90aaa30f6c50b197904999682a4f",
+      "scripts/retrieval.py": "0dc88865ac6503e7aa3ed23c1c2f58c62fd2b7a9d934b4f85f1a33cfbc37ff3a",
+      "data/runtime_metadata.json": "9b19d626e3f1c4d7f28f7d5e9610c7275811d7dc7a5740e89a3a9d0180568ded",
+      "data/faiss_index.bin": "c401e7b8006230a7d81d8c64e62d97b55418be17d4375d078ca0fba03de67514",
+      "evaluation/retrieval_experiment.py": "fe03d2a87ef4a96373a6be98f57071553fd9762fd732d2e7b5199bfbb8b500cb",
+      "evaluation/questions.json": "7f997cc8484087a644260349f3d5951db68d993ab12742382f9764405da065a7"
+    },
+    "python": "3.14.5",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 20,
+    "packages": {
+      "numpy": "2.5.3",
+      "faiss-cpu": "1.15.1",
+      "fastembed": "0.8.1",
+      "onnxruntime": "1.30.0",
+      "tokenizers": "0.23.2"
+    }
+  }
+}

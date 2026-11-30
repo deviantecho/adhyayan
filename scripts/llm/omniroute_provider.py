@@ -7,6 +7,7 @@ Uses OpenAI-compatible API for local model access.
 from typing import Iterator
 from openai import OpenAI
 from .provider import LLMProvider
+from .settings import request_budget
 
 
 class OmniRouteProvider(LLMProvider):
@@ -31,9 +32,12 @@ class OmniRouteProvider(LLMProvider):
             api_key: API key (optional for local OmniRoute)
             model: Model identifier configured in OmniRoute
         """
+        timeout,retries = request_budget()
         self.client = OpenAI(
             base_url=base_url,
-            api_key=api_key or "not-needed"
+            api_key=api_key or "not-needed",
+            timeout=timeout,
+            max_retries=retries,
         )
         self.model = model
 

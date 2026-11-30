@@ -45,7 +45,7 @@ Text Extraction & Cleaning
     ↓
 Section-Aware Chunking
     ↓
-Embeddings (Sentence Transformers)
+Embeddings (MiniLM; FastEmbed/ONNX at runtime)
     ↓
 FAISS Vector Index
     ↓
@@ -63,7 +63,7 @@ The system follows a Retrieval-Augmented Generation (RAG) architecture:
 1. **Knowledge Base Creation**: NCERT textbooks are processed into searchable chunks with preserved section context
 2. **Semantic Search**: Questions are converted to embeddings and matched against the knowledge base using FAISS
 3. **Context Grounding**: Only retrieved NCERT content is supplied to the language model
-4. **Answer Generation**: Gemini generates responses strictly based on the retrieved context
+4. **Answer Generation**: Gemini is prompted to use the retrieved context; faithfulness still requires evaluation
 5. **Source Attribution**: Responses include chapter and section references
 
 ---
@@ -72,8 +72,8 @@ The system follows a Retrieval-Augmented Generation (RAG) architecture:
 
 - **Class**: 10
 - **Subjects**: Science, Mathematics  
-- **Chapters**: 28 total (13 Science, 15 Mathematics)
-- **Knowledge Chunks**: 785
+- **Chapters**: 27 textbook chapters (13 Science, 14 Mathematics)
+- **Knowledge Chunks**: 785 indexed vectors (783 textbook chunks and 2 preliminary-page chunks; preliminary pages are excluded from retrieval)
 - **Embedding Model**: all-MiniLM-L6-v2 (384 dimensions)
 
 ### Science Chapters
@@ -82,10 +82,10 @@ The system follows a Retrieval-Augmented Generation (RAG) architecture:
 2. Acids, Bases and Salts
 3. Metals and Non-metals
 4. Carbon and Its Compounds
-5. Periodic Classification of Elements
-6. Life Processes
+5. Life Processes
+6. Control and Coordination
 7. How Do Organisms Reproduce?
-8. Heredity and Evolution
+8. Heredity
 9. Light: Reflection and Refraction
 10. The Human Eye and the Colourful World
 11. Electricity
@@ -104,11 +104,10 @@ The system follows a Retrieval-Augmented Generation (RAG) architecture:
 8. Introduction to Trigonometry
 9. Some Applications of Trigonometry
 10. Circles
-11. Constructions
-12. Areas Related to Circles
-13. Surface Areas and Volumes
-14. Statistics
-15. Probability
+11. Areas Related to Circles
+12. Surface Areas and Volumes
+13. Statistics
+14. Probability
 
 ---
 
@@ -119,7 +118,7 @@ The system follows a Retrieval-Augmented Generation (RAG) architecture:
 - **Suggested Questions**: Get started with curated questions for each chapter
 - **Conversational Context**: Follow-up questions understand the conversation flow
 - **Structured Answers**: Responses include Key Idea blocks, Examples, and formatted equations
-- **Source Attribution**: Every answer cites the specific chapter and section used
+- **Source Attribution**: Generated answers attach retrieved chapter and section references; refusals may have no sources. Attachment alone does not prove factual support
 
 ### Technical Implementation
 - **Subject Filtering**: Search within Science or Mathematics specifically
@@ -140,7 +139,7 @@ FastAPI Backend (Port 8000)
     ↓
 scripts/rag_engine.py
     ↓
-FAISS + Sentence Transformers + Gemini API
+FAISS + FastEmbed/ONNX + configured LLM provider
 ```
 
 **Frontend** (Next.js 16.3.5)
@@ -156,7 +155,7 @@ FAISS + Sentence Transformers + Gemini API
 
 **RAG Engine** (Python)
 - FAISS vector database
-- Sentence Transformers for embeddings
+- FastEmbed/ONNX Runtime for query embeddings (Sentence Transformers used by the offline index-building scripts)
 - Google Gemini 2.5 Flash for generation
 - Conversation history management
 
@@ -166,7 +165,7 @@ FAISS + Sentence Transformers + Gemini API
 
 **AI & ML**
 - Google Gemini 2.5 Flash
-- Sentence Transformers (all-MiniLM-L6-v2)
+- MiniLM embeddings (FastEmbed/ONNX at runtime; Sentence Transformers for offline ingestion)
 - FAISS (vector search)
 
 **Backend**
@@ -303,6 +302,7 @@ pip install -r requirements.txt
 Create a `.env` file in the root directory:
 
 ```env
+LLM_PROVIDER=gemini
 GEMINI_API_KEY=your_api_key_here
 ```
 
@@ -384,12 +384,38 @@ curl -X POST http://127.0.0.1:8000/api/chat \
 
 ---
 
+## Evaluation and measured evidence
+
+Subsequent backend optimizations remove blocking work from the async event
+loop and load compact, index-validated runtime metadata. See
+[optimization results and resume wording](evaluation/OPTIMIZATION_RESULTS.md)
+for paired measurements against the preserved original code, including the
+limits of the simulated-provider load test. The production retriever remains
+dense: the tested hybrid/reranking alternatives did not pass the quality gate.
+
+A reproducible local benchmark, frozen diagnostic questions, per-question results,
+client-side streaming recorder and human-review scorer are now available in
+[evaluation/README.md](evaluation/README.md). See the
+[resume audit and interview guide](evaluation/RESUME_EVIDENCE.md).
+
+The 2026-11-30 run found the reference section in the top five for **51/54
+questions (94.4%)**, compared with **48/54 (88.9%)** for a fixed BM25 baseline.
+These are AI-authored, corpus-informed development questions, not independently
+validated answer accuracy. Subject filtering gave no measured improvement on
+this set. Across 330 warm local query attempts, FAISS p95 was **3.70 ms** and
+embedding-plus-retrieval p95 was **167.85 ms**; one FAISS sample took **23.85 ms**.
+These timings exclude LLM generation, HTTP and browser rendering.
+
+The retrieval gate rejected **11/12** OOD probes. This is not a measurement of
+hallucination reduction. No evidence supports the old 32% relevance uplift,
+95% hallucination reduction or sub-450 ms Gemini first-token claims.
+
 ## Future Work
 
-The next phase will focus on **RAG evaluation and improvement**:
+The next phase will strengthen evaluation with independent held-out questions:
 
 ### Planned Experiments
-- **Retrieval Strategy Comparison**: Dense vs. sparse vs. hybrid search
+- **Retrieval Strategy Comparison**: Extend the measured dense/BM25 baselines with hybrid search
 - **Reranking**: Cross-encoder models to improve context selection
 - **Query Rewriting Evaluation**: Measure impact on retrieval quality
 - **Retrieval Metrics**: Recall@K, MRR, NDCG
