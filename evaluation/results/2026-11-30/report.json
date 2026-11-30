@@ -1,0 +1,459 @@
+{
+  "manifest": {
+    "created_utc": "2026-11-30T04:21:47.170452+00:00",
+    "git_commit": "ab484dec1fdabab0b6a167be2f24e38f46036e9b",
+    "git_dirty": true,
+    "source_sha256": {
+      "data/faiss_index.bin": "c401e7b8006230a7d81d8c64e62d97b55418be17d4375d078ca0fba03de67514",
+      "data/chunk_metadata.json": "5234c7bad726c7814e5b826d9337461d13b35c309a12a35d6107a56940989da6",
+      "scripts/retrieval.py": "0dc88865ac6503e7aa3ed23c1c2f58c62fd2b7a9d934b4f85f1a33cfbc37ff3a",
+      "scripts/rag_engine.py": "c49aa35e91b6bc72e397a1eb6b96ba2dc6f50af57b6d8031bf93f93a8716ec02",
+      "evaluation/benchmark.py": "fc539a48316a90f057d9b524d4bbb8e5c39c76cec1b4a9d2d7de948c48c65026",
+      "evaluation/questions.json": "7f997cc8484087a644260349f3d5951db68d993ab12742382f9764405da065a7"
+    },
+    "python": "3.14.5",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 20,
+    "packages": {
+      "numpy": "2.5.3",
+      "faiss-cpu": "1.15.1",
+      "fastembed": "0.8.1",
+      "onnxruntime": "1.30.0",
+      "tokenizers": "0.23.2"
+    }
+  },
+  "dataset_provenance": "AI-authored corpus-informed development diagnostic; not held out or human validated",
+  "questions_sha256": "7f997cc8484087a644260349f3d5951db68d993ab12742382f9764405da065a7",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_files_sha256": {
+    "models--qdrant--all-MiniLM-L6-v2-onnx/files_metadata.json": "c4bed14dd7e4fadd7a8145467f57bb65e0619ace25f27577257fb506cfebae99",
+    "models--qdrant--all-MiniLM-L6-v2-onnx/trees/d13954661f83248295ba75c1ed411eef3b7b936e.json": "f0b22b29b7787927dfc24d4d0c9e5788930e3253ec4234c4ae559b8cda1e6e9b",
+    "models--qdrant--all-MiniLM-L6-v2-onnx/snapshots/d13954661f83248295ba75c1ed411eef3b7b936e/config.json": "1b4d8e2a3988377ed8b519a31d8d31025a25f1c5f8606998e8014111438efcd7",
+    "models--qdrant--all-MiniLM-L6-v2-onnx/snapshots/d13954661f83248295ba75c1ed411eef3b7b936e/model.onnx": "bbd7b466f6d58e646fdc2bd5fd67b2f5e93c0b687011bd4548c420f7bd46f0c5",
+    "models--qdrant--all-MiniLM-L6-v2-onnx/snapshots/d13954661f83248295ba75c1ed411eef3b7b936e/special_tokens_map.json": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+    "models--qdrant--all-MiniLM-L6-v2-onnx/snapshots/d13954661f83248295ba75c1ed411eef3b7b936e/tokenizer.json": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c",
+    "models--qdrant--all-MiniLM-L6-v2-onnx/snapshots/d13954661f83248295ba75c1ed411eef3b7b936e/tokenizer_config.json": "abda01c8c14c5151ae498aceb30db406d6b91242c394fd88d3b6fd5a63a101e6"
+  },
+  "config": {
+    "k": 5,
+    "threshold": 0.35,
+    "repeats": 5,
+    "concurrency": 1,
+    "warmed": true,
+    "quality_queries_not_multiplied_by_repeats": true
+  },
+  "corpus": {
+    "index_vectors": 785,
+    "dimensions": 384,
+    "index_type": "IndexFlatIP",
+    "index_bytes": 1205805,
+    "metadata_rows": 785,
+    "subjects": {
+      "mathematics": 337,
+      "science": 448
+    },
+    "textbook_chapters": 27,
+    "chapters": [
+      [
+        "mathematics",
+        "chapter1"
+      ],
+      [
+        "mathematics",
+        "chapter10"
+      ],
+      [
+        "mathematics",
+        "chapter11"
+      ],
+      [
+        "mathematics",
+        "chapter12"
+      ],
+      [
+        "mathematics",
+        "chapter13"
+      ],
+      [
+        "mathematics",
+        "chapter14"
+      ],
+      [
+        "mathematics",
+        "chapter2"
+      ],
+      [
+        "mathematics",
+        "chapter3"
+      ],
+      [
+        "mathematics",
+        "chapter4"
+      ],
+      [
+        "mathematics",
+        "chapter5"
+      ],
+      [
+        "mathematics",
+        "chapter6"
+      ],
+      [
+        "mathematics",
+        "chapter7"
+      ],
+      [
+        "mathematics",
+        "chapter8"
+      ],
+      [
+        "mathematics",
+        "chapter9"
+      ],
+      [
+        "science",
+        "chapter1"
+      ],
+      [
+        "science",
+        "chapter10"
+      ],
+      [
+        "science",
+        "chapter11"
+      ],
+      [
+        "science",
+        "chapter12"
+      ],
+      [
+        "science",
+        "chapter13"
+      ],
+      [
+        "science",
+        "chapter2"
+      ],
+      [
+        "science",
+        "chapter3"
+      ],
+      [
+        "science",
+        "chapter4"
+      ],
+      [
+        "science",
+        "chapter5"
+      ],
+      [
+        "science",
+        "chapter6"
+      ],
+      [
+        "science",
+        "chapter7"
+      ],
+      [
+        "science",
+        "chapter8"
+      ],
+      [
+        "science",
+        "chapter9"
+      ]
+    ],
+    "nonchapter_chunks": 2,
+    "chunks_with_replacement_character": 0,
+    "vector_metadata_max_absolute_error": 0.0,
+    "unit_norm_max_error": 1.1920928955078125e-07,
+    "pdf_files": 33,
+    "pdf_pages": 508,
+    "pdfs": [
+      {
+        "path": "data/pdfs/mathematics/answer_key.pdf",
+        "pages": 13,
+        "sha256": "02dadcf156d050b2dfa97de75be35ca4b5649f88d8f096c7bf45941337e81968"
+      },
+      {
+        "path": "data/pdfs/mathematics/appendix1.pdf",
+        "pages": 21,
+        "sha256": "aef72199e2c1f2386208351003fc1a5dae1ad71b2b584f004ca2a9b2214a5cf4"
+      },
+      {
+        "path": "data/pdfs/mathematics/appendix2.pdf",
+        "pages": 11,
+        "sha256": "d72497120582d1ee328965e67dba27c9adcd7daa9502557263ea31eb9bd6f5d2"
+      },
+      {
+        "path": "data/pdfs/mathematics/chapter1.pdf",
+        "pages": 9,
+        "sha256": "bd6466e8e7d437af89d7e640ff8381e68b57f91bf56cd4ce345ca031091d748f"
+      },
+      {
+        "path": "data/pdfs/mathematics/chapter10.pdf",
+        "pages": 10,
+        "sha256": "aef0ee7e58d4ec4dc043e943843da7981b4b782483b7b8b8bcdd08657bad1ae3"
+      },
+      {
+        "path": "data/pdfs/mathematics/chapter11.pdf",
+        "pages": 7,
+        "sha256": "1c73d7750139b63e98acf3682a7cae1a9bd163ed40d8e90e2199ab72e99c73b1"
+      },
+      {
+        "path": "data/pdfs/mathematics/chapter12.pdf",
+        "pages": 10,
+        "sha256": "5108400be07a99d6df322df607b90d51ba841f8a060276d05f9e75accc2b8be9"
+      },
+      {
+        "path": "data/pdfs/mathematics/chapter13.pdf",
+        "pages": 31,
+        "sha256": "18815e1f62dfd05048e7539a2444007409b3d20b6dc62a57f69702f236511929"
+      },
+      {
+        "path": "data/pdfs/mathematics/chapter14.pdf",
+        "pages": 16,
+        "sha256": "d5f516dc7109fe926ae7388aac3f4b87a776e41098fc517baec0eec000528d11"
+      },
+      {
+        "path": "data/pdfs/mathematics/chapter2.pdf",
+        "pages": 14,
+        "sha256": "f040ca888111fc005d6c1ed4153bbaddaeb3d001272b7a952e2421bb3190250d"
+      },
+      {
+        "path": "data/pdfs/mathematics/chapter3.pdf",
+        "pages": 14,
+        "sha256": "d04ef69d830a97243be9bd1cab0aa82399056f0f4a621bb71bbe97ecd1dfa147"
+      },
+      {
+        "path": "data/pdfs/mathematics/chapter4.pdf",
+        "pages": 11,
+        "sha256": "9aca4b28ad57ae78a5e69ce67d19344c44b1390c5b8afd13db83b46ad54e8e9d"
+      },
+      {
+        "path": "data/pdfs/mathematics/chapter5.pdf",
+        "pages": 24,
+        "sha256": "1367857e5cd3206b1862655d17bf31778e6af768821d8dfc8c71d3ea0e19274c"
+      },
+      {
+        "path": "data/pdfs/mathematics/chapter6.pdf",
+        "pages": 26,
+        "sha256": "028a1243ccd005e952fca0f9c498be86cd526b74deb0bc6cd5147e15eef12f58"
+      },
+      {
+        "path": "data/pdfs/mathematics/chapter7.pdf",
+        "pages": 14,
+        "sha256": "ca7a4c2071221ddad13eca8c3bf2deba6be2f21b2a47b07f10443131bad53f04"
+      },
+      {
+        "path": "data/pdfs/mathematics/chapter8.pdf",
+        "pages": 20,
+        "sha256": "5a4033fd2ab3fbb245f783a3e2c24fb5c31a00ae7fa7b9a7212633d11e06d2ac"
+      },
+      {
+        "path": "data/pdfs/mathematics/chapter9.pdf",
+        "pages": 11,
+        "sha256": "89c6c125039bfb8c7708b6bc5a27321021de629d4a1608f7f94812a96698f63f"
+      },
+      {
+        "path": "data/pdfs/mathematics/prelims.pdf",
+        "pages": 14,
+        "sha256": "62867d1b27b42e110948ee1301446a15e89ed386e04bb5b29dc6e301fa679f94"
+      },
+      {
+        "path": "data/pdfs/science/answer_key.pdf",
+        "pages": 3,
+        "sha256": "360f3bc888a12de5e982e097febf6bd11cfa64a0015160aeb2bc05d16f6b4d17"
+      },
+      {
+        "path": "data/pdfs/science/chapter1.pdf",
+        "pages": 16,
+        "sha256": "9d58fa614b2d1064f4ef13423eaf85155b0efc5e74bdf3e8c5e6f15f1b742d36"
+      },
+      {
+        "path": "data/pdfs/science/chapter10.pdf",
+        "pages": 10,
+        "sha256": "c8ed49fa55eedeb9ee5d5fbfa6d02061adb94075e94a32ca9bd16f4caf67c423"
+      },
+      {
+        "path": "data/pdfs/science/chapter11.pdf",
+        "pages": 24,
+        "sha256": "640a680a24070d4add6d580d03d5377768ee5a6b4f89f9bfb66b350d457ab52f"
+      },
+      {
+        "path": "data/pdfs/science/chapter12.pdf",
+        "pages": 13,
+        "sha256": "ab82bae095324b3854eed3db8513d201e01477154df902b9dfc166be3dfd0a42"
+      },
+      {
+        "path": "data/pdfs/science/chapter13.pdf",
+        "pages": 10,
+        "sha256": "3f61f0574e60bb8fc41feb3cc13f818621d9c17a5d5f51634154a5de35918b2d"
+      },
+      {
+        "path": "data/pdfs/science/chapter2.pdf",
+        "pages": 20,
+        "sha256": "8ce001e9cd1ab5f842064d1f332d4a64e010c37d5e5e29664bacd9da526f7340"
+      },
+      {
+        "path": "data/pdfs/science/chapter3.pdf",
+        "pages": 21,
+        "sha256": "cda8ac2d0dfd62366bc8949b901df3f28128137b7e0971968f7568dccb715117"
+      },
+      {
+        "path": "data/pdfs/science/chapter4.pdf",
+        "pages": 21,
+        "sha256": "efbb053ea8cedf29bc6891834613fdbcc17772e369f6b35405f3bb4701c41abe"
+      },
+      {
+        "path": "data/pdfs/science/chapter5.pdf",
+        "pages": 21,
+        "sha256": "685ec7228afeb79d7bc9b989648e381e5eb4b5a6d290d6a13374489c9284054f"
+      },
+      {
+        "path": "data/pdfs/science/chapter6.pdf",
+        "pages": 13,
+        "sha256": "bf4ddfa158e117a71a32b2f19c8fcd87140ef325e8672faad5d4a599d36ea913"
+      },
+      {
+        "path": "data/pdfs/science/chapter7.pdf",
+        "pages": 15,
+        "sha256": "575cb5a50b488a46715e500d4cbeaf3b687bf01f9da7989c928d35f1a3a88ec0"
+      },
+      {
+        "path": "data/pdfs/science/chapter8.pdf",
+        "pages": 6,
+        "sha256": "b0357c0bcc860190c9d3dccc7c91ee31a65012442e795be5bc00cd9f621bff5b"
+      },
+      {
+        "path": "data/pdfs/science/chapter9.pdf",
+        "pages": 27,
+        "sha256": "a647d66cd9dd9e767c1fea57baac3a7aeaf9cb7461f87dc3f619e6fee8947497"
+      },
+      {
+        "path": "data/pdfs/science/prelims.pdf",
+        "pages": 12,
+        "sha256": "cf2a2afb28bd01b4518dbd7e9517b8a9b4a85c989bf3a047cd96d1a8408fdcb0"
+      }
+    ]
+  },
+  "quality": {
+    "unfiltered": {
+      "n": 54,
+      "hits": 51,
+      "hit_at_5": 0.9444444444444444,
+      "mrr_at_5": 0.7842592592592593,
+      "hit_wilson_95": [
+        0.8489278568183386,
+        0.9809267315453091
+      ],
+      "in_domain_rejected": 0,
+      "out_of_domain_n": 12,
+      "out_of_domain_rejected": 11,
+      "by_subject": {
+        "Mathematics": {
+          "n": 28,
+          "hits": 27
+        },
+        "Science": {
+          "n": 26,
+          "hits": 24
+        }
+      }
+    },
+    "legacy": {
+      "n": 54,
+      "hits": 51,
+      "hit_at_5": 0.9444444444444444,
+      "mrr_at_5": 0.7842592592592593,
+      "hit_wilson_95": [
+        0.8489278568183386,
+        0.9809267315453091
+      ],
+      "in_domain_rejected": 0,
+      "out_of_domain_n": 12,
+      "out_of_domain_rejected": 11,
+      "by_subject": {
+        "Mathematics": {
+          "n": 28,
+          "hits": 27
+        },
+        "Science": {
+          "n": 26,
+          "hits": 24
+        }
+      }
+    },
+    "scoped": {
+      "n": 54,
+      "hits": 51,
+      "hit_at_5": 0.9444444444444444,
+      "mrr_at_5": 0.7842592592592593,
+      "hit_wilson_95": [
+        0.8489278568183386,
+        0.9809267315453091
+      ],
+      "in_domain_rejected": 0,
+      "out_of_domain_n": 12,
+      "out_of_domain_rejected": 11,
+      "by_subject": {
+        "Mathematics": {
+          "n": 28,
+          "hits": 27
+        },
+        "Science": {
+          "n": 26,
+          "hits": 24
+        }
+      }
+    },
+    "bm25": {
+      "n": 54,
+      "hits": 48,
+      "hit_at_5": 0.8888888888888888,
+      "mrr_at_5": 0.7253086419753086,
+      "hit_wilson_95": [
+        0.7780529897881872,
+        0.9480697750300044
+      ],
+      "in_domain_rejected": 0,
+      "out_of_domain_n": 0,
+      "out_of_domain_rejected": 0,
+      "by_subject": {
+        "Mathematics": {
+          "n": 28,
+          "hits": 25
+        },
+        "Science": {
+          "n": 26,
+          "hits": 23
+        }
+      }
+    }
+  },
+  "startup": {
+    "model_load_ms": 1676.880699931644,
+    "first_encode_ms": 28.57099997345358
+  },
+  "latency_ms": {
+    "embedding_ms": {
+      "n": 330,
+      "p50": 25.472900015302002,
+      "p95": 147.30158997117542,
+      "max": 227.83419990446419
+    },
+    "faiss_ms": {
+      "n": 330,
+      "p50": 0.35450002178549767,
+      "p95": 3.695100016193465,
+      "max": 23.847099975682795
+    },
+    "retrieval_ms": {
+      "n": 330,
+      "p50": 30.76594998128712,
+      "p95": 167.84904496162198,
+      "max": 238.17189992405474
+    }
+  }
+}

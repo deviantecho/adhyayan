@@ -1,0 +1,357 @@
+{
+  "version": 1,
+  "provenance": "AI-authored corpus-informed validation diagnostic, frozen before candidate runs; not independent human evaluation",
+  "cases": [
+    {
+      "id": "validation-01",
+      "kind": "in_domain",
+      "question": "When copper oxide is heated with hydrogen, which substance loses oxygen and which gains it?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter1",
+          "section": "1.2.5 Oxidation and Reduction"
+        }
+      ]
+    },
+    {
+      "id": "validation-02",
+      "kind": "in_domain",
+      "question": "Why can eating sugary food repeatedly damage tooth enamel?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter2",
+          "section": "2.3 Importance of pH in Everyday Life"
+        }
+      ]
+    },
+    {
+      "id": "validation-03",
+      "kind": "in_domain",
+      "question": "A salt cannot carry current as a solid but can when melted. What changes?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter3",
+          "section": "3.3.1 Properties of Ionic Compounds"
+        }
+      ]
+    },
+    {
+      "id": "validation-04",
+      "kind": "in_domain",
+      "question": "Why does washing with soap become difficult when water contains calcium salts?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter4",
+          "section": "4.5 SOAPS AND DETERGENTS"
+        }
+      ]
+    },
+    {
+      "id": "validation-05",
+      "kind": "in_domain",
+      "question": "How can water reach leaves high above the roots without a pumping heart?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter5",
+          "section": "5.4.2 Transportation in Plants"
+        }
+      ]
+    },
+    {
+      "id": "validation-06",
+      "kind": "in_domain",
+      "question": "Why might a person with too little insulin develop high blood sugar?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter6",
+          "section": "6.3 HORMONES IN ANIMALS"
+        }
+      ]
+    },
+    {
+      "id": "validation-07",
+      "kind": "in_domain",
+      "question": "Trace what happens after pollen reaches a flower's stigma until a seed develops.",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter7",
+          "section": "7.3.2 Sexual Reproduction in Flowering Plants"
+        }
+      ]
+    },
+    {
+      "id": "validation-08",
+      "kind": "in_domain",
+      "question": "Two tall pea plants produce some short offspring. How can that happen?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter8",
+          "section": "8.2.2 Rules for the Inheritance of Traits –––––"
+        }
+      ]
+    },
+    {
+      "id": "validation-09",
+      "kind": "in_domain",
+      "question": "An optician specifies a converging lens of focal length 25 cm. How do I express its power in dioptres?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter9",
+          "section": "9.3.8 Power of a Lens"
+        }
+      ]
+    },
+    {
+      "id": "validation-10",
+      "kind": "in_domain",
+      "question": "Why can we see the Sun briefly before it has actually crossed the horizon?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter10",
+          "section": "10.5 ATMOSPHERIC REFRACTION"
+        }
+      ]
+    },
+    {
+      "id": "validation-11",
+      "kind": "in_domain",
+      "question": "If a 2 ohm resistor and a 3 ohm resistor are connected end to end, what total resistance does the battery experience?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter11",
+          "section": "11.6.1 Resistors in Series"
+        }
+      ]
+    },
+    {
+      "id": "validation-12",
+      "kind": "in_domain",
+      "question": "How does a fuse protect household wiring when too many appliances draw current?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter12",
+          "section": "1.2 DOMESTIC ELECTRIC CIRCUITS"
+        }
+      ]
+    },
+    {
+      "id": "validation-13",
+      "kind": "in_domain",
+      "question": "Why should vegetable peels and plastic wrappers be handled differently after disposal?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter13",
+          "section": "13.2.2 Managing the Garbage we Produce"
+        }
+      ]
+    },
+    {
+      "id": "validation-14",
+      "kind": "in_domain",
+      "question": "Use prime factors to find the largest number that divides both 96 and 144.",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter1",
+          "section": "1.2 The Fundamental Theorem of Arithmetic"
+        }
+      ]
+    },
+    {
+      "id": "validation-15",
+      "kind": "in_domain",
+      "question": "Without solving x squared minus 7x plus 10 equals zero, find the sum and product of its roots.",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter2",
+          "section": "2.3 Relationship between Zeroes and Coefficients of a Polynomial"
+        }
+      ]
+    },
+    {
+      "id": "validation-16",
+      "kind": "in_domain",
+      "question": "Given y equals 2x plus 1 and x plus y equals 10, how can replacing y help find x?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter3",
+          "section": "3.3.1 Substitution Method : We shall explain the method of substitution by taking"
+        }
+      ]
+    },
+    {
+      "id": "validation-17",
+      "kind": "in_domain",
+      "question": "For x squared minus 6x plus 9 equals zero, how can I determine whether the two real solutions are distinct?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter4",
+          "section": "4.4 Nature of Roots"
+        }
+      ]
+    },
+    {
+      "id": "validation-18",
+      "kind": "in_domain",
+      "question": "A child saves 5 rupees in week one and 3 rupees more each following week. How can the total saved over 20 weeks be calculated?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter5",
+          "section": "5.4 Sum of First n Terms of an AP"
+        }
+      ]
+    },
+    {
+      "id": "validation-19",
+      "kind": "in_domain",
+      "question": "The sides of two triangles are 3,4,5 and 6,8,10. Which test proves that they have the same shape?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter6",
+          "section": "6.4 Criteria for Similarity of Triangles"
+        }
+      ]
+    },
+    {
+      "id": "validation-20",
+      "kind": "in_domain",
+      "question": "Which point divides the segment from (2,3) to (8,9) internally in the ratio 1:2?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter7",
+          "section": "7.3 Section Formula"
+        }
+      ]
+    },
+    {
+      "id": "validation-21",
+      "kind": "in_domain",
+      "question": "If sin A is 3/5 for an acute angle, how can cos A be found without measuring A?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter8",
+          "section": "8.4 Trigonometric Identities"
+        }
+      ]
+    },
+    {
+      "id": "validation-22",
+      "kind": "in_domain",
+      "question": "A kite string makes a 60 degree angle with level ground. How do its length and the angle determine the kite's height?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter9",
+          "section": "9.1 Heights and Distances"
+        }
+      ]
+    },
+    {
+      "id": "validation-23",
+      "kind": "in_domain",
+      "question": "Two tangents from P touch a circle at A and B. If PA is 7 cm, what is PB and why?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter10",
+          "section": "10.3 Number of Tangents from a Point on a Circle"
+        }
+      ]
+    },
+    {
+      "id": "validation-24",
+      "kind": "in_domain",
+      "question": "A 90 degree slice is removed from a circular sheet of radius 14 cm. How much area was removed?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter11",
+          "section": "11.1 Areas of Sector and Segment of a Circle"
+        }
+      ]
+    },
+    {
+      "id": "validation-25",
+      "kind": "in_domain",
+      "question": "A toy combines a cone of height 4 cm and a hemisphere, both of radius 3 cm. How should their volumes be combined?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter12",
+          "section": "12.3 Volume of a Combination of Solids"
+        }
+      ]
+    },
+    {
+      "id": "validation-26",
+      "kind": "in_domain",
+      "question": "In a grouped frequency table, which class and neighbouring frequencies determine the most common value?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter13",
+          "section": "13.3 Mode of Grouped Data"
+        }
+      ]
+    },
+    {
+      "id": "validation-27",
+      "kind": "in_domain",
+      "question": "A fair die is rolled once. What is the chance of getting a number greater than four?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter14",
+          "section": "14.1 Probability — A Theoretical Approach"
+        }
+      ]
+    }
+  ]
+}

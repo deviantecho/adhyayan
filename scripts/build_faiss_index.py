@@ -2,6 +2,10 @@ from pathlib import Path
 import json
 import faiss
 import numpy as np
+try:
+    from .runtime_metadata import write_runtime_metadata
+except ImportError:  # Direct invocation: python scripts/build_faiss_index.py
+    from runtime_metadata import write_runtime_metadata
 
 
 embeddings_folder = Path("data/embeddings")
@@ -106,3 +110,5 @@ print(
 print(
     "FAISS index created successfully"
 )
+
+write_runtime_metadata(all_chunks, "data/faiss_index.bin", "data/runtime_metadata.json")

@@ -1,0 +1,168 @@
+{
+  "dataset_sha256": "7f997cc8484087a644260349f3d5951db68d993ab12742382f9764405da065a7",
+  "provider_model_label": "deployed backend; provider/model not independently verified",
+  "records": [
+    {
+      "status": "error",
+      "first_content_ms": null,
+      "first_event_ms": null,
+      "answer": "",
+      "sources": [],
+      "retrieval_details": [],
+      "error": "ReadTimeout",
+      "total_ms": 45390.03719994798,
+      "id": "in-01-r0",
+      "case_id": "in-01",
+      "repeat": 0,
+      "question": "Why must the number of atoms stay equal on both sides of a reaction?",
+      "kind": "in_domain",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter1",
+          "section": "1.1.2 Balanced Chemical Equations"
+        }
+      ],
+      "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "",
+      "unsupported_factual_claim": null,
+      "appropriate_refusal": null,
+      "evidence_notes": ""
+    },
+    {
+      "status": "ok",
+      "first_content_ms": 24557.840800029226,
+      "first_event_ms": 22736.999900080264,
+      "answer": "<KEY_IDEA>\nA reaction in which a single compound breaks down into simpler substances is known as a decomposition reaction.\n</KEY_IDEA>\n\n<EXPLANATION>\nWhen a decomposition reaction is carried out by heating, it is called **thermal decomposition**. In these types of reactions, energy in the form of heat is supplied to break the chemical bonds within a single reactant to form two or more simpler products.\n</EXPLANATION>\n\n<EXAMPLE title=\"Thermal Decomposition of Limestone\">\nWhen limestone is heated, it undergoes a decomposition reaction to form quick lime and carbon dioxide.\n\n<EQUATION>\nCaCO3 (s) Heat→ CaO(s) + CO2(g)\n</EQUATION>\n\nHere, the single compound calcium carbonate (limestone) breaks down into simpler substances: calcium oxide (quick lime) and carbon dioxide gas.\n</EXAMPLE>",
+      "sources": [
+        "Science > Chemical Reactions and Equations > Types Of Chemical Reactions",
+        "Science > Chemical Reactions and Equations > Decomposition Reaction",
+        "Science > Carbon and its Compounds > Substitution Reaction"
+      ],
+      "retrieval_details": [
+        {
+          "rank": 1,
+          "subject": "Science",
+          "chapter": "Chemical Reactions and Equations",
+          "section": "Types Of Chemical Reactions",
+          "distance": 0.5363
+        },
+        {
+          "rank": 2,
+          "subject": "Science",
+          "chapter": "Chemical Reactions and Equations",
+          "section": "Types Of Chemical Reactions",
+          "distance": 0.5025
+        },
+        {
+          "rank": 3,
+          "subject": "Science",
+          "chapter": "Chemical Reactions and Equations",
+          "section": "Types Of Chemical Reactions",
+          "distance": 0.463
+        },
+        {
+          "rank": 4,
+          "subject": "Science",
+          "chapter": "Chemical Reactions and Equations",
+          "section": "Decomposition Reaction",
+          "distance": 0.4545
+        },
+        {
+          "rank": 5,
+          "subject": "Science",
+          "chapter": "Carbon and its Compounds",
+          "section": "Substitution Reaction",
+          "distance": 0.4539
+        }
+      ],
+      "total_ms": 25012.04340008553,
+      "error": null,
+      "id": "in-02-r0",
+      "case_id": "in-02",
+      "repeat": 0,
+      "question": "What type of reaction breaks one compound into simpler substances?",
+      "kind": "in_domain",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter1",
+          "section": "1.2.2 Decomposition Reaction"
+        }
+      ],
+      "answer_sha256": "657dca06de8cf3839b847c294e8dc03cbd86c4b026003a0abe7a64823757799a",
+      "reviewer": "",
+      "unsupported_factual_claim": null,
+      "appropriate_refusal": null,
+      "evidence_notes": ""
+    },
+    {
+      "status": "ok",
+      "first_content_ms": 970.8223999477923,
+      "first_event_ms": 355.03820003941655,
+      "answer": "<KEY_IDEA>\nHydrogen gas is released when a dilute acid reacts with a metal.\n</KEY_IDEA>\n\n<EXPLANATION>\nWhen metals react with dilute acids, the metal displaces hydrogen atoms from the acid. This reaction produces a compound called a salt along with the evolution of hydrogen gas. \n\nWe can summarize this general reaction as:\n</EXPLANATION>\n\n<EQUATION>\nMetal + Dilute acid → Salt + Hydrogen gas\n</EQUATION>\n\n<EXAMPLE title=\"Reaction of Zinc with Dilute Sulphuric Acid\">\nA common example of this reaction occurs when zinc granules are placed in dilute sulphuric acid. Bubbles of gas are formed on the surface of the zinc, which can be tested by bringing a burning candle near gas-filled soap bubbles.\n\n<EQUATION>\nZn(s) + H₂SO₄(aq) → ZnSO₄(aq) + H₂(g)\n</EQUATION>\n\nIn this reaction, zinc reacts with dilute sulphuric acid to form zinc sulphate (a salt) and release hydrogen gas.\n</EXAMPLE>",
+      "sources": [
+        "Science > Metals and Non-metals > What happens when Metals react with Acids?",
+        "Science > Metals and Non-metals > The Reactivity Series",
+        "Science > Acids, Bases and Salts > Reaction of a Non-metallic Oxide with Base",
+        "Science > Acids, Bases and Salts > How do Acids and Bases React with Metals?"
+      ],
+      "retrieval_details": [
+        {
+          "rank": 1,
+          "subject": "Science",
+          "chapter": "Metals and Non-metals",
+          "section": "What happens when Metals react with Acids?",
+          "distance": 0.5652
+        },
+        {
+          "rank": 2,
+          "subject": "Science",
+          "chapter": "Metals and Non-metals",
+          "section": "The Reactivity Series",
+          "distance": 0.5416
+        },
+        {
+          "rank": 3,
+          "subject": "Science",
+          "chapter": "Acids, Bases and Salts",
+          "section": "Reaction of a Non-metallic Oxide with Base",
+          "distance": 0.5183
+        },
+        {
+          "rank": 4,
+          "subject": "Science",
+          "chapter": "Metals and Non-metals",
+          "section": "What happens when Metals react with Acids?",
+          "distance": 0.5173
+        },
+        {
+          "rank": 5,
+          "subject": "Science",
+          "chapter": "Acids, Bases and Salts",
+          "section": "How do Acids and Bases React with Metals?",
+          "distance": 0.5136
+        }
+      ],
+      "total_ms": 1378.3943000016734,
+      "error": null,
+      "id": "in-03-r0",
+      "case_id": "in-03",
+      "repeat": 0,
+      "question": "Which gas is released when dilute acid reacts with a metal?",
+      "kind": "in_domain",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter2",
+          "section": "2.1.2 How do Acids and Bases React with Metals?"
+        }
+      ],
+      "answer_sha256": "b8f2dae4c15d4586cd6a0f6f1de3ea86d644c5b4c2a7379bf4083a7f76372a5b",
+      "reviewer": "",
+      "unsupported_factual_claim": null,
+      "appropriate_refusal": null,
+      "evidence_notes": ""
+    }
+  ]
+}

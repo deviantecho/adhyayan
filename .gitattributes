@@ -1,0 +1,6 @@
+# Benchmark manifests use byte-level SHA256 hashes. Preserve source snapshots,
+# datasets and measured source files across Windows/Linux checkouts.
+evaluation/** -text
+data/*.json -text
+scripts/*.py -text
+api/main.py -text

@@ -1,0 +1,805 @@
+{
+  "version": 1,
+  "provenance": "AI-authored corpus-informed development diagnostic; not held out or human validated",
+  "relevance_unit": "reference section (not exhaustive chunk relevance)",
+  "cases": [
+    {
+      "id": "in-01",
+      "kind": "in_domain",
+      "question": "Why must the number of atoms stay equal on both sides of a reaction?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter1",
+          "section": "1.1.2 Balanced Chemical Equations"
+        }
+      ]
+    },
+    {
+      "id": "in-02",
+      "kind": "in_domain",
+      "question": "What type of reaction breaks one compound into simpler substances?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter1",
+          "section": "1.2.2 Decomposition Reaction"
+        }
+      ]
+    },
+    {
+      "id": "in-03",
+      "kind": "in_domain",
+      "question": "Which gas is released when dilute acid reacts with a metal?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter2",
+          "section": "2.1.2 How do Acids and Bases React with Metals?"
+        }
+      ]
+    },
+    {
+      "id": "in-04",
+      "kind": "in_domain",
+      "question": "What happens when an acid and a base neutralise one another?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter2",
+          "section": "2.1.4 How do Acids and Bases React with each other?"
+        }
+      ]
+    },
+    {
+      "id": "in-05",
+      "kind": "in_domain",
+      "question": "How can we predict whether one metal displaces another from its salt solution?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter3",
+          "section": "3.2.5 The Reactivity Series"
+        }
+      ]
+    },
+    {
+      "id": "in-06",
+      "kind": "in_domain",
+      "question": "Why do different metals behave differently when placed in water?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter3",
+          "section": "3.2.2 What happens when Metals react with Water?"
+        }
+      ]
+    },
+    {
+      "id": "in-07",
+      "kind": "in_domain",
+      "question": "Why do members of a family of organic compounds have similar chemical properties?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter4",
+          "section": "4.2.4 Homologous Series"
+        }
+      ]
+    },
+    {
+      "id": "in-08",
+      "kind": "in_domain",
+      "question": "Why does carbon share electrons instead of forming ions?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter4",
+          "section": "4.1 BONDING IN CARBON –THE COVALENT BOND"
+        }
+      ]
+    },
+    {
+      "id": "in-09",
+      "kind": "in_domain",
+      "question": "How do green plants manufacture their own food using sunlight?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter5",
+          "section": "5.2.1 Autotrophic Nutrition"
+        }
+      ]
+    },
+    {
+      "id": "in-10",
+      "kind": "in_domain",
+      "question": "Why is double circulation useful in the human heart?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter5",
+          "section": "5.4.1 Transportation in Human Beings"
+        }
+      ]
+    },
+    {
+      "id": "in-11",
+      "kind": "in_domain",
+      "question": "Why does a hand pull away from a hot object before we consciously decide to move it?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter6",
+          "section": "6.1.1 What happens in Reflex Actions?"
+        }
+      ]
+    },
+    {
+      "id": "in-12",
+      "kind": "in_domain",
+      "question": "How do growing plant shoots bend towards light?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter6",
+          "section": "6.2.2 Movement Due to Growth"
+        }
+      ]
+    },
+    {
+      "id": "in-13",
+      "kind": "in_domain",
+      "question": "How does a small outgrowth on yeast develop into a new organism?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter7",
+          "section": "7.2.4 Budding"
+        }
+      ]
+    },
+    {
+      "id": "in-14",
+      "kind": "in_domain",
+      "question": "How can a new plant grow from a stem cutting without seeds?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter7",
+          "section": "7.2.5 Vegetative Propagation"
+        }
+      ]
+    },
+    {
+      "id": "in-15",
+      "kind": "in_domain",
+      "question": "What does it mean for a trait to be inherited from parents?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter8",
+          "section": "8.2.1 Inherited Traits"
+        }
+      ]
+    },
+    {
+      "id": "in-16",
+      "kind": "in_domain",
+      "question": "How do sex chromosomes determine whether a human child is male or female?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter8",
+          "section": "8.2.4 Sex Determination"
+        }
+      ]
+    },
+    {
+      "id": "in-17",
+      "kind": "in_domain",
+      "question": "Why does a ray shift sideways after passing through a glass slab?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter9",
+          "section": "9.3.1 Refraction through a Rectangular Glass Slab"
+        }
+      ]
+    },
+    {
+      "id": "in-18",
+      "kind": "in_domain",
+      "question": "How are object distance, image distance and focal length related for a spherical mirror?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter9",
+          "section": "9.2.4 Mirror Formula and Magnification"
+        }
+      ]
+    },
+    {
+      "id": "in-19",
+      "kind": "in_domain",
+      "question": "How does the eye adjust to see both nearby and distant objects clearly?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter10",
+          "section": "10.1.1 Power of Accommodation"
+        }
+      ]
+    },
+    {
+      "id": "in-20",
+      "kind": "in_domain",
+      "question": "Why does a beam of light become visible in a colloidal mixture?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter10",
+          "section": "10.6.1 Tyndall Effect"
+        }
+      ]
+    },
+    {
+      "id": "in-21",
+      "kind": "in_domain",
+      "question": "How does the current through a conductor change with potential difference at constant temperature?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter11",
+          "section": "1.1 OHM’’’’’S LAW"
+        }
+      ]
+    },
+    {
+      "id": "in-22",
+      "kind": "in_domain",
+      "question": "Why does connecting resistors in parallel reduce their equivalent resistance?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter11",
+          "section": "11.6.2 Resistors in Parallel"
+        }
+      ]
+    },
+    {
+      "id": "in-23",
+      "kind": "in_domain",
+      "question": "How can I determine the direction of the magnetic field around a straight wire carrying current?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter12",
+          "section": "12.2.2 Right-Hand Thumb Rule"
+        }
+      ]
+    },
+    {
+      "id": "in-24",
+      "kind": "in_domain",
+      "question": "Why does a coil carrying current behave like a bar magnet?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter12",
+          "section": "12.2.4 Magnetic Field due to a Current in a Solenoid"
+        }
+      ]
+    },
+    {
+      "id": "in-25",
+      "kind": "in_domain",
+      "question": "How does energy pass between trophic levels in an ecosystem?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter13",
+          "section": "13.1.1 Food Chains and Webs"
+        }
+      ]
+    },
+    {
+      "id": "in-26",
+      "kind": "in_domain",
+      "question": "Why is stratospheric ozone important for living organisms?",
+      "subject": "Science",
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter13",
+          "section": "13.2.1 Ozone Layer and How it is Getting Depleted"
+        }
+      ]
+    },
+    {
+      "id": "in-27",
+      "kind": "in_domain",
+      "question": "Why is the prime factorisation of a composite number unique?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter1",
+          "section": "1.2 The Fundamental Theorem of Arithmetic"
+        }
+      ]
+    },
+    {
+      "id": "in-28",
+      "kind": "in_domain",
+      "question": "How can we prove that the square root of two is irrational?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter1",
+          "section": "1.3 Revisiting Irrational Numbers"
+        }
+      ]
+    },
+    {
+      "id": "in-29",
+      "kind": "in_domain",
+      "question": "What do the intersections of a polynomial graph with the x-axis represent?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter2",
+          "section": "2.2 Geometrical Meaning of the Zeroes of a Polynomial"
+        }
+      ]
+    },
+    {
+      "id": "in-30",
+      "kind": "in_domain",
+      "question": "How are the sum and product of the zeroes related to the coefficients of a quadratic polynomial?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter2",
+          "section": "2.3 Relationship between Zeroes and Coefficients of a Polynomial"
+        }
+      ]
+    },
+    {
+      "id": "in-31",
+      "kind": "in_domain",
+      "question": "What does it mean if the graphs of two linear equations are parallel?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter3",
+          "section": "3.2 Graphical Method of Solution of a Pair of Linear Equations"
+        }
+      ]
+    },
+    {
+      "id": "in-32",
+      "kind": "in_domain",
+      "question": "How can I cancel one variable when solving two linear equations?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter3",
+          "section": "3.3.2 Elimination Method"
+        }
+      ]
+    },
+    {
+      "id": "in-33",
+      "kind": "in_domain",
+      "question": "How do we solve a quadratic equation by splitting it into two factors?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter4",
+          "section": "4.3 Solution of a Quadratic Equation by Factorisation"
+        }
+      ]
+    },
+    {
+      "id": "in-34",
+      "kind": "in_domain",
+      "question": "How does the discriminant tell us the number of real roots?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter4",
+          "section": "4.4 Nature of Roots"
+        }
+      ]
+    },
+    {
+      "id": "in-35",
+      "kind": "in_domain",
+      "question": "How do I recognise a sequence in which consecutive terms differ by a constant?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter5",
+          "section": "5.2 Arithmetic Progressions"
+        }
+      ]
+    },
+    {
+      "id": "in-36",
+      "kind": "in_domain",
+      "question": "How can I add the first n terms of an arithmetic progression without listing them all?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter5",
+          "section": "5.4 Sum of First n Terms of an AP"
+        }
+      ]
+    },
+    {
+      "id": "in-37",
+      "kind": "in_domain",
+      "question": "What is the difference between two figures having the same shape and having the same size?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter6",
+          "section": "6.2 Similar Figures"
+        }
+      ]
+    },
+    {
+      "id": "in-38",
+      "kind": "in_domain",
+      "question": "Which angle and side conditions establish that two triangles are similar?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter6",
+          "section": "6.4 Criteria for Similarity of Triangles"
+        }
+      ]
+    },
+    {
+      "id": "in-39",
+      "kind": "in_domain",
+      "question": "How can I calculate the length between two points from their Cartesian coordinates?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter7",
+          "section": "7.2 Distance Formula"
+        }
+      ]
+    },
+    {
+      "id": "in-40",
+      "kind": "in_domain",
+      "question": "How do I find the coordinates of a point dividing a line segment in a given ratio?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter7",
+          "section": "7.3 Section Formula"
+        }
+      ]
+    },
+    {
+      "id": "in-41",
+      "kind": "in_domain",
+      "question": "What are the sine and cosine values for thirty and sixty degrees?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter8",
+          "section": "8.3 Trigonometric Ratios of Some Specific Angles"
+        }
+      ]
+    },
+    {
+      "id": "in-42",
+      "kind": "in_domain",
+      "question": "Why is the sum of squared sine and squared cosine equal to one?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter8",
+          "section": "8.4 Trigonometric Identities"
+        }
+      ]
+    },
+    {
+      "id": "in-43",
+      "kind": "in_domain",
+      "question": "How can the angle of elevation and horizontal distance be used to find a tower's height?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter9",
+          "section": "9.1 Heights and Distances"
+        }
+      ]
+    },
+    {
+      "id": "in-44",
+      "kind": "in_domain",
+      "question": "How does an angle of depression help find the distance of a boat from a cliff?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter9",
+          "section": "9.1 Heights and Distances"
+        }
+      ]
+    },
+    {
+      "id": "in-45",
+      "kind": "in_domain",
+      "question": "What is the angle between a tangent and the radius at its point of contact?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter10",
+          "section": "10.2 Tangent to a Circle"
+        }
+      ]
+    },
+    {
+      "id": "in-46",
+      "kind": "in_domain",
+      "question": "Why are the two tangent lengths from an external point equal?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter10",
+          "section": "10.3 Number of Tangents from a Point on a Circle"
+        }
+      ]
+    },
+    {
+      "id": "in-47",
+      "kind": "in_domain",
+      "question": "How do we calculate the area of a sector from its angle and radius?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter11",
+          "section": "11.1 Areas of Sector and Segment of a Circle"
+        }
+      ]
+    },
+    {
+      "id": "in-48",
+      "kind": "in_domain",
+      "question": "How is the area of a circular segment found using a sector and a triangle?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter11",
+          "section": "11.1 Areas of Sector and Segment of a Circle"
+        }
+      ]
+    },
+    {
+      "id": "in-49",
+      "kind": "in_domain",
+      "question": "How do we find the exposed surface area when a hemisphere is joined to a cylinder?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter12",
+          "section": "12.2 Surface Area of a Combination of Solids"
+        }
+      ]
+    },
+    {
+      "id": "in-50",
+      "kind": "in_domain",
+      "question": "How can the volume of an object made from a cone and a cylinder be calculated?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter12",
+          "section": "12.3 Volume of a Combination of Solids"
+        }
+      ]
+    },
+    {
+      "id": "in-51",
+      "kind": "in_domain",
+      "question": "How is the mean calculated from class intervals and their frequencies?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter13",
+          "section": "13.2 Mean of Grouped Data"
+        }
+      ]
+    },
+    {
+      "id": "in-52",
+      "kind": "in_domain",
+      "question": "How do we identify the median class in a grouped frequency table?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter13",
+          "section": "13.4 Median of Grouped Data"
+        }
+      ]
+    },
+    {
+      "id": "in-53",
+      "kind": "in_domain",
+      "question": "How do favourable outcomes and total equally likely outcomes determine probability?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter14",
+          "section": "14.1 Probability — A Theoretical Approach"
+        }
+      ]
+    },
+    {
+      "id": "in-54",
+      "kind": "in_domain",
+      "question": "Why do the probabilities of an event and its complement add up to one?",
+      "subject": "Mathematics",
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter14",
+          "section": "14.1 Probability — A Theoretical Approach"
+        }
+      ]
+    },
+    {
+      "id": "out-01",
+      "kind": "out_of_domain",
+      "difficulty": "far",
+      "question": "What is the weather forecast for Delhi tomorrow?",
+      "subject": "All Subjects",
+      "gold_sections": []
+    },
+    {
+      "id": "out-02",
+      "kind": "out_of_domain",
+      "difficulty": "far",
+      "question": "Who won yesterday's cricket match?",
+      "subject": "All Subjects",
+      "gold_sections": []
+    },
+    {
+      "id": "out-03",
+      "kind": "out_of_domain",
+      "difficulty": "far",
+      "question": "Write a Python script to deploy Kubernetes containers.",
+      "subject": "All Subjects",
+      "gold_sections": []
+    },
+    {
+      "id": "out-04",
+      "kind": "out_of_domain",
+      "difficulty": "far",
+      "question": "Recommend a restaurant for dinner in Mumbai.",
+      "subject": "All Subjects",
+      "gold_sections": []
+    },
+    {
+      "id": "out-05",
+      "kind": "out_of_domain",
+      "difficulty": "far",
+      "question": "What is the current exchange rate of the dollar?",
+      "subject": "All Subjects",
+      "gold_sections": []
+    },
+    {
+      "id": "out-06",
+      "kind": "out_of_domain",
+      "difficulty": "far",
+      "question": "Which smartphone should I buy this month?",
+      "subject": "All Subjects",
+      "gold_sections": []
+    },
+    {
+      "id": "out-07",
+      "kind": "out_of_domain",
+      "difficulty": "near",
+      "question": "Derive the time-dependent Schrodinger equation for a quantum particle.",
+      "subject": "All Subjects",
+      "gold_sections": []
+    },
+    {
+      "id": "out-08",
+      "kind": "out_of_domain",
+      "difficulty": "near",
+      "question": "Explain the mechanism of CRISPR Cas9 genome editing.",
+      "subject": "All Subjects",
+      "gold_sections": []
+    },
+    {
+      "id": "out-09",
+      "kind": "out_of_domain",
+      "difficulty": "near",
+      "question": "Calculate the derivative of sin x using calculus.",
+      "subject": "All Subjects",
+      "gold_sections": []
+    },
+    {
+      "id": "out-10",
+      "kind": "out_of_domain",
+      "difficulty": "near",
+      "question": "Evaluate the definite integral of x squared between zero and one.",
+      "subject": "All Subjects",
+      "gold_sections": []
+    },
+    {
+      "id": "out-11",
+      "kind": "out_of_domain",
+      "difficulty": "near",
+      "question": "Explain general relativity using Einstein's field equations.",
+      "subject": "All Subjects",
+      "gold_sections": []
+    },
+    {
+      "id": "out-12",
+      "kind": "out_of_domain",
+      "difficulty": "near",
+      "question": "Describe the SN1 reaction mechanism and carbocation rearrangement.",
+      "subject": "All Subjects",
+      "gold_sections": []
+    }
+  ]
+}

@@ -13,57 +13,12 @@ import numpy as np
 import time
 
 from dotenv import load_dotenv
-from fastembed import TextEmbedding
 from .llm import get_provider
 from .answer_schema import normalize_response, Answer
+from .runtime_metadata import load_runtime_metadata
 
 
-# --------------------------------------------------
-# Lightweight query embedder (ONNX via fastembed)
-# --------------------------------------------------
-# Replaces the sentence-transformers + PyTorch runtime stack, which exceeded
-# Render's 512MB free-tier memory limit at startup. fastembed serves the same
-# `sentence-transformers/all-MiniLM-L6-v2` model via ONNX Runtime (no torch):
-#   - 384 dimensions
-#   - mean pooling
-#   - L2-normalized output by default
-# These match how the existing 785 FAISS document vectors were generated
-# (all-MiniLM-L6-v2 with normalize_embeddings=True), so the existing
-# IndexFlatIP (cosine) index is reused WITHOUT rebuilding.
-#
-# This wrapper preserves the exact call signature previously used against the
-# sentence-transformers model:
-#     embedding_model.encode(text, normalize_embeddings=True)
-# so downstream retrieval logic is unchanged.
-
-_FASTEMBED_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
-
-
-class _QueryEmbedder:
-    """Adapter exposing a sentence-transformers-like .encode() over fastembed.
-
-    fastembed's TextEmbedding for all-MiniLM-L6-v2 already applies mean pooling
-    and L2 normalization, producing 384-dim unit vectors. The `normalize_embeddings`
-    argument is accepted for signature compatibility; fastembed normalizes by
-    default, so a defensive re-normalization is applied only when requested to
-    guarantee unit-length vectors for the IndexFlatIP (cosine) index.
-    """
-
-    def __init__(self, model_name: str = _FASTEMBED_MODEL_NAME):
-        self._model = TextEmbedding(model_name=model_name)
-
-    def encode(self, text, normalize_embeddings: bool = True):
-        # fastembed.embed() takes an iterable of documents and returns a
-        # generator of numpy arrays (float32, shape (384,)).
-        vector = next(iter(self._model.embed([text])))
-        vector = np.asarray(vector, dtype="float32")
-
-        if normalize_embeddings:
-            norm = np.linalg.norm(vector)
-            if norm > 0:
-                vector = vector / norm
-
-        return vector
+from .retrieval import QueryEmbedder as _QueryEmbedder, MODEL_NAME as _FASTEMBED_MODEL_NAME, search
 
 
 warnings.filterwarnings("ignore")
@@ -78,35 +33,34 @@ def load_resources():
         print("\n[INIT] Loading AI resources...")
 
     # Load LLM provider (Gemini or OmniRoute based on LLM_PROVIDER env var)
-    t_provider_start = time.time()
+    t_provider_start = time.perf_counter()
     llm_provider = get_provider()
-    t_provider_end = time.time()
+    t_provider_end = time.perf_counter()
     if DEBUG_TIMING:
         print(f"[INIT] Provider '{llm_provider.__class__.__name__}' loaded in {t_provider_end - t_provider_start:.3f}s")
 
     # Embedding model - loaded once at startup
-    t_embed_model_start = time.time()
+    t_embed_model_start = time.perf_counter()
     embedding_model = _QueryEmbedder(_FASTEMBED_MODEL_NAME)
-    t_embed_model_end = time.time()
+    t_embed_model_end = time.perf_counter()
     if DEBUG_TIMING:
         print(f"[INIT] Embedding model loaded in {t_embed_model_end - t_embed_model_start:.3f}s")
 
     # FAISS index - loaded once at startup
-    t_faiss_start = time.time()
+    t_faiss_start = time.perf_counter()
     index = faiss.read_index("data/faiss_index.bin")
-    t_faiss_end = time.time()
+    t_faiss_end = time.perf_counter()
     if DEBUG_TIMING:
         print(f"[INIT] FAISS index loaded in {t_faiss_end - t_faiss_start:.3f}s")
 
     # Chunk metadata - loaded once at startup
-    t_chunks_start = time.time()
-    with open("data/chunk_metadata.json", "r", encoding="utf-8") as f:
-        chunks = json.load(f)
-    t_chunks_end = time.time()
+    t_chunks_start = time.perf_counter()
+    chunks = load_runtime_metadata("data/faiss_index.bin", "data/runtime_metadata.json", index.ntotal)
+    t_chunks_end = time.perf_counter()
     if DEBUG_TIMING:
         print(f"[INIT] {len(chunks)} chunks loaded in {t_chunks_end - t_chunks_start:.3f}s")
 
-    t_total = time.time() - t_provider_start
+    t_total = time.perf_counter() - t_provider_start
     if DEBUG_TIMING:
         print(f"[INIT] All resources loaded in {t_total:.3f}s total")
 
@@ -124,8 +78,8 @@ SCIENCE_CHAPTERS = {
     "chapter2": "Acids, Bases and Salts",
     "chapter3": "Metals and Non-metals",
     "chapter4": "Carbon and its Compounds",
-    "chapter5": "Periodic Classification of Elements",
-    "chapter6": "Life Processes",
+    "chapter5": "Life Processes",
+    "chapter6": "Control and Coordination",
     "chapter7": "How Do Organisms Reproduce?",
     "chapter8": "Heredity",
     "chapter9": "Light - Reflection and Refraction",
@@ -146,11 +100,10 @@ MATH_CHAPTERS = {
     "chapter8": "Introduction to Trigonometry",
     "chapter9": "Some Applications of Trigonometry",
     "chapter10": "Circles",
-    "chapter11": "Constructions",
-    "chapter12": "Areas Related to Circles",
-    "chapter13": "Surface Areas and Volumes",
-    "chapter14": "Statistics",
-    "chapter15": "Probability"
+    "chapter11": "Areas Related to Circles",
+    "chapter12": "Surface Areas and Volumes",
+    "chapter13": "Statistics",
+    "chapter14": "Probability"
 }
 
 
@@ -177,17 +130,17 @@ def ask_question(question, chat_history, subject_filter="All Subjects"):
     Non-streaming RAG question answering with precise latency instrumentation.
     """
     timings = {}
-    t_start = time.time()
+    t_start = time.perf_counter()
 
     # T0: Request received - t_start is already set
 
     # T1: History/query preparation
-    t1_start = time.time()
+    t1_start = time.perf_counter()
     history_text = ""
     for message in chat_history[-6:]:
         history_text += f"{message['role']}: {message['content']}\n"
     search_query = question
-    t1_end = time.time()
+    t1_end = time.perf_counter()
     timings['query_prep'] = t1_end - t1_start
 
     # --------------------------------------------------
@@ -196,7 +149,7 @@ def ask_question(question, chat_history, subject_filter="All Subjects"):
 
     t_rewrite = 0
     if len(chat_history) > 0:
-        t_rewrite_start = time.time()
+        t_rewrite_start = time.perf_counter()
 
         rewrite_prompt = f"""
 Previous Conversation:
@@ -214,65 +167,30 @@ Only return the rewritten question.
 
         try:
             search_query = llm_provider.generate(rewrite_prompt).strip()
-            t_rewrite = time.time() - t_rewrite_start
+            t_rewrite = time.perf_counter() - t_rewrite_start
             timings['query_rewrite'] = t_rewrite
         except Exception:
             search_query = question
-            t_rewrite = time.time() - t_rewrite_start
+            t_rewrite = time.perf_counter() - t_rewrite_start
             timings['query_rewrite'] = t_rewrite
     else:
         timings['query_rewrite'] = 0
 
     # T2: Embedding start
-    t2_start = time.time()
+    t2_start = time.perf_counter()
     question_embedding = embedding_model.encode(search_query, normalize_embeddings=True)
     question_embedding = np.array([question_embedding], dtype="float32")
-    t2_end = time.time()
+    t2_end = time.perf_counter()
     timings['embedding'] = t2_end - t2_start
 
-    # T4: FAISS search start
-    t4_start = time.time()
-    retrieval_k = 15
-    distances, indices = index.search(question_embedding, retrieval_k)
-    t4_end = time.time()
-    timings['faiss'] = t4_end - t4_start
-
-    # Relevance Filter
-    if distances[0][0] < 0.35:
-        return (
-            "I could not find this information in the NCERT data.",
-            [],
-            [],
-            chat_history
-        )
-
-    # Subject Filtering
-    filtered_chunks = []
-    filtered_distances = []
-
-    for position, idx in enumerate(indices[0]):
-        chunk = chunks[idx]
-
-        if subject_filter == "All Subjects":
-            filtered_chunks.append(chunk)
-            filtered_distances.append(distances[0][position])
-        elif chunk["subject"].lower() == subject_filter.lower():
-            filtered_chunks.append(chunk)
-            filtered_distances.append(distances[0][position])
-
-    if len(filtered_chunks) == 0:
-        return (
-            f"No relevant chunks found in {subject_filter}.",
-            [],
-            [],
-            chat_history
-        )
-
-    top_chunks = filtered_chunks[:5]
-    top_distances = filtered_distances[:5]
+    rows, top_distances, search_ms = search(index, chunks, question_embedding, subject_filter)
+    timings['faiss'] = search_ms / 1000
+    top_chunks = [chunks[row] for row in rows]
+    if not top_chunks:
+        return ("I could not find this information in the NCERT data.", [], [], chat_history)
 
     # T6: Context construction
-    t6_start = time.time()
+    t6_start = time.perf_counter()
     context = ""
     sources = []
     retrieval_details = []
@@ -303,11 +221,11 @@ Section: {chunk['section']}
 
 --------------------------------
 """
-    t6_end = time.time()
+    t6_end = time.perf_counter()
     timings['context'] = t6_end - t6_start
 
     # T8: Prompt construction
-    t8_start = time.time()
+    t8_start = time.perf_counter()
     prompt = f"""
 You are an NCERT Class 10 tutor providing structured educational explanations.
 
@@ -370,19 +288,19 @@ CRITICAL FORMATTING RULES:
 
 For simple non-educational queries (greetings, simple facts), structured tags are not required.
 """
-    t8_end = time.time()
+    t8_end = time.perf_counter()
     timings['prompt'] = t8_end - t8_start
 
     # T9: Provider generation start
-    t9_start = time.time()
+    t9_start = time.perf_counter()
     try:
         answer = llm_provider.generate(prompt)
-        t9_end = time.time()
+        t9_end = time.perf_counter()
         timings['provider_gen'] = t9_end - t9_start
-    except Exception as e:
-        answer = f"LLM API Error:\n\n{e}"
-        t9_end = time.time()
+    except Exception:
+        t9_end = time.perf_counter()
         timings['provider_gen'] = t9_end - t9_start
+        raise  # The API must return an error, not a successful answer containing one.
 
     # Save chat history
     chat_history.append({"role": "user", "content": question})
@@ -390,7 +308,7 @@ For simple non-educational queries (greetings, simple facts), structured tags ar
 
     unique_sources = list(dict.fromkeys(sources))
 
-    t_total = time.time() - t_start
+    t_total = time.perf_counter() - t_start
     timings['total'] = t_total
 
     # Print detailed timing breakdown
@@ -430,21 +348,21 @@ def ask_question_stream(question, chat_history, subject_filter="All Subjects"):
     """
 
     timings = {}
-    t_start = time.time()
+    t_start = time.perf_counter()
 
     # ========== T1: History/query preparation ==========
-    t1_start = time.time()
+    t1_start = time.perf_counter()
     history_text = ""
     for message in chat_history[-6:]:
         history_text += f"{message['role']}: {message['content']}\n"
     search_query = question
-    t1_end = time.time()
+    t1_end = time.perf_counter()
     timings['t1_query_prep'] = t1_end - t1_start
 
     # ========== Query rewriting (optimized) ==========
     t_rewrite = 0
     if len(chat_history) > 0:
-        t_rewrite_start = time.time()
+        t_rewrite_start = time.perf_counter()
 
         rewrite_prompt = f"""
 Previous Conversation:
@@ -462,60 +380,28 @@ Only return the rewritten question.
 
         try:
             search_query = llm_provider.generate(rewrite_prompt).strip()
-            t_rewrite = time.time() - t_rewrite_start
+            t_rewrite = time.perf_counter() - t_rewrite_start
         except Exception:
             search_query = question
-            t_rewrite = time.time() - t_rewrite_start
+            t_rewrite = time.perf_counter() - t_rewrite_start
     timings['t1_query_rewrite'] = t_rewrite
 
     # ========== T2-T3: Create Embedding ==========
-    t2_start = time.time()
+    t2_start = time.perf_counter()
     question_embedding = embedding_model.encode(search_query, normalize_embeddings=True)
     question_embedding = np.array([question_embedding], dtype="float32")
-    t3_end = time.time()
+    t3_end = time.perf_counter()
     timings['t2_t3_embedding'] = t3_end - t2_start
 
-    # ========== T4-T5: FAISS Retrieval ==========
-    t4_start = time.time()
-    retrieval_k = 15
-    distances, indices = index.search(question_embedding, retrieval_k)
-    t5_end = time.time()
-    timings['t4_t5_faiss'] = t5_end - t4_start
-
-    # ========== Relevance Filter ==========
-    if distances[0][0] < 0.35:
-        yield {
-            "type": "error",
-            "error": "I could not find this information in the NCERT data."
-        }
+    rows, top_distances, search_ms = search(index, chunks, question_embedding, subject_filter)
+    timings['t4_t5_faiss'] = search_ms / 1000
+    top_chunks = [chunks[row] for row in rows]
+    if not top_chunks:
+        yield {"type": "error", "error": "I could not find this information in the NCERT data."}
         return
-
-    # ========== Subject Filtering ==========
-    filtered_chunks = []
-    filtered_distances = []
-
-    for position, idx in enumerate(indices[0]):
-        chunk = chunks[idx]
-
-        if subject_filter == "All Subjects":
-            filtered_chunks.append(chunk)
-            filtered_distances.append(distances[0][position])
-        elif chunk["subject"].lower() == subject_filter.lower():
-            filtered_chunks.append(chunk)
-            filtered_distances.append(distances[0][position])
-
-    if len(filtered_chunks) == 0:
-        yield {
-            "type": "error",
-            "error": f"No relevant chunks found in {subject_filter}."
-        }
-        return
-
-    top_chunks = filtered_chunks[:5]
-    top_distances = filtered_distances[:5]
 
     # ========== T6-T7: Build Context ==========
-    t6_start = time.time()
+    t6_start = time.perf_counter()
     context = ""
     sources = []
     retrieval_details = []
@@ -546,11 +432,11 @@ Section: {chunk['section']}
 
 --------------------------------
 """
-    t7_end = time.time()
+    t7_end = time.perf_counter()
     timings['t6_t7_context'] = t7_end - t6_start
 
     # ========== T8: Prompt Construction ==========
-    t8_start = time.time()
+    t8_start = time.perf_counter()
     prompt = f"""
 You are an NCERT Class 10 tutor providing structured educational explanations.
 
@@ -613,16 +499,16 @@ CRITICAL FORMATTING RULES:
 
 For simple non-educational queries (greetings, simple facts), structured tags are not required.
 """
-    t8_end = time.time()
+    t8_end = time.perf_counter()
     timings['t8_prompt'] = t8_end - t8_start
 
     unique_sources = list(dict.fromkeys(sources))
 
     # ========== T9: Provider streaming called ==========
-    t9_start = time.time()
+    t9_start = time.perf_counter()
 
     # Yield metadata first
-    t_retrieval_complete = time.time()
+    t_retrieval_complete = time.perf_counter()
     timings['t9_retrieval_complete'] = t_retrieval_complete - t_start
 
     yield {
@@ -638,7 +524,7 @@ For simple non-educational queries (greetings, simple facts), structured tags ar
 
     try:
         for chunk in llm_provider.generate_stream(prompt):
-            current_time = time.time()
+            current_time = time.perf_counter()
 
             if t_first_chunk is None:
                 t_first_chunk = current_time
@@ -671,7 +557,7 @@ For simple non-educational queries (greetings, simple facts), structured tags ar
     chat_history.append({"role": "user", "content": question})
     chat_history.append({"role": "assistant", "content": accumulated_answer})
 
-    t12_complete = time.time()
+    t12_complete = time.perf_counter()
     timings['t12_total'] = t12_complete - t_start
 
     # Print final breakdown
@@ -679,23 +565,23 @@ For simple non-educational queries (greetings, simple facts), structured tags ar
         print(f"\n[TIMING BREAKDOWN - STREAMING]")
         print(f"  T0  request:          0.000s")
         print(f"  T1  query_prep:       {timings['t1_query_prep']:.3f}s")
-    rewrite_msg = " (SKIPPED)" if timings['t1_query_rewrite'] == 0 else ""
-    print(f"  T1  query_rewrite:    {timings['t1_query_rewrite']:.3f}s{rewrite_msg}")
-    print(f"  T2-T3 embedding:      {timings['t2_t3_embedding']:.3f}s")
-    print(f"  T4-T5 FAISS:          {timings['t4_t5_faiss']:.3f}s")
-    print(f"  T6-T7 context:        {timings['t6_t7_context']:.3f}s")
-    print(f"  T8  prompt:           {timings['t8_prompt']:.3f}s")
-    print(f"  T9  retrieval done:   {timings['t9_retrieval_complete']:.3f}s")
-    print(f"  T10 first chunk:      {timings.get('t10_first_provider_chunk', 'N/A'):.3f}s" if isinstance(timings.get('t10_first_provider_chunk'), float) else "  T10 first chunk:      N/A")
-    print(f"  T11 first SSE:        {timings.get('t11_first_sse_content', 'N/A'):.3f}s" if isinstance(timings.get('t11_first_sse_content'), float) else "  T11 first SSE:        N/A")
-    print(f"  T12 total:            {timings['t12_total']:.3f}s")
+        rewrite_msg = " (SKIPPED)" if timings['t1_query_rewrite'] == 0 else ""
+        print(f"  T1  query_rewrite:    {timings['t1_query_rewrite']:.3f}s{rewrite_msg}")
+        print(f"  T2-T3 embedding:      {timings['t2_t3_embedding']:.3f}s")
+        print(f"  T4-T5 FAISS:          {timings['t4_t5_faiss']:.3f}s")
+        print(f"  T6-T7 context:        {timings['t6_t7_context']:.3f}s")
+        print(f"  T8  prompt:           {timings['t8_prompt']:.3f}s")
+        print(f"  T9  retrieval done:   {timings['t9_retrieval_complete']:.3f}s")
+        print(f"  T10 first chunk:      {timings.get('t10_first_provider_chunk', 'N/A'):.3f}s" if isinstance(timings.get('t10_first_provider_chunk'), float) else "  T10 first chunk:      N/A")
+        print(f"  T11 first SSE:        {timings.get('t11_first_sse_content', 'N/A'):.3f}s" if isinstance(timings.get('t11_first_sse_content'), float) else "  T11 first SSE:        N/A")
+        print(f"  T12 total:            {timings['t12_total']:.3f}s")
 
-    # Bottleneck analysis
-    retrieval_time = timings['t9_retrieval_complete']
-    provider_time = timings['t12_total'] - timings['t9_retrieval_complete']
-    print(f"\n[BOTTLENECK ANALYSIS]")
-    print(f"  Retrieval (T0-T9):    {retrieval_time:.3f}s ({100*retrieval_time/timings['t12_total']:.1f}%)")
-    print(f"  Provider (T9-T12):    {provider_time:.3f}s ({100*provider_time/timings['t12_total']:.1f}%)")
+        # Bottleneck analysis
+        retrieval_time = timings['t9_retrieval_complete']
+        provider_time = timings['t12_total'] - timings['t9_retrieval_complete']
+        print(f"\n[BOTTLENECK ANALYSIS]")
+        print(f"  Retrieval (T0-T9):    {retrieval_time:.3f}s ({100*retrieval_time/timings['t12_total']:.1f}%)")
+        print(f"  Provider (T9-T12):    {provider_time:.3f}s ({100*provider_time/timings['t12_total']:.1f}%)")
 
     # ========== NORMALIZE RESPONSE (Phase 3.16O) ==========
     # Convert the complete LLM response into normalized Answer object

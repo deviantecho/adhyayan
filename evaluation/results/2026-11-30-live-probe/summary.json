@@ -1,0 +1,26 @@
+{
+  "created_utc": "2026-11-30T04:26:27.387938+00:00",
+  "provider_model_label": "deployed backend; provider/model not independently verified",
+  "dataset_sha256": "7f997cc8484087a644260349f3d5951db68d993ab12742382f9764405da065a7",
+  "attempts": 3,
+  "completed": 2,
+  "status_counts": {
+    "error": 1,
+    "ok": 2
+  },
+  "first_content_ms": {
+    "n": 2,
+    "p50": 12764.331599988509,
+    "p95": 23378.489880025154,
+    "max": 24557.840800029226
+  },
+  "total_ms": {
+    "n": 2,
+    "p50": 13195.218850043602,
+    "p95": 23830.36094508134,
+    "max": 25012.04340008553
+  },
+  "source_attachment_numerator": 2,
+  "source_attachment_denominator": 2,
+  "notes": "Client-observed first nonempty SSE content, not metadata, model token timing or browser paint. Single client, empty history, no warmup excluded. Success-only latency must be read with failures. Source attachment does not establish citation correctness or faithfulness."
+}

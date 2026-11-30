@@ -67,17 +67,6 @@ export const SCIENCE_CHAPTERS: Chapter[] = [
   {
     id: 'chapter5',
     number: 5,
-    title: 'Periodic Classification of Elements',
-    description: 'Understand the organization of elements in the periodic table.',
-    suggestedQuestions: [
-      'How are elements arranged in the periodic table?',
-      'What are periods and groups?',
-      'What trends exist in the periodic table?',
-    ],
-  },
-  {
-    id: 'chapter6',
-    number: 6,
     title: 'Life Processes',
     description: 'Study the essential functions that maintain life.',
     suggestedQuestions: [
@@ -87,8 +76,8 @@ export const SCIENCE_CHAPTERS: Chapter[] = [
     ],
   },
   {
-    id: 'chapter7',
-    number: 7,
+    id: 'chapter6',
+    number: 6,
     title: 'Control and Coordination',
     description: 'Learn how organisms respond to their environment.',
     suggestedQuestions: [
@@ -98,8 +87,8 @@ export const SCIENCE_CHAPTERS: Chapter[] = [
     ],
   },
   {
-    id: 'chapter8',
-    number: 8,
+    id: 'chapter7',
+    number: 7,
     title: 'How do Organisms Reproduce?',
     description: 'Explore reproduction in plants and animals.',
     suggestedQuestions: [
@@ -109,19 +98,19 @@ export const SCIENCE_CHAPTERS: Chapter[] = [
     ],
   },
   {
-    id: 'chapter9',
-    number: 9,
-    title: 'Heredity and Evolution',
-    description: 'Understand how traits are inherited and species evolve.',
+    id: 'chapter8',
+    number: 8,
+    title: 'Heredity',
+    description: 'Understand how traits are inherited.',
     suggestedQuestions: [
       'What is heredity?',
       'How do traits get inherited?',
-      'What is evolution?',
+      'How is sex determined in humans?',
     ],
   },
   {
-    id: 'chapter10',
-    number: 10,
+    id: 'chapter9',
+    number: 9,
     title: 'Light – Reflection and Refraction',
     description: 'Study the behavior of light and its properties.',
     suggestedQuestions: [
@@ -131,8 +120,8 @@ export const SCIENCE_CHAPTERS: Chapter[] = [
     ],
   },
   {
-    id: 'chapter11',
-    number: 11,
+    id: 'chapter10',
+    number: 10,
     title: 'Human Eye and Colourful World',
     description: 'Explore the structure and function of the human eye.',
     suggestedQuestions: [
@@ -142,8 +131,8 @@ export const SCIENCE_CHAPTERS: Chapter[] = [
     ],
   },
   {
-    id: 'chapter12',
-    number: 12,
+    id: 'chapter11',
+    number: 11,
     title: 'Electricity',
     description: 'Learn about electric current, circuits, and power.',
     suggestedQuestions: [
@@ -153,14 +142,25 @@ export const SCIENCE_CHAPTERS: Chapter[] = [
     ],
   },
   {
-    id: 'chapter13',
-    number: 13,
+    id: 'chapter12',
+    number: 12,
     title: 'Magnetic Effects of Electric Current',
     description: 'Discover the relationship between electricity and magnetism.',
     suggestedQuestions: [
       'What is a magnetic field?',
-      'How does an electric motor work?',
-      'What is electromagnetic induction?',
+      'What is the right-hand thumb rule?',
+      'How does a solenoid produce a magnetic field?',
+    ],
+  },
+  {
+    id: 'chapter13',
+    number: 13,
+    title: 'Our Environment',
+    description: 'Explore ecosystems, food chains, and environmental protection.',
+    suggestedQuestions: [
+      'What is a food chain?',
+      'How does ozone protect life on Earth?',
+      'What is biological magnification?',
     ],
   },
 ];

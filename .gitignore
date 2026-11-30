@@ -39,6 +39,8 @@ skills-lock.json
 screenshot-*.png
 test-chat-answer.png
 test-chat-error.png
+tmp/
+evaluation/runs/
 PHASE-*.md
 
 # IDE

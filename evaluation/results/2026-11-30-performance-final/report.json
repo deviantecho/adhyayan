@@ -1,0 +1,1873 @@
+{
+  "metadata": {
+    "row_parity": true,
+    "rows": 785,
+    "raw_samples": [
+      {
+        "strategy": "baseline",
+        "repeat": 0,
+        "load_ms": 186.76419998519123
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 0,
+        "load_ms": 9.798599989153445
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 1,
+        "load_ms": 10.094000026583672
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 1,
+        "load_ms": 166.19350004475564
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 2,
+        "load_ms": 186.8602999020368
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 2,
+        "load_ms": 8.906899951398373
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 3,
+        "load_ms": 11.005599983036518
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 3,
+        "load_ms": 205.04319993779063
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 4,
+        "load_ms": 199.17580008041114
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 4,
+        "load_ms": 12.606500065885484
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 5,
+        "load_ms": 11.375200003385544
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 5,
+        "load_ms": 227.7492000721395
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 6,
+        "load_ms": 242.21629998646677
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 6,
+        "load_ms": 9.02419991325587
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 7,
+        "load_ms": 11.092600063420832
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 7,
+        "load_ms": 236.3892999710515
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 8,
+        "load_ms": 192.06660008057952
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 8,
+        "load_ms": 11.268700007349253
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 9,
+        "load_ms": 12.86190003156662
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 9,
+        "load_ms": 221.52280004229397
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 10,
+        "load_ms": 232.88240004330873
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 10,
+        "load_ms": 11.223400011658669
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 11,
+        "load_ms": 11.029799934476614
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 11,
+        "load_ms": 212.84090005792677
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 12,
+        "load_ms": 185.49950001761317
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 12,
+        "load_ms": 13.44430004246533
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 13,
+        "load_ms": 13.254099991172552
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 13,
+        "load_ms": 186.1860000062734
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 14,
+        "load_ms": 208.30539998132735
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 14,
+        "load_ms": 10.996000026352704
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 15,
+        "load_ms": 9.97420004568994
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 15,
+        "load_ms": 204.7262000851333
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 16,
+        "load_ms": 186.8415999924764
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 16,
+        "load_ms": 9.978100075386465
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 17,
+        "load_ms": 8.488900028169155
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 17,
+        "load_ms": 174.03240001294762
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 18,
+        "load_ms": 180.41490006726235
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 18,
+        "load_ms": 13.057700009085238
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 19,
+        "load_ms": 12.848200043663383
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 19,
+        "load_ms": 197.78199994470924
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 20,
+        "load_ms": 191.63479993585497
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 20,
+        "load_ms": 13.099699979647994
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 21,
+        "load_ms": 11.033799964934587
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 21,
+        "load_ms": 195.11299999430776
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 22,
+        "load_ms": 191.85049994848669
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 22,
+        "load_ms": 10.641500004567206
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 23,
+        "load_ms": 12.723100022412837
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 23,
+        "load_ms": 192.9293000139296
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 24,
+        "load_ms": 179.03490003664047
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 24,
+        "load_ms": 12.419700040481985
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 25,
+        "load_ms": 12.695100042037666
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 25,
+        "load_ms": 217.90839999448508
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 26,
+        "load_ms": 308.4151999792084
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 26,
+        "load_ms": 11.02470001205802
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 27,
+        "load_ms": 11.776499915868044
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 27,
+        "load_ms": 240.17360003199428
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 28,
+        "load_ms": 236.36169999372214
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 28,
+        "load_ms": 11.655099922791123
+      },
+      {
+        "strategy": "candidate",
+        "repeat": 29,
+        "load_ms": 12.69440003670752
+      },
+      {
+        "strategy": "baseline",
+        "repeat": 29,
+        "load_ms": 204.38030001241714
+      }
+    ],
+    "file_bytes": {
+      "baseline": 7628597,
+      "candidate": 990941
+    },
+    "retained_python_object_bytes": {
+      "baseline": 11694708,
+      "candidate": 1835058
+    },
+    "peak_python_allocated_bytes": {
+      "baseline": 30647320,
+      "candidate": 4098276
+    },
+    "load_ms": {
+      "baseline": {
+        "n": 30,
+        "p50": 198.4789000125602,
+        "p95": 241.29708500695415,
+        "max": 308.4151999792084
+      },
+      "candidate": {
+        "n": 30,
+        "p50": 11.24605000950396,
+        "p95": 13.184619985986501,
+        "max": 13.44430004246533
+      }
+    },
+    "notes": "30 alternating warm filesystem-cache loads each; candidate includes index SHA256 validation. Memory is Python metadata objects/allocations, not total app RSS or native model memory. This is metadata loading, not complete service startup."
+  },
+  "http": [
+    {
+      "strategy": "baseline",
+      "stream": false,
+      "waves": [
+        {
+          "wave": 0,
+          "wall_seconds": 3.2546952000120655,
+          "records": [
+            {
+              "kind": "chat",
+              "id": 0,
+              "wave": 0,
+              "elapsed_ms": 410.4179000714794,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 1,
+              "wave": 0,
+              "elapsed_ms": 817.1469999942929,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 2,
+              "wave": 0,
+              "elapsed_ms": 1219.062199932523,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 3,
+              "wave": 0,
+              "elapsed_ms": 1620.9836000343785,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 4,
+              "wave": 0,
+              "elapsed_ms": 2023.3719000825658,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 5,
+              "wave": 0,
+              "elapsed_ms": 2427.677199942991,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 6,
+              "wave": 0,
+              "elapsed_ms": 2828.6340000340715,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 7,
+              "wave": 0,
+              "elapsed_ms": 3232.7612000517547,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 0,
+              "wave": 0,
+              "elapsed_ms": 3171.5269000269473,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 1,
+              "wave": 0,
+              "elapsed_ms": 3157.638299977407,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 2,
+              "wave": 0,
+              "elapsed_ms": 3126.019600080326,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 3,
+              "wave": 0,
+              "elapsed_ms": 3116.764900041744,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 4,
+              "wave": 0,
+              "elapsed_ms": 3087.770099984482,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 5,
+              "wave": 0,
+              "elapsed_ms": 3054.1355999885127,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 6,
+              "wave": 0,
+              "elapsed_ms": 3040.5826000496745,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 7,
+              "wave": 0,
+              "elapsed_ms": 3013.595499913208,
+              "success": true
+            }
+          ]
+        },
+        {
+          "wave": 1,
+          "wall_seconds": 3.248381699901074,
+          "records": [
+            {
+              "kind": "chat",
+              "id": 0,
+              "wave": 1,
+              "elapsed_ms": 410.84290004801005,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 1,
+              "wave": 1,
+              "elapsed_ms": 3242.350699962117,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 2,
+              "wave": 1,
+              "elapsed_ms": 3242.288300069049,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 3,
+              "wave": 1,
+              "elapsed_ms": 3241.4712000172585,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 4,
+              "wave": 1,
+              "elapsed_ms": 3240.595899987966,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 5,
+              "wave": 1,
+              "elapsed_ms": 3241.2889000261202,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 6,
+              "wave": 1,
+              "elapsed_ms": 3240.5667999992147,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 7,
+              "wave": 1,
+              "elapsed_ms": 3238.9301999937743,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 0,
+              "wave": 1,
+              "elapsed_ms": 3188.8329999055713,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 1,
+              "wave": 1,
+              "elapsed_ms": 3158.4118999307975,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 2,
+              "wave": 1,
+              "elapsed_ms": 3128.8087000139058,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 3,
+              "wave": 1,
+              "elapsed_ms": 3113.042899989523,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 4,
+              "wave": 1,
+              "elapsed_ms": 3082.320300047286,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 5,
+              "wave": 1,
+              "elapsed_ms": 3051.475999993272,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 6,
+              "wave": 1,
+              "elapsed_ms": 3036.3334000576288,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 7,
+              "wave": 1,
+              "elapsed_ms": 3004.7770000528544,
+              "success": true
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "wall_seconds": 3.2510597000364214,
+          "records": [
+            {
+              "kind": "chat",
+              "id": 0,
+              "wave": 2,
+              "elapsed_ms": 3236.068200087175,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 1,
+              "wave": 2,
+              "elapsed_ms": 3235.321299987845,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 2,
+              "wave": 2,
+              "elapsed_ms": 3235.136999981478,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 3,
+              "wave": 2,
+              "elapsed_ms": 3234.2079000081867,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 4,
+              "wave": 2,
+              "elapsed_ms": 3233.152100001462,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 5,
+              "wave": 2,
+              "elapsed_ms": 3233.229300007224,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 6,
+              "wave": 2,
+              "elapsed_ms": 3232.270500040613,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 7,
+              "wave": 2,
+              "elapsed_ms": 3230.883599957451,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 0,
+              "wave": 2,
+              "elapsed_ms": 3190.589900012128,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 1,
+              "wave": 2,
+              "elapsed_ms": 3158.5260999854654,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 2,
+              "wave": 2,
+              "elapsed_ms": 3128.7547999527305,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 3,
+              "wave": 2,
+              "elapsed_ms": 3113.785699941218,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 4,
+              "wave": 2,
+              "elapsed_ms": 3081.939399940893,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 5,
+              "wave": 2,
+              "elapsed_ms": 3067.297999979928,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 6,
+              "wave": 2,
+              "elapsed_ms": 3037.2065999545157,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 7,
+              "wave": 2,
+              "elapsed_ms": 3006.407400011085,
+              "success": true
+            }
+          ]
+        }
+      ],
+      "chat_ms": {
+        "n": 24,
+        "p50": 3233.190700004343,
+        "p95": 3242.1657350612804,
+        "max": 3242.350699962117
+      },
+      "health_ms": {
+        "n": 24,
+        "p50": 3100.4064999870025,
+        "p95": 3186.2370849237777,
+        "max": 3190.589900012128
+      },
+      "errors": 0,
+      "chat_requests": 24,
+      "effective_chat_rps": 2.46049455572768
+    },
+    {
+      "strategy": "candidate",
+      "stream": false,
+      "waves": [
+        {
+          "wave": 0,
+          "wall_seconds": 0.4246908000204712,
+          "records": [
+            {
+              "kind": "chat",
+              "id": 0,
+              "wave": 0,
+              "elapsed_ms": 409.2335000168532,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 1,
+              "wave": 0,
+              "elapsed_ms": 417.03930008225143,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 2,
+              "wave": 0,
+              "elapsed_ms": 419.30019995197654,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 3,
+              "wave": 0,
+              "elapsed_ms": 419.2982000531629,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 4,
+              "wave": 0,
+              "elapsed_ms": 419.9718999443576,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 5,
+              "wave": 0,
+              "elapsed_ms": 420.875099953264,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 6,
+              "wave": 0,
+              "elapsed_ms": 422.45810001622885,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 7,
+              "wave": 0,
+              "elapsed_ms": 422.63879999518394,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 0,
+              "wave": 0,
+              "elapsed_ms": 4.349099937826395,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 1,
+              "wave": 0,
+              "elapsed_ms": 2.5397000135853887,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 2,
+              "wave": 0,
+              "elapsed_ms": 2.839299966581166,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 3,
+              "wave": 0,
+              "elapsed_ms": 2.7565000345930457,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 4,
+              "wave": 0,
+              "elapsed_ms": 3.451199969276786,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 5,
+              "wave": 0,
+              "elapsed_ms": 3.0314000323414803,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 6,
+              "wave": 0,
+              "elapsed_ms": 4.108099965378642,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 7,
+              "wave": 0,
+              "elapsed_ms": 4.468400031328201,
+              "success": true
+            }
+          ]
+        },
+        {
+          "wave": 1,
+          "wall_seconds": 0.42118049995042384,
+          "records": [
+            {
+              "kind": "chat",
+              "id": 0,
+              "wave": 1,
+              "elapsed_ms": 412.91549999732524,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 1,
+              "wave": 1,
+              "elapsed_ms": 413.98009995464236,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 2,
+              "wave": 1,
+              "elapsed_ms": 417.7124999696389,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 3,
+              "wave": 1,
+              "elapsed_ms": 416.3860999979079,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 4,
+              "wave": 1,
+              "elapsed_ms": 413.6337999952957,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 5,
+              "wave": 1,
+              "elapsed_ms": 418.2111999252811,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 6,
+              "wave": 1,
+              "elapsed_ms": 417.3608999699354,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 7,
+              "wave": 1,
+              "elapsed_ms": 409.17260001879185,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 0,
+              "wave": 1,
+              "elapsed_ms": 3.018299932591617,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 1,
+              "wave": 1,
+              "elapsed_ms": 3.360399976372719,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 2,
+              "wave": 1,
+              "elapsed_ms": 4.805800039321184,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 3,
+              "wave": 1,
+              "elapsed_ms": 2.5910999393090606,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 4,
+              "wave": 1,
+              "elapsed_ms": 2.2192999022081494,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 5,
+              "wave": 1,
+              "elapsed_ms": 2.4416999658569694,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 6,
+              "wave": 1,
+              "elapsed_ms": 2.130200038664043,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 7,
+              "wave": 1,
+              "elapsed_ms": 2.8856999706476927,
+              "success": true
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "wall_seconds": 0.4140289999777451,
+          "records": [
+            {
+              "kind": "chat",
+              "id": 0,
+              "wave": 2,
+              "elapsed_ms": 409.49360001832247,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 1,
+              "wave": 2,
+              "elapsed_ms": 408.59919996000826,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 2,
+              "wave": 2,
+              "elapsed_ms": 411.2109000561759,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 3,
+              "wave": 2,
+              "elapsed_ms": 410.4889000300318,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 4,
+              "wave": 2,
+              "elapsed_ms": 408.3087999606505,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 5,
+              "wave": 2,
+              "elapsed_ms": 411.04299994185567,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 6,
+              "wave": 2,
+              "elapsed_ms": 411.4065000321716,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 7,
+              "wave": 2,
+              "elapsed_ms": 408.1898999866098,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 0,
+              "wave": 2,
+              "elapsed_ms": 3.7802000297233462,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 1,
+              "wave": 2,
+              "elapsed_ms": 4.258299944922328,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 2,
+              "wave": 2,
+              "elapsed_ms": 3.227400011382997,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 3,
+              "wave": 2,
+              "elapsed_ms": 3.017099923454225,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 4,
+              "wave": 2,
+              "elapsed_ms": 3.5082000540569425,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 5,
+              "wave": 2,
+              "elapsed_ms": 3.011499997228384,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 6,
+              "wave": 2,
+              "elapsed_ms": 2.3609999334439635,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 7,
+              "wave": 2,
+              "elapsed_ms": 2.7000000700354576,
+              "success": true
+            }
+          ]
+        }
+      ],
+      "chat_ms": {
+        "n": 24,
+        "p50": 413.80694997496903,
+        "p95": 422.2206500067841,
+        "max": 422.63879999518394
+      },
+      "health_ms": {
+        "n": 24,
+        "p50": 3.017699928022921,
+        "p95": 4.45050501730293,
+        "max": 4.805800039321184
+      },
+      "errors": 0,
+      "chat_requests": 24,
+      "effective_chat_rps": 19.04912634831372
+    },
+    {
+      "strategy": "candidate",
+      "stream": true,
+      "waves": [
+        {
+          "wave": 0,
+          "wall_seconds": 0.45667040010448545,
+          "records": [
+            {
+              "kind": "chat",
+              "id": 0,
+              "wave": 0,
+              "elapsed_ms": 418.4516000095755,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 1,
+              "wave": 0,
+              "elapsed_ms": 445.40430000051856,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 2,
+              "wave": 0,
+              "elapsed_ms": 443.66650003939867,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 3,
+              "wave": 0,
+              "elapsed_ms": 455.2128999494016,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 4,
+              "wave": 0,
+              "elapsed_ms": 454.2862999951467,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 5,
+              "wave": 0,
+              "elapsed_ms": 452.7322000358254,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 6,
+              "wave": 0,
+              "elapsed_ms": 451.6433000098914,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 7,
+              "wave": 0,
+              "elapsed_ms": 450.5633000517264,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 0,
+              "wave": 0,
+              "elapsed_ms": 5.626900005154312,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 1,
+              "wave": 0,
+              "elapsed_ms": 3.3017999958246946,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 2,
+              "wave": 0,
+              "elapsed_ms": 3.418699954636395,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 3,
+              "wave": 0,
+              "elapsed_ms": 3.464000066742301,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 4,
+              "wave": 0,
+              "elapsed_ms": 5.76769991312176,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 5,
+              "wave": 0,
+              "elapsed_ms": 4.89370001014322,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 6,
+              "wave": 0,
+              "elapsed_ms": 4.538699984550476,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 7,
+              "wave": 0,
+              "elapsed_ms": 5.231900024227798,
+              "success": true
+            }
+          ]
+        },
+        {
+          "wave": 1,
+          "wall_seconds": 0.44280820002313703,
+          "records": [
+            {
+              "kind": "chat",
+              "id": 0,
+              "wave": 1,
+              "elapsed_ms": 426.0976000223309,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 1,
+              "wave": 1,
+              "elapsed_ms": 424.1644999710843,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 2,
+              "wave": 1,
+              "elapsed_ms": 436.6157000185922,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 3,
+              "wave": 1,
+              "elapsed_ms": 429.0337000275031,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 4,
+              "wave": 1,
+              "elapsed_ms": 425.8300999645144,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 5,
+              "wave": 1,
+              "elapsed_ms": 439.8786999518052,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 6,
+              "wave": 1,
+              "elapsed_ms": 438.4504999034107,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 7,
+              "wave": 1,
+              "elapsed_ms": 426.06949992477894,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 0,
+              "wave": 1,
+              "elapsed_ms": 5.699099972844124,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 1,
+              "wave": 1,
+              "elapsed_ms": 3.5180000122636557,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 2,
+              "wave": 1,
+              "elapsed_ms": 3.475799923762679,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 3,
+              "wave": 1,
+              "elapsed_ms": 3.1522999051958323,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 4,
+              "wave": 1,
+              "elapsed_ms": 4.2082000290974975,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 5,
+              "wave": 1,
+              "elapsed_ms": 3.77660000231117,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 6,
+              "wave": 1,
+              "elapsed_ms": 5.739299929700792,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 7,
+              "wave": 1,
+              "elapsed_ms": 3.433199948631227,
+              "success": true
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "wall_seconds": 0.44145259994547814,
+          "records": [
+            {
+              "kind": "chat",
+              "id": 0,
+              "wave": 2,
+              "elapsed_ms": 420.0646999524906,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 1,
+              "wave": 2,
+              "elapsed_ms": 422.15640004724264,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 2,
+              "wave": 2,
+              "elapsed_ms": 435.79929997213185,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 3,
+              "wave": 2,
+              "elapsed_ms": 433.44980000983924,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 4,
+              "wave": 2,
+              "elapsed_ms": 426.3543999986723,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 5,
+              "wave": 2,
+              "elapsed_ms": 437.0190999470651,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 6,
+              "wave": 2,
+              "elapsed_ms": 434.78050001431257,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 7,
+              "wave": 2,
+              "elapsed_ms": 436.2935998942703,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 0,
+              "wave": 2,
+              "elapsed_ms": 3.1913999700918794,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 1,
+              "wave": 2,
+              "elapsed_ms": 5.447200033813715,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 2,
+              "wave": 2,
+              "elapsed_ms": 6.516300025396049,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 3,
+              "wave": 2,
+              "elapsed_ms": 5.676899920217693,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 4,
+              "wave": 2,
+              "elapsed_ms": 3.403599956072867,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 5,
+              "wave": 2,
+              "elapsed_ms": 3.6793999606743455,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 6,
+              "wave": 2,
+              "elapsed_ms": 4.085699911229312,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 7,
+              "wave": 2,
+              "elapsed_ms": 3.455700003542006,
+              "success": true
+            }
+          ]
+        }
+      ],
+      "chat_ms": {
+        "n": 24,
+        "p50": 436.0464499332011,
+        "p95": 454.0531850012485,
+        "max": 455.2128999494016
+      },
+      "health_ms": {
+        "n": 24,
+        "p50": 3.9311499567702413,
+        "p95": 5.763439915608615,
+        "max": 6.516300025396049
+      },
+      "errors": 0,
+      "chat_requests": 24,
+      "effective_chat_rps": 17.898009978954658
+    },
+    {
+      "strategy": "baseline",
+      "stream": true,
+      "waves": [
+        {
+          "wave": 0,
+          "wall_seconds": 3.2992052000481635,
+          "records": [
+            {
+              "kind": "chat",
+              "id": 0,
+              "wave": 0,
+              "elapsed_ms": 412.1941999765113,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 1,
+              "wave": 0,
+              "elapsed_ms": 828.2805000199005,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 2,
+              "wave": 0,
+              "elapsed_ms": 1243.7825000379235,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 3,
+              "wave": 0,
+              "elapsed_ms": 1650.4388999892399,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 4,
+              "wave": 0,
+              "elapsed_ms": 2057.968399953097,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 5,
+              "wave": 0,
+              "elapsed_ms": 2470.2191000105813,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 6,
+              "wave": 0,
+              "elapsed_ms": 2877.9021999798715,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 7,
+              "wave": 0,
+              "elapsed_ms": 3284.7720000427216,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 0,
+              "wave": 0,
+              "elapsed_ms": 3221.628600033,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 1,
+              "wave": 0,
+              "elapsed_ms": 3206.8491000682116,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 2,
+              "wave": 0,
+              "elapsed_ms": 3179.5759999658912,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 3,
+              "wave": 0,
+              "elapsed_ms": 3164.657499990426,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 4,
+              "wave": 0,
+              "elapsed_ms": 3134.8824000451714,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 5,
+              "wave": 0,
+              "elapsed_ms": 3102.052199887112,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 6,
+              "wave": 0,
+              "elapsed_ms": 3089.706899947487,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 7,
+              "wave": 0,
+              "elapsed_ms": 3059.6993999788538,
+              "success": true
+            }
+          ]
+        },
+        {
+          "wave": 1,
+          "wall_seconds": 3.5622223999816924,
+          "records": [
+            {
+              "kind": "chat",
+              "id": 0,
+              "wave": 1,
+              "elapsed_ms": 413.71539991814643,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 1,
+              "wave": 1,
+              "elapsed_ms": 3556.940900045447,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 2,
+              "wave": 1,
+              "elapsed_ms": 3559.1419999254867,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 3,
+              "wave": 1,
+              "elapsed_ms": 3558.0015999730676,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 4,
+              "wave": 1,
+              "elapsed_ms": 3555.3212000522763,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 5,
+              "wave": 1,
+              "elapsed_ms": 3558.3248999901116,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 6,
+              "wave": 1,
+              "elapsed_ms": 3557.096299948171,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 7,
+              "wave": 1,
+              "elapsed_ms": 3553.7127000279725,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 0,
+              "wave": 1,
+              "elapsed_ms": 3497.6684999419376,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 1,
+              "wave": 1,
+              "elapsed_ms": 3467.701599933207,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 2,
+              "wave": 1,
+              "elapsed_ms": 3436.5334999747574,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 3,
+              "wave": 1,
+              "elapsed_ms": 3421.245799981989,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 4,
+              "wave": 1,
+              "elapsed_ms": 3390.49060002435,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 5,
+              "wave": 1,
+              "elapsed_ms": 3361.0227999743074,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 6,
+              "wave": 1,
+              "elapsed_ms": 3345.913000055589,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 7,
+              "wave": 1,
+              "elapsed_ms": 3313.2288999622688,
+              "success": true
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "wall_seconds": 3.370842000003904,
+          "records": [
+            {
+              "kind": "chat",
+              "id": 0,
+              "wave": 2,
+              "elapsed_ms": 464.39089998602867,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 1,
+              "wave": 2,
+              "elapsed_ms": 3365.929500083439,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 2,
+              "wave": 2,
+              "elapsed_ms": 3367.405700031668,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 3,
+              "wave": 2,
+              "elapsed_ms": 3366.0415000049397,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 4,
+              "wave": 2,
+              "elapsed_ms": 3364.368100068532,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 5,
+              "wave": 2,
+              "elapsed_ms": 3366.8959999922663,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 6,
+              "wave": 2,
+              "elapsed_ms": 3365.33880000934,
+              "success": true
+            },
+            {
+              "kind": "chat",
+              "id": 7,
+              "wave": 2,
+              "elapsed_ms": 3362.8659999230877,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 0,
+              "wave": 2,
+              "elapsed_ms": 3295.632899971679,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 1,
+              "wave": 2,
+              "elapsed_ms": 3265.5334000010043,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 2,
+              "wave": 2,
+              "elapsed_ms": 3249.6004999848083,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 3,
+              "wave": 2,
+              "elapsed_ms": 3219.8716999264434,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 4,
+              "wave": 2,
+              "elapsed_ms": 3189.2723999917507,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 5,
+              "wave": 2,
+              "elapsed_ms": 3174.388900049962,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 6,
+              "wave": 2,
+              "elapsed_ms": 3142.9384000366554,
+              "success": true
+            },
+            {
+              "kind": "health",
+              "id": 7,
+              "wave": 2,
+              "elapsed_ms": 3130.7554999366403,
+              "success": true
+            }
+          ]
+        }
+      ],
+      "chat_ms": {
+        "n": 24,
+        "p50": 3364.853450038936,
+        "p95": 3558.276404987555,
+        "max": 3559.1419999254867
+      },
+      "health_ms": {
+        "n": 24,
+        "p50": 3220.7501499797218,
+        "p95": 3463.0263849394396,
+        "max": 3497.6684999419376
+      },
+      "errors": 0,
+      "chat_requests": 24,
+      "effective_chat_rps": 2.345520684865537
+    }
+  ],
+  "config": {
+    "concurrent_chats": 8,
+    "health_requests_per_wave": 8,
+    "waves_per_arm": 3,
+    "simulated_provider_delay_seconds": 0.4,
+    "server_workers": 1,
+    "network": "localhost TCP",
+    "llm_calls": 0,
+    "real_model_inference": false
+  },
+  "manifest": {
+    "created_utc": "2026-11-30T04:57:29.483482+00:00",
+    "git_commit": "ab484dec1fdabab0b6a167be2f24e38f46036e9b",
+    "git_dirty": true,
+    "source_sha256": {
+      "api/main.py": "08b6577ba2894d9f36604b4e8ffc729aa97c2f84ba49be1e437c8e819bad7b2f",
+      "scripts/runtime_metadata.py": "cc306bf6354422164df7376753eab054e992552ce20e972c5cf5da7f0b25eda7",
+      "data/runtime_metadata.json": "9b19d626e3f1c4d7f28f7d5e9610c7275811d7dc7a5740e89a3a9d0180568ded",
+      "data/chunk_metadata.json": "5234c7bad726c7814e5b826d9337461d13b35c309a12a35d6107a56940989da6",
+      "data/faiss_index.bin": "c401e7b8006230a7d81d8c64e62d97b55418be17d4375d078ca0fba03de67514",
+      "evaluation/performance.py": "3710ffbf29f768f0ccf9e35a92796da0a0a6acf4fb4df33fc785c08af0ff11bb",
+      "evaluation/load_fixture.py": "bc786cf6377e9eb8491df8115bb7cfbb35ef53e07400bfa84741ac995c3bf338",
+      "evaluation/baselines/pre-optimization/api_main.py": "fdd30100f301515955f62ac914b539bf9cc6bd40cb49c8f8ec64dca607f2c8e9"
+    },
+    "python": "3.14.5",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 20,
+    "packages": {
+      "numpy": "2.5.3",
+      "faiss-cpu": "1.15.1",
+      "fastembed": "0.8.1",
+      "onnxruntime": "1.30.0",
+      "tokenizers": "0.23.2"
+    }
+  }
+}
