@@ -16,6 +16,7 @@ from dotenv import load_dotenv
 from .llm import get_provider
 from .answer_schema import normalize_response, Answer
 from .runtime_metadata import load_runtime_metadata
+from .query_rewriting import rewrite_prompt as build_rewrite_prompt
 
 
 from .retrieval import QueryEmbedder as _QueryEmbedder, MODEL_NAME as _FASTEMBED_MODEL_NAME, search
@@ -151,19 +152,7 @@ def ask_question(question, chat_history, subject_filter="All Subjects"):
     if len(chat_history) > 0:
         t_rewrite_start = time.perf_counter()
 
-        rewrite_prompt = f"""
-Previous Conversation:
-
-{history_text}
-
-Current Question:
-
-{question}
-
-Rewrite the current question into a complete standalone question.
-
-Only return the rewritten question.
-"""
+        rewrite_prompt = build_rewrite_prompt(question, chat_history)
 
         try:
             search_query = llm_provider.generate(rewrite_prompt).strip()
@@ -364,19 +353,7 @@ def ask_question_stream(question, chat_history, subject_filter="All Subjects"):
     if len(chat_history) > 0:
         t_rewrite_start = time.perf_counter()
 
-        rewrite_prompt = f"""
-Previous Conversation:
-
-{history_text}
-
-Current Question:
-
-{question}
-
-Rewrite the current question into a complete standalone question.
-
-Only return the rewritten question.
-"""
+        rewrite_prompt = build_rewrite_prompt(question, chat_history)
 
         try:
             search_query = llm_provider.generate(rewrite_prompt).strip()

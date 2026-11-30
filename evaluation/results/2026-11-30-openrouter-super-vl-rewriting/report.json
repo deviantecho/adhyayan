@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "experiment": "query_rewriting",
+  "strategies": {
+    "history_concat": {
+      "n": 12,
+      "hits_at_5": 12,
+      "mrr_at_5": 0.8083333333333332,
+      "fallback_count": 0,
+      "rewrite_ms": {
+        "n": 12,
+        "p50": 0.007549941074103117,
+        "p95": 0.012264976976439353,
+        "max": 0.015400000847876072
+      },
+      "total_retrieval_ms": {
+        "n": 12,
+        "p50": 5.519650061614811,
+        "p95": 6.678384990664199,
+        "max": 6.70440006069839
+      }
+    },
+    "llm_rewrite": {
+      "n": 12,
+      "hits_at_5": 5,
+      "mrr_at_5": 0.4166666666666667,
+      "fallback_count": 12,
+      "rewrite_ms": {
+        "n": 12,
+        "p50": 0.01829996472224593,
+        "p95": 196.00359499454467,
+        "max": 435.5347000528127
+      },
+      "total_retrieval_ms": {
+        "n": 12,
+        "p50": 4.677200049627572,
+        "p95": 201.68878007680146,
+        "max": 439.4177000503987
+      }
+    },
+    "raw": {
+      "n": 12,
+      "hits_at_5": 5,
+      "mrr_at_5": 0.4166666666666667,
+      "fallback_count": 0,
+      "rewrite_ms": {
+        "n": 12,
+        "p50": 0.000800006091594696,
+        "p95": 0.001100008375942707,
+        "max": 0.001100008375942707
+      },
+      "total_retrieval_ms": {
+        "n": 12,
+        "p50": 4.531150043476373,
+        "p95": 5.477504985174164,
+        "max": 5.579199991188943
+      }
+    }
+  },
+  "provenance": "12 AI-authored development conversations: anaphora, ellipsis and topic shifts; not independent student traffic",
+  "usage": {
+    "attempts": 1,
+    "successes": 0,
+    "priced_calls": 0,
+    "total_estimated_cost_usd": null,
+    "known_estimated_cost_usd": null,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "reported_models": [],
+    "pricing_sha256": null,
+    "note": "Gateway-reported token counts and model IDs; upstream identity/settings not independently attested. Gateway billing is unverified, so cost is unknown, not zero. Completion tokens already include any reported reasoning tokens.",
+    "provider": "openai-compatible",
+    "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+    "endpoint": "https://openrouter.ai/api/v1",
+    "usage_reported_calls": 0,
+    "provider_reported_cost_calls": 0,
+    "provider_reported_cost_usd": null,
+    "known_provider_reported_cost_usd": null
+  },
+  "manifest": {
+    "created_utc": "2026-11-30T12:51:32.766000+00:00",
+    "git_commit": "6ae61c8a4075620ba2187aecb7482a6e9adf0de6",
+    "git_dirty": true,
+    "source_sha256": {
+      "evaluation/conversations.json": "764cbba4334504e7fe31a05a12783d4b0c0593c44cdc3df88683ce9b13b32438",
+      "evaluation/rewrite_experiment.py": "c619fedbf58f9c2c1c5f7d95c3195180e7b5d16fb0768ddb499dadc0e2870a97",
+      "evaluation/model_client.py": "8189449a9793a14a34da716901a60dfd6f2006a9b985c3d22a27a8fe73ffb6dc",
+      "evaluation/pricing.json": "743f67a597771284881fc1bcfae0a26b593d69bfb2497bdb0b02b6c56d6ba81a",
+      "scripts/query_rewriting.py": "c4a60d20be849b7cc6e2ca560976485f5158fda2ddb207d867d92fc0b92085d5",
+      "scripts/retrieval.py": "0dc88865ac6503e7aa3ed23c1c2f58c62fd2b7a9d934b4f85f1a33cfbc37ff3a",
+      "data/runtime_metadata.json": "9b19d626e3f1c4d7f28f7d5e9610c7275811d7dc7a5740e89a3a9d0180568ded",
+      "data/faiss_index.bin": "c401e7b8006230a7d81d8c64e62d97b55418be17d4375d078ca0fba03de67514"
+    },
+    "python": "3.14.5",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 20,
+    "packages": {
+      "numpy": "2.5.3",
+      "faiss-cpu": "1.15.1",
+      "fastembed": "0.8.1",
+      "onnxruntime": "1.30.0",
+      "tokenizers": "0.23.2"
+    }
+  }
+}

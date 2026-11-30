@@ -1,0 +1,242 @@
+[
+  {
+    "id": "in-09",
+    "repair_attempts": 0,
+    "judgments": [
+      {
+        "doc_id": "row:460",
+        "grade": 1,
+        "rationale": "Mentions that green plants produce food by photosynthesis using sunlight and chlorophyll, but does not explain the process.",
+        "evidence_quote": "All green plants and certain bacteria which can produce food by photosynthesis come under this category and are called the producers."
+      },
+      {
+        "doc_id": "row:464",
+        "grade": 1,
+        "rationale": "States that green plants capture sunlight energy and convert it into food energy, but lacks details on how food is manufactured.",
+        "evidence_quote": "The green plants in a terrestrial ecosystem capture about 1% of the energy of sunlight that falls on their leaves and convert it into food energy."
+      },
+      {
+        "doc_id": "row:608",
+        "grade": 1,
+        "rationale": "Identifies green plants as autotrophs that use carbon dioxide and water, but does not describe the photosynthetic process.",
+        "evidence_quote": "Some organisms use simple food material obtained from inorganic sources in the form of carbon dioxide and water. These organisms, the autotrophs, include green plants and some bacteria."
+      },
+      {
+        "doc_id": "row:609",
+        "grade": 3,
+        "rationale": "Directly explains photosynthesis: autotrophs take in carbon dioxide and water, convert them into carbohydrates using sunlight and chlorophyll, and store excess as starch.",
+        "evidence_quote": "This material is taken in the form of carbon dioxide and water which is converted into carbohydrates in the presence of sunlight and chlorophyll."
+      },
+      {
+        "doc_id": "row:611",
+        "grade": 2,
+        "rationale": "Describes an experiment to show sunlight is essential for photosynthesis and mentions raw materials, but does not fully explain the manufacturing process.",
+        "evidence_quote": "Based on the two activities performed above, can we design an experiment to demonstrate that sunlight is essential for photosynthesis?"
+      },
+      {
+        "doc_id": "row:612",
+        "grade": 0,
+        "rationale": "Discusses heterotrophic nutrition in animals and fungi, not relevant to how green plants manufacture food.",
+        "evidence_quote": ""
+      },
+      {
+        "doc_id": "row:646",
+        "grade": 1,
+        "rationale": "Lists necessary conditions for autotrophic nutrition (carbon dioxide, water, sunlight, chlorophyll) in a question, but does not explain the process.",
+        "evidence_quote": "The autotrophic mode of nutrition requires (a) carbon dioxide and water. (c) sunlight. (b) chlorophyll. (d) all of the above."
+      }
+    ]
+  },
+  {
+    "id": "in-25",
+    "repair_attempts": 0,
+    "judgments": [
+      {
+        "doc_id": "row:463",
+        "grade": 2,
+        "rationale": "Describes trophic levels and states energy flows from autotrophs to heterotrophs and decomposers, but does not detail the mechanism or efficiency of transfer between levels.",
+        "evidence_quote": "the interactions among various components of the environment involves flow of energy from one component of the system to another"
+      },
+      {
+        "doc_id": "row:464",
+        "grade": 3,
+        "rationale": "Directly explains energy transfer between trophic levels, stating that an average of 10% of food eaten is turned into body mass and made available for the next level of consumers.",
+        "evidence_quote": "An average of 10% of the food eaten is turned into its own body and made available for the next level of consumers"
+      },
+      {
+        "doc_id": "row:465",
+        "grade": 3,
+        "rationale": "Clearly describes unidirectional energy flow and progressive diminution of energy at each trophic level due to losses, directly answering how energy passes between levels.",
+        "evidence_quote": "the flow of energy is unidirectional. The energy that is captured by the autotrophs does not revert back to the solar input and the energy which passes to the herbivores does not come back to autotrophs"
+      },
+      {
+        "doc_id": "row:475",
+        "grade": 1,
+        "rationale": "Mentions energy loss between trophic levels as a learned point but does not explain how energy passes between them.",
+        "evidence_quote": "There is a loss of energy as we go from one trophic level to the next, this limits the number of trophic levels in a food-chain"
+      },
+      {
+        "doc_id": "row:476",
+        "grade": 0,
+        "rationale": "Contains only exercise questions about trophic levels and waste, with no explanation of energy transfer between trophic levels.",
+        "evidence_quote": ""
+      },
+      {
+        "doc_id": "row:477",
+        "grade": 0,
+        "rationale": "Only lists exercise questions on biological magnification and waste, providing no information on energy flow between trophic levels.",
+        "evidence_quote": ""
+      },
+      {
+        "doc_id": "row:608",
+        "grade": 1,
+        "rationale": "Explains autotrophs and heterotrophs and their dependence, but does not describe energy transfer between trophic levels in an ecosystem.",
+        "evidence_quote": "the heterotrophs survival depends directly or indirectly on autotrophs"
+      },
+      {
+        "doc_id": "row:622",
+        "grade": 0,
+        "rationale": "Discusses respiration and gas exchange in organisms, not energy transfer between trophic levels in an ecosystem.",
+        "evidence_quote": ""
+      }
+    ]
+  },
+  {
+    "id": "in-27",
+    "repair_attempts": 0,
+    "judgments": [
+      {
+        "doc_id": "row:3",
+        "grade": 1,
+        "rationale": "Introduces the Fundamental Theorem of Arithmetic and states that every composite number can be written as a product of powers of primes, but does not explicitly address why the factorisation is unique.",
+        "evidence_quote": "this statement is true, and is called the Fundamental Theorem of Arithmetic"
+      },
+      {
+        "doc_id": "row:4",
+        "grade": 3,
+        "rationale": "Directly states the Fundamental Theorem of Arithmetic, explicitly declaring that the factorisation of a composite number into primes is unique apart from the order of the factors.",
+        "evidence_quote": "this factorisation is unique, apart from the order in which the prime factors occur"
+      },
+      {
+        "doc_id": "row:5",
+        "grade": 3,
+        "rationale": "Explains the uniqueness of prime factorisation in detail, noting that there is one and only one way to write a composite number as a product of primes when order is fixed, and gives the standard ascending-order convention.",
+        "evidence_quote": "given any composite number there is one and only one way to write it as a product of primes, as long as we are not particular about the order in which the primes occur"
+      },
+      {
+        "doc_id": "row:6",
+        "grade": 2,
+        "rationale": "Illustrates an application of the uniqueness property (showing 4^n cannot end in zero because its prime factorisation contains only 2), but does not explain why the factorisation itself is unique.",
+        "evidence_quote": "the uniqueness of the Fundamental Theorem of Arithmetic guarantees that there are no other primes in the factorisation of 4n"
+      },
+      {
+        "doc_id": "row:9",
+        "grade": 0,
+        "rationale": "Contains only exercise questions; no explanation of why prime factorisation is unique.",
+        "evidence_quote": ""
+      },
+      {
+        "doc_id": "row:16",
+        "grade": 2,
+        "rationale": "Summarises the Fundamental Theorem of Arithmetic, restating that the factorisation is unique apart from order, but provides no further justification or explanation.",
+        "evidence_quote": "this factorisation is unique, apart from the order in which the prime factors occur"
+      }
+    ]
+  },
+  {
+    "id": "in-39",
+    "repair_attempts": 0,
+    "judgments": [
+      {
+        "doc_id": "row:133",
+        "grade": 0,
+        "rationale": "Discusses zeroes of quadratic polynomials and parabola intersections with the x-axis, not distance between points.",
+        "evidence_quote": ""
+      },
+      {
+        "doc_id": "row:267",
+        "grade": 1,
+        "rationale": "Introduces the chapter and states that it will cover finding the distance between two points given their coordinates, but does not provide the formula or method.",
+        "evidence_quote": "you will learn how to find the distance between the two points whose coordinates are given"
+      },
+      {
+        "doc_id": "row:268",
+        "grade": 2,
+        "rationale": "Explains distance calculation for points on axes using simple subtraction and uses Pythagoras theorem for points off axes, but does not state the general distance formula.",
+        "evidence_quote": "the distance of A from C, i.e., AC = 32 42 = 5 units"
+      },
+      {
+        "doc_id": "row:269",
+        "grade": 2,
+        "rationale": "Works through examples using Pythagoras theorem for points in the same and different quadrants, but does not give the general formula.",
+        "evidence_quote": "PQ2 =PT2 +QT2 = 22 + 22 = 8 So, PQ = 2 2 units"
+      },
+      {
+        "doc_id": "row:270",
+        "grade": 3,
+        "rationale": "Derives and states the general distance formula for any two points P(x1, y1) and Q(x2, y2) using Pythagoras theorem.",
+        "evidence_quote": "PQ = x  x 2  y  y 2"
+      },
+      {
+        "doc_id": "row:283",
+        "grade": 0,
+        "rationale": "Covers section formula for dividing a line segment in a given ratio, not distance between two points.",
+        "evidence_quote": ""
+      },
+      {
+        "doc_id": "row:288",
+        "grade": 3,
+        "rationale": "Summarizes the distance formula clearly as the first key point of the chapter.",
+        "evidence_quote": "The distance between P(x , y ) and Q(x , y ) is (x  x )2  (y  y )2"
+      }
+    ]
+  },
+  {
+    "id": "in-51",
+    "repair_attempts": 0,
+    "judgments": [
+      {
+        "doc_id": "row:59",
+        "grade": 1,
+        "rationale": "Introduces the chapter and mentions extending mean to grouped data but does not explain how to calculate it from class intervals and frequencies.",
+        "evidence_quote": "extend the study of these three measures, i.e., mean, median and mode from ungrouped data to that of grouped data"
+      },
+      {
+        "doc_id": "row:62",
+        "grade": 3,
+        "rationale": "Explains the direct method: find class marks (mid-points), multiply by frequencies, sum fᵢxᵢ, divide by Σfᵢ, with a worked example.",
+        "evidence_quote": "the mid-point (or class mark) of each class can be chosen to represent the observations falling in the class. Recall that we find the mid-point of a class (or its class mark) by finding the average of its upper and lower limits."
+      },
+      {
+        "doc_id": "row:63",
+        "grade": 3,
+        "rationale": "Shows the full calculation table with class marks, fᵢxᵢ, Σfᵢxᵢ and Σfᵢ, then computes the mean using the direct method formula.",
+        "evidence_quote": "The sum of the values in the last column gives us Σ f xi. So, the mean xi of the given data is given by Σf x 1860.0 x = i i = = 62 Σf 30 i"
+      },
+      {
+        "doc_id": "row:89",
+        "grade": 0,
+        "rationale": "Discusses median of grouped data, not mean calculation.",
+        "evidence_quote": ""
+      },
+      {
+        "doc_id": "row:91",
+        "grade": 0,
+        "rationale": "Focuses on finding median height from cumulative frequency, not mean from class intervals.",
+        "evidence_quote": ""
+      },
+      {
+        "doc_id": "row:92",
+        "grade": 0,
+        "rationale": "Continues median calculation example, irrelevant to mean.",
+        "evidence_quote": ""
+      },
+      {
+        "doc_id": "row:99",
+        "grade": 2,
+        "rationale": "Summarizes three methods (direct, assumed mean, step deviation) for mean of grouped data but does not detail the steps.",
+        "evidence_quote": "The mean for grouped data can be found by : Σf x (i) the direct method : x = i i Σf i Σfd (ii) the assumed mean method : x = a + i i Σf i"
+      }
+    ]
+  }
+]

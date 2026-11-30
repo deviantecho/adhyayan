@@ -1,0 +1,21 @@
+{
+  "runs": [
+    {
+      "run": "2026-11-30-completed-ultra-graded",
+      "planned": 8,
+      "completed": 7,
+      "attempted": 8,
+      "status": "incomplete",
+      "blocked_reason": null
+    },
+    {
+      "run": "2026-11-30-completed-ultra-faithfulness",
+      "planned": 12,
+      "completed": 12,
+      "attempted": 12,
+      "status": "complete",
+      "blocked_reason": null
+    }
+  ],
+  "new_api_calls": 1
+}

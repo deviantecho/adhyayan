@@ -413,16 +413,28 @@ hallucination reduction. No evidence supports the old 32% relevance uplift,
 
 ## Future Work
 
-The next phase will strengthen evaluation with independent held-out questions:
+The planned RAG experiment tooling is now implemented: dense/BM25/hybrid and
+cross-encoder comparisons, conversational rewriting ablations, graded
+Recall@K/MRR/NDCG, claim-level LLM judging, latency/token/cost recording, and an
+[offline evaluation dashboard](evaluation/dashboard/index.html). See
+[experiment results, commands and interview explanations](evaluation/EXPERIMENTS.md).
 
-### Planned Experiments
-- **Retrieval Strategy Comparison**: Extend the measured dense/BM25 baselines with hybrid search
-- **Reranking**: Cross-encoder models to improve context selection
-- **Query Rewriting Evaluation**: Measure impact on retrieval quality
-- **Retrieval Metrics**: Recall@K, MRR, NDCG
-- **Answer Faithfulness**: LLM-as-judge evaluation
-- **Latency/Cost Analysis**: Performance vs. accuracy tradeoffs
-- **Evaluation Dashboard**: Visualize metrics and compare strategies
+The original Gemini runs produced valid results for only 4/8 pooled relevance
+queries and 2/12 faithfulness attempts. OpenRouter continuation is recorded in
+separate artifacts, including a completed 12-conversation rewrite comparison:
+raw follow-ups hit 5/12 reference sections, Nemotron Ultra rewriting 10/12, and
+history concatenation 12/12. These are small, constructed development cases.
+The latest audit now covers all 8 pooled relevance cases and all 12 answer cases:
+9 LLM judgments plus 3 deterministic empty-context refusal checks. Across 8
+substantive answers, 66/70 extracted claims were judged supported. These are
+automated development measurements, not human-verified accuracy or a measured
+hallucination reduction. Historical partial runs remain available for audit.
+
+### Remaining Evaluation Work
+- Collect independent student/teacher questions and blinded human passage labels.
+- Calibrate automated judges against independent human review and repeat the completed experiments to measure variability.
+- Evaluate promising candidates on a frozen test set after development selection.
+- Refresh dated model pricing and measure production-like latency, failures and cost.
 
 ### Additional Improvements
 - Expand to other NCERT classes (9, 11, 12)

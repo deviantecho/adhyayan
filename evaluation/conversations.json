@@ -1,0 +1,281 @@
+{
+  "provenance": "12 AI-authored development conversations: anaphora, ellipsis and topic shifts; not independent student traffic",
+  "cases": [
+    {
+      "id": "conversation-01",
+      "question": "Why must we do that?",
+      "subject": "Science",
+      "category": "anaphora",
+      "history": [
+        {
+          "role": "user",
+          "content": "We are discussing balancing chemical equations."
+        },
+        {
+          "role": "assistant",
+          "content": "An equation should obey conservation of atoms."
+        }
+      ],
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter1",
+          "section": "1.1.2 Balanced Chemical Equations"
+        }
+      ]
+    },
+    {
+      "id": "conversation-02",
+      "question": "Which gas comes out?",
+      "subject": "Science",
+      "category": "ellipsis",
+      "history": [
+        {
+          "role": "user",
+          "content": "Explain what happens when zinc reacts with dilute acid."
+        },
+        {
+          "role": "assistant",
+          "content": "Zinc reacts with the acid and bubbles appear."
+        }
+      ],
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter2",
+          "section": "2.1.2 How do Acids and Bases React with Metals?"
+        }
+      ]
+    },
+    {
+      "id": "conversation-03",
+      "question": "How do they make their food?",
+      "subject": "Science",
+      "category": "anaphora",
+      "history": [
+        {
+          "role": "user",
+          "content": "Let us study photosynthesis in green plants."
+        },
+        {
+          "role": "assistant",
+          "content": "We can discuss how plants obtain nutrition."
+        }
+      ],
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter5",
+          "section": "5.2.1 Autotrophic Nutrition"
+        }
+      ]
+    },
+    {
+      "id": "conversation-04",
+      "question": "Why did that happen before I could think?",
+      "subject": "Science",
+      "category": "anaphora",
+      "history": [
+        {
+          "role": "user",
+          "content": "I touched a hot pan and pulled my hand back immediately."
+        },
+        {
+          "role": "assistant",
+          "content": "This is an example of a reflex action."
+        }
+      ],
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter6",
+          "section": "6.1.1 What happens in Reflex Actions?"
+        }
+      ]
+    },
+    {
+      "id": "conversation-05",
+      "question": "What makes a trait inherited?",
+      "subject": "Science",
+      "category": "ellipsis",
+      "history": [
+        {
+          "role": "user",
+          "content": "What do we mean by heredity?"
+        },
+        {
+          "role": "assistant",
+          "content": "It concerns how traits pass from parents to offspring."
+        }
+      ],
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter8",
+          "section": "8.2.1 Inherited Traits"
+        }
+      ]
+    },
+    {
+      "id": "conversation-06",
+      "question": "How can it see things both near and far?",
+      "subject": "Science",
+      "category": "anaphora",
+      "history": [
+        {
+          "role": "user",
+          "content": "Explain the human eye and accommodation."
+        },
+        {
+          "role": "assistant",
+          "content": "The eye can adjust its lens to focus."
+        }
+      ],
+      "gold_sections": [
+        {
+          "subject": "science",
+          "chapter_file": "chapter10",
+          "section": "10.1.1 Power of Accommodation"
+        }
+      ]
+    },
+    {
+      "id": "conversation-07",
+      "question": "Why is that representation unique?",
+      "subject": "Mathematics",
+      "category": "anaphora",
+      "history": [
+        {
+          "role": "user",
+          "content": "We are working on real numbers and prime factorisation."
+        },
+        {
+          "role": "assistant",
+          "content": "A composite number can be written as a product of primes."
+        }
+      ],
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter1",
+          "section": "1.2 The Fundamental Theorem of Arithmetic"
+        }
+      ]
+    },
+    {
+      "id": "conversation-08",
+      "question": "What happens in the last case?",
+      "subject": "Mathematics",
+      "category": "ellipsis",
+      "history": [
+        {
+          "role": "user",
+          "content": "How can two linear equations be solved graphically?"
+        },
+        {
+          "role": "assistant",
+          "content": "Their lines may intersect, coincide, or be parallel."
+        }
+      ],
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter3",
+          "section": "3.2 Graphical Method of Solution of a Pair of Linear Equations"
+        }
+      ]
+    },
+    {
+      "id": "conversation-09",
+      "question": "Instead, how can the discriminant tell me the number of real roots?",
+      "subject": "Mathematics",
+      "category": "topic_shift",
+      "history": [
+        {
+          "role": "user",
+          "content": "We have been discussing factorisation of quadratic equations."
+        },
+        {
+          "role": "assistant",
+          "content": "That is one way to find the roots."
+        }
+      ],
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter4",
+          "section": "4.4 Nature of Roots"
+        }
+      ]
+    },
+    {
+      "id": "conversation-10",
+      "question": "What is the difference between same shape and same size?",
+      "subject": "Mathematics",
+      "category": "ellipsis",
+      "history": [
+        {
+          "role": "user",
+          "content": "We are comparing similar figures."
+        },
+        {
+          "role": "assistant",
+          "content": "They have the same shape even when their sizes differ."
+        }
+      ],
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter6",
+          "section": "6.2 Similar Figures"
+        }
+      ]
+    },
+    {
+      "id": "conversation-11",
+      "question": "Switch to trigonometry: what are sine and cosine at thirty and sixty degrees?",
+      "subject": "Mathematics",
+      "category": "topic_shift",
+      "history": [
+        {
+          "role": "user",
+          "content": "I have been studying coordinate geometry."
+        },
+        {
+          "role": "assistant",
+          "content": "We can use coordinates to locate points."
+        }
+      ],
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter8",
+          "section": "8.3 Trigonometric Ratios of Some Specific Angles"
+        }
+      ]
+    },
+    {
+      "id": "conversation-12",
+      "question": "How do I calculate the mean from that?",
+      "subject": "Mathematics",
+      "category": "anaphora",
+      "history": [
+        {
+          "role": "user",
+          "content": "Explain grouped frequency tables."
+        },
+        {
+          "role": "assistant",
+          "content": "Values are collected into intervals with frequencies."
+        }
+      ],
+      "gold_sections": [
+        {
+          "subject": "mathematics",
+          "chapter_file": "chapter13",
+          "section": "13.2 Mean of Grouped Data"
+        }
+      ]
+    }
+  ]
+}

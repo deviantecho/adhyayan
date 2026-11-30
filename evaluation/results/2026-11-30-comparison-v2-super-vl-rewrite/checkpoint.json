@@ -1,0 +1,1737 @@
+{
+  "fingerprint": "2257f8ec106bf615a29d3057fda3c8c494c4ef46a78f57ac6abb3929c1295925",
+  "config": {
+    "protocol": "source-excerpt-ids-v2",
+    "experiment": "rewrite",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "provider": "openai-compatible",
+    "endpoint": "https://openrouter.ai/api/v1",
+    "request_options": {
+      "extra_body": {
+        "reasoning": {
+          "enabled": false
+        }
+      }
+    },
+    "min_interval_seconds": 4.0,
+    "generation_tokens": 4096,
+    "judge_tokens": 8192,
+    "rewrite_tokens": 192,
+    "timeout_seconds": 120.0,
+    "same_model_bias": false,
+    "production_rag_function": false
+  },
+  "manifest": {
+    "created_utc": "2026-11-30T13:46:09.898053+00:00",
+    "git_commit": "6ae61c8a4075620ba2187aecb7482a6e9adf0de6",
+    "git_dirty": true,
+    "source_sha256": {
+      "evaluation/complete_experiments.py": "e4b1601ce1804a7b077a008a2212b54d1ca8e6cea390643eea2b24f19e72a282",
+      "evaluation/evidence_spans.py": "a49fcdc1046e3e374472b27117784978ff858871e1a7b0b10feca50552f4c4d2",
+      "evaluation/model_client.py": "8189449a9793a14a34da716901a60dfd6f2006a9b985c3d22a27a8fe73ffb6dc",
+      "evaluation/faithfulness.py": "fed401c7d159fcc9c8eaf0d47592819cc5b9bb5e48604b41ee5cc5db8a6cac07",
+      "evaluation/metrics.py": "db189bf1e030ca1756afc3850d1e4b3aec2f1eab2d33eed05e63a1452dce59e6",
+      "evaluation/pooled_judgments.py": "ef38d59910ef28067a793b5c2d543aace353ae7b8faae297fb5cbc81b94d4550",
+      "evaluation/benchmark.py": "fc539a48316a90f057d9b524d4bbb8e5c39c76cec1b4a9d2d7de948c48c65026",
+      "evaluation/questions.json": "7f997cc8484087a644260349f3d5951db68d993ab12742382f9764405da065a7",
+      "evaluation/conversations.json": "764cbba4334504e7fe31a05a12783d4b0c0593c44cdc3df88683ce9b13b32438",
+      "scripts/rag_engine.py": "e9a292bd7de66d8e29628fe935e1c512e919f7b8ed71b3d8e37871d9e6c5d5bd",
+      "scripts/query_rewriting.py": "c4a60d20be849b7cc6e2ca560976485f5158fda2ddb207d867d92fc0b92085d5",
+      "scripts/retrieval.py": "0dc88865ac6503e7aa3ed23c1c2f58c62fd2b7a9d934b4f85f1a33cfbc37ff3a",
+      "scripts/answer_schema.py": "c590aa66c4f1fd71a340072446dd35da7abcd179324a754d181718140354db03",
+      "data/runtime_metadata.json": "9b19d626e3f1c4d7f28f7d5e9610c7275811d7dc7a5740e89a3a9d0180568ded",
+      "data/faiss_index.bin": "c401e7b8006230a7d81d8c64e62d97b55418be17d4375d078ca0fba03de67514",
+      "evaluation/results/2026-11-30-openrouter-ultra-graded/worksheet.json": "10e8acaad0381f7957d06d8de5fe2e624b06ca740165558316644bbbbef5419a",
+      "evaluation/results/2026-11-30-openrouter-ultra-graded/scoped-run.json": "0c233911ecdfb8cfeacb17719d851f2622438e1a33a932dcda68e0484da43f94",
+      "evaluation/results/2026-11-30-openrouter-ultra-graded/bm25-run.json": "681e638dad74753cd9e186273e3da2c7fc01a2e1e48abf34e122909cca1b3fc2"
+    },
+    "python": "3.14.5",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 20,
+    "packages": {
+      "numpy": "2.5.3",
+      "faiss-cpu": "1.15.1",
+      "fastembed": "0.8.1",
+      "onnxruntime": "1.30.0",
+      "tokenizers": "0.23.2"
+    }
+  },
+  "records": {
+    "conversation-01": {
+      "id": "conversation-01",
+      "question": "Why must we do that?",
+      "status": "ok",
+      "strategy": "llm_rewrite",
+      "history": [
+        {
+          "role": "user",
+          "content": "We are discussing balancing chemical equations."
+        },
+        {
+          "role": "assistant",
+          "content": "An equation should obey conservation of atoms."
+        }
+      ],
+      "retrieval_query": "Why must a chemical equation obey the conservation of atoms?",
+      "rewrite_ms": 900.2446999074891,
+      "total_retrieval_ms": 907.568599912338,
+      "retrieved": [
+        {
+          "row": 338,
+          "section": "1.1.1 Writing a Chemical Equation",
+          "score": 0.45177024602890015
+        },
+        {
+          "row": 339,
+          "section": "1.1.2 Balanced Chemical Equations",
+          "score": 0.4386434257030487
+        },
+        {
+          "row": 342,
+          "section": "1.1.2 Balanced Chemical Equations",
+          "score": 0.4080122411251068
+        },
+        {
+          "row": 535,
+          "section": "3.3 HOW DO METALS AND NON-----METALS REACT?????",
+          "score": 0.35361748933792114
+        },
+        {
+          "row": 343,
+          "section": "1.1.2 Balanced Chemical Equations",
+          "score": 0.35211053490638733
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 0.5
+    },
+    "conversation-02": {
+      "id": "conversation-02",
+      "question": "Which gas comes out?",
+      "status": "ok",
+      "strategy": "llm_rewrite",
+      "history": [
+        {
+          "role": "user",
+          "content": "Explain what happens when zinc reacts with dilute acid."
+        },
+        {
+          "role": "assistant",
+          "content": "Zinc reacts with the acid and bubbles appear."
+        }
+      ],
+      "retrieval_query": "Which gas is released when zinc reacts with dilute acid?",
+      "rewrite_ms": 3272.9284999659285,
+      "total_retrieval_ms": 3282.4895000085235,
+      "retrieved": [
+        {
+          "row": 534,
+          "section": "3.2.5 The Reactivity Series",
+          "score": 0.5409935116767883
+        },
+        {
+          "row": 480,
+          "section": "2.1.2 How do Acids and Bases React with Metals?",
+          "score": 0.5258241891860962
+        },
+        {
+          "row": 546,
+          "section": "3.4.4 Extracting Metals in the Middle of the Activity Series",
+          "score": 0.48016494512557983
+        },
+        {
+          "row": 337,
+          "section": "1.1 CHEMICAL EQUATIONS",
+          "score": 0.4732365310192108
+        },
+        {
+          "row": 530,
+          "section": "3.2.3 What happens when Metals react with Acids?",
+          "score": 0.47313204407691956
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 0.5
+    },
+    "conversation-03": {
+      "id": "conversation-03",
+      "question": "How do they make their food?",
+      "status": "ok",
+      "strategy": "llm_rewrite",
+      "history": [
+        {
+          "role": "user",
+          "content": "Let us study photosynthesis in green plants."
+        },
+        {
+          "role": "assistant",
+          "content": "We can discuss how plants obtain nutrition."
+        }
+      ],
+      "retrieval_query": "How do green plants make their food through photosynthesis?",
+      "rewrite_ms": 3949.9518000520766,
+      "total_retrieval_ms": 3961.53240010608,
+      "retrieved": [
+        {
+          "row": 609,
+          "section": "5.2.1 Autotrophic Nutrition",
+          "score": 0.5797677040100098
+        },
+        {
+          "row": 464,
+          "section": "13.1.1 Food Chains and Webs",
+          "score": 0.5757596492767334
+        },
+        {
+          "row": 637,
+          "section": "5.4.2 Transportation in Plants",
+          "score": 0.5702944993972778
+        },
+        {
+          "row": 611,
+          "section": "5.2.1 Autotrophic Nutrition",
+          "score": 0.534258246421814
+        },
+        {
+          "row": 460,
+          "section": "1.3 ECO-----SYSTEM ————— WHAT ARE ITS COMPONENTS?????",
+          "score": 0.49383893609046936
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 1.0
+    },
+    "conversation-04": {
+      "id": "conversation-04",
+      "question": "Why did that happen before I could think?",
+      "status": "ok",
+      "strategy": "llm_rewrite",
+      "history": [
+        {
+          "role": "user",
+          "content": "I touched a hot pan and pulled my hand back immediately."
+        },
+        {
+          "role": "assistant",
+          "content": "This is an example of a reflex action."
+        }
+      ],
+      "retrieval_query": "Why did I pull my hand back from the hot pan before I could think?",
+      "rewrite_ms": 4278.356300084852,
+      "total_retrieval_ms": 4286.5247001172975,
+      "retrieved": [],
+      "reference_section_hit_at_5": 0,
+      "reference_section_mrr_at_5": 0.0
+    },
+    "conversation-05": {
+      "id": "conversation-05",
+      "question": "What makes a trait inherited?",
+      "status": "ok",
+      "strategy": "llm_rewrite",
+      "history": [
+        {
+          "role": "user",
+          "content": "What do we mean by heredity?"
+        },
+        {
+          "role": "assistant",
+          "content": "It concerns how traits pass from parents to offspring."
+        }
+      ],
+      "retrieval_query": "What makes a trait inherited from parents to offspring?",
+      "rewrite_ms": 3703.864600043744,
+      "total_retrieval_ms": 3709.818899980746,
+      "retrieved": [
+        {
+          "row": 714,
+          "section": "8.2 HEREDITY",
+          "score": 0.6482352018356323
+        },
+        {
+          "row": 722,
+          "section": "8.2.3 How do these Traits get Expressed?",
+          "score": 0.6370233297348022
+        },
+        {
+          "row": 716,
+          "section": "8.2.2 Rules for the Inheritance of Traits –––––",
+          "score": 0.5685833692550659
+        },
+        {
+          "row": 725,
+          "section": "8.2.4 Sex Determination",
+          "score": 0.5571801066398621
+        },
+        {
+          "row": 718,
+          "section": "8.2.2 Rules for the Inheritance of Traits –––––",
+          "score": 0.5461455583572388
+        }
+      ],
+      "reference_section_hit_at_5": 0,
+      "reference_section_mrr_at_5": 0.0
+    },
+    "conversation-06": {
+      "id": "conversation-06",
+      "question": "How can it see things both near and far?",
+      "status": "ok",
+      "strategy": "llm_rewrite",
+      "history": [
+        {
+          "role": "user",
+          "content": "Explain the human eye and accommodation."
+        },
+        {
+          "role": "assistant",
+          "content": "The eye can adjust its lens to focus."
+        }
+      ],
+      "retrieval_query": "How does the human eye adjust its lens to focus on objects at different distances, allowing it to see things both near and far?",
+      "rewrite_ms": 4139.912399929017,
+      "total_retrieval_ms": 4149.336399859749,
+      "retrieved": [
+        {
+          "row": 367,
+          "section": "10.1.1 Power of Accommodation",
+          "score": 0.6354864835739136
+        },
+        {
+          "row": 366,
+          "section": "10.1 THE HUMAN EYE",
+          "score": 0.5611657500267029
+        },
+        {
+          "row": 365,
+          "section": "10.1 THE HUMAN EYE",
+          "score": 0.5491747856140137
+        },
+        {
+          "row": 369,
+          "section": "10.1.1 Power of Accommodation",
+          "score": 0.5157124400138855
+        },
+        {
+          "row": 368,
+          "section": "10.1.1 Power of Accommodation",
+          "score": 0.49386000633239746
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 1.0
+    },
+    "conversation-07": {
+      "id": "conversation-07",
+      "question": "Why is that representation unique?",
+      "status": "ok",
+      "strategy": "llm_rewrite",
+      "history": [
+        {
+          "role": "user",
+          "content": "We are working on real numbers and prime factorisation."
+        },
+        {
+          "role": "assistant",
+          "content": "A composite number can be written as a product of primes."
+        }
+      ],
+      "retrieval_query": "Why is the prime factorization of a composite number unique?",
+      "rewrite_ms": 3859.4538000179455,
+      "total_retrieval_ms": 3865.4292001156136,
+      "retrieved": [
+        {
+          "row": 5,
+          "section": "1.2 The Fundamental Theorem of Arithmetic",
+          "score": 0.6731559634208679
+        },
+        {
+          "row": 3,
+          "section": "1.2 The Fundamental Theorem of Arithmetic",
+          "score": 0.6090772151947021
+        },
+        {
+          "row": 16,
+          "section": "1.4 Summary",
+          "score": 0.563599169254303
+        },
+        {
+          "row": 4,
+          "section": "1.2 The Fundamental Theorem of Arithmetic",
+          "score": 0.549212634563446
+        },
+        {
+          "row": 6,
+          "section": "1.2 The Fundamental Theorem of Arithmetic",
+          "score": 0.5112866163253784
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 1.0
+    },
+    "conversation-08": {
+      "id": "conversation-08",
+      "question": "What happens in the last case?",
+      "status": "ok",
+      "strategy": "llm_rewrite",
+      "history": [
+        {
+          "role": "user",
+          "content": "How can two linear equations be solved graphically?"
+        },
+        {
+          "role": "assistant",
+          "content": "Their lines may intersect, coincide, or be parallel."
+        }
+      ],
+      "retrieval_query": "What happens when the lines representing two linear equations are parallel?",
+      "rewrite_ms": 4002.5334999663755,
+      "total_retrieval_ms": 4009.5300999237224,
+      "retrieved": [
+        {
+          "row": 170,
+          "section": "3.4 Summary",
+          "score": 0.6815106868743896
+        },
+        {
+          "row": 149,
+          "section": "3.2 Graphical Method of Solution of a Pair of Linear Equations",
+          "score": 0.6384828686714172
+        },
+        {
+          "row": 151,
+          "section": "3.2 Graphical Method of Solution of a Pair of Linear Equations",
+          "score": 0.5946152806282043
+        },
+        {
+          "row": 150,
+          "section": "3.2 Graphical Method of Solution of a Pair of Linear Equations",
+          "score": 0.5647242069244385
+        },
+        {
+          "row": 152,
+          "section": "3.2 Graphical Method of Solution of a Pair of Linear Equations",
+          "score": 0.5370101928710938
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 0.5
+    },
+    "conversation-09": {
+      "id": "conversation-09",
+      "question": "Instead, how can the discriminant tell me the number of real roots?",
+      "status": "ok",
+      "strategy": "llm_rewrite",
+      "history": [
+        {
+          "role": "user",
+          "content": "We have been discussing factorisation of quadratic equations."
+        },
+        {
+          "role": "assistant",
+          "content": "That is one way to find the roots."
+        }
+      ],
+      "retrieval_query": "How can the discriminant of a quadratic equation be used to determine the number of real roots?",
+      "rewrite_ms": 4069.3708000471815,
+      "total_retrieval_ms": 4077.2637999616563,
+      "retrieved": [
+        {
+          "row": 185,
+          "section": "4.4 Nature of Roots",
+          "score": 0.6203464269638062
+        },
+        {
+          "row": 186,
+          "section": "4.4 Nature of Roots",
+          "score": 0.5923905372619629
+        },
+        {
+          "row": 190,
+          "section": "4.5 Summary",
+          "score": 0.5726546049118042
+        },
+        {
+          "row": 188,
+          "section": "4.4 Nature of Roots",
+          "score": 0.5523753762245178
+        },
+        {
+          "row": 191,
+          "section": "4.5 Summary",
+          "score": 0.5233722925186157
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 1.0
+    },
+    "conversation-10": {
+      "id": "conversation-10",
+      "question": "What is the difference between same shape and same size?",
+      "status": "ok",
+      "strategy": "llm_rewrite",
+      "history": [
+        {
+          "role": "user",
+          "content": "We are comparing similar figures."
+        },
+        {
+          "role": "assistant",
+          "content": "They have the same shape even when their sizes differ."
+        }
+      ],
+      "retrieval_query": "What is the difference between having the same shape and having the same size?",
+      "rewrite_ms": 3923.6719000618905,
+      "total_retrieval_ms": 3933.5777000524104,
+      "retrieved": [
+        {
+          "row": 237,
+          "section": "6.2 Similar Figures",
+          "score": 0.485956609249115
+        },
+        {
+          "row": 264,
+          "section": "6.5 Summary",
+          "score": 0.45103126764297485
+        },
+        {
+          "row": 235,
+          "section": "6.2 Similar Figures",
+          "score": 0.42062631249427795
+        },
+        {
+          "row": 236,
+          "section": "6.2 Similar Figures",
+          "score": 0.3988429009914398
+        },
+        {
+          "row": 240,
+          "section": "6.2 Similar Figures",
+          "score": 0.3856693208217621
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 1.0
+    },
+    "conversation-11": {
+      "id": "conversation-11",
+      "question": "Switch to trigonometry: what are sine and cosine at thirty and sixty degrees?",
+      "status": "ok",
+      "strategy": "llm_rewrite",
+      "history": [
+        {
+          "role": "user",
+          "content": "I have been studying coordinate geometry."
+        },
+        {
+          "role": "assistant",
+          "content": "We can use coordinates to locate points."
+        }
+      ],
+      "retrieval_query": "What are the values of sine and cosine at thirty degrees and sixty degrees?",
+      "rewrite_ms": 4007.1357999695465,
+      "total_retrieval_ms": 4013.911599991843,
+      "retrieved": [
+        {
+          "row": 318,
+          "section": "8.5 Summary",
+          "score": 0.6225287318229675
+        },
+        {
+          "row": 310,
+          "section": "8.3 Trigonometric Ratios of Some Specific Angles",
+          "score": 0.6164287328720093
+        },
+        {
+          "row": 308,
+          "section": "8.3 Trigonometric Ratios of Some Specific Angles",
+          "score": 0.616268515586853
+        },
+        {
+          "row": 305,
+          "section": "8.3 Trigonometric Ratios of Some Specific Angles",
+          "score": 0.5769326686859131
+        },
+        {
+          "row": 311,
+          "section": "8.3 Trigonometric Ratios of Some Specific Angles",
+          "score": 0.574455738067627
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 0.5
+    },
+    "conversation-12": {
+      "id": "conversation-12",
+      "question": "How do I calculate the mean from that?",
+      "status": "ok",
+      "strategy": "llm_rewrite",
+      "history": [
+        {
+          "role": "user",
+          "content": "Explain grouped frequency tables."
+        },
+        {
+          "role": "assistant",
+          "content": "Values are collected into intervals with frequencies."
+        }
+      ],
+      "retrieval_query": "How do I calculate the mean from a grouped frequency table?",
+      "rewrite_ms": 3902.374100056477,
+      "total_retrieval_ms": 3911.5739001426846,
+      "retrieved": [
+        {
+          "row": 61,
+          "section": "13.2 Mean of Grouped Data",
+          "score": 0.7061894536018372
+        },
+        {
+          "row": 62,
+          "section": "13.2 Mean of Grouped Data",
+          "score": 0.6864838004112244
+        },
+        {
+          "row": 63,
+          "section": "13.2 Mean of Grouped Data",
+          "score": 0.6202352643013
+        },
+        {
+          "row": 85,
+          "section": "13.4 Median of Grouped Data",
+          "score": 0.5967731475830078
+        },
+        {
+          "row": 99,
+          "section": "13.5 Summary",
+          "score": 0.5935026407241821
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 1.0
+    }
+  },
+  "events": [
+    {
+      "case_id": "conversation-01",
+      "stage": "rewrite",
+      "status": "ok",
+      "error_type": null
+    },
+    {
+      "case_id": "conversation-02",
+      "stage": "rewrite",
+      "status": "ok",
+      "error_type": null
+    },
+    {
+      "case_id": "conversation-03",
+      "stage": "rewrite",
+      "status": "ok",
+      "error_type": null
+    },
+    {
+      "case_id": "conversation-04",
+      "stage": "rewrite",
+      "status": "ok",
+      "error_type": null
+    },
+    {
+      "case_id": "conversation-05",
+      "stage": "rewrite",
+      "status": "ok",
+      "error_type": null
+    },
+    {
+      "case_id": "conversation-06",
+      "stage": "rewrite",
+      "status": "ok",
+      "error_type": null
+    },
+    {
+      "case_id": "conversation-07",
+      "stage": "rewrite",
+      "status": "ok",
+      "error_type": null
+    },
+    {
+      "case_id": "conversation-08",
+      "stage": "rewrite",
+      "status": "ok",
+      "error_type": null
+    },
+    {
+      "case_id": "conversation-09",
+      "stage": "rewrite",
+      "status": "ok",
+      "error_type": null
+    },
+    {
+      "case_id": "conversation-10",
+      "stage": "rewrite",
+      "status": "ok",
+      "error_type": null
+    },
+    {
+      "case_id": "conversation-11",
+      "stage": "rewrite",
+      "status": "ok",
+      "error_type": null
+    },
+    {
+      "case_id": "conversation-12",
+      "stage": "rewrite",
+      "status": "ok",
+      "error_type": null
+    }
+  ],
+  "blocked_reason": null,
+  "baselines": [
+    {
+      "id": "conversation-01",
+      "strategy": "raw",
+      "question": "Why must we do that?",
+      "history": [
+        {
+          "role": "user",
+          "content": "We are discussing balancing chemical equations."
+        },
+        {
+          "role": "assistant",
+          "content": "An equation should obey conservation of atoms."
+        }
+      ],
+      "retrieval_query": "Why must we do that?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 4.110799985937774,
+      "retrieved": [],
+      "reference_section_hit_at_5": 0,
+      "reference_section_mrr_at_5": 0.0
+    },
+    {
+      "id": "conversation-01",
+      "strategy": "history_concat",
+      "question": "Why must we do that?",
+      "history": [
+        {
+          "role": "user",
+          "content": "We are discussing balancing chemical equations."
+        },
+        {
+          "role": "assistant",
+          "content": "An equation should obey conservation of atoms."
+        }
+      ],
+      "retrieval_query": "We are discussing balancing chemical equations.\nAn equation should obey conservation of atoms.\nWhy must we do that?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 5.28060004580766,
+      "retrieved": [
+        {
+          "row": 339,
+          "section": "1.1.2 Balanced Chemical Equations",
+          "score": 0.6018406748771667
+        },
+        {
+          "row": 338,
+          "section": "1.1.1 Writing a Chemical Equation",
+          "score": 0.5858386754989624
+        },
+        {
+          "row": 342,
+          "section": "1.1.2 Balanced Chemical Equations",
+          "score": 0.5561435222625732
+        },
+        {
+          "row": 340,
+          "section": "1.1.2 Balanced Chemical Equations",
+          "score": 0.49490755796432495
+        },
+        {
+          "row": 362,
+          "section": "1.3.1 Corrosion",
+          "score": 0.4919567406177521
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 1.0
+    },
+    {
+      "id": "conversation-02",
+      "strategy": "raw",
+      "question": "Which gas comes out?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Explain what happens when zinc reacts with dilute acid."
+        },
+        {
+          "role": "assistant",
+          "content": "Zinc reacts with the acid and bubbles appear."
+        }
+      ],
+      "retrieval_query": "Which gas comes out?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 3.339800052344799,
+      "retrieved": [
+        {
+          "row": 352,
+          "section": "1.2.2 Decomposition Reaction",
+          "score": 0.4376826584339142
+        },
+        {
+          "row": 620,
+          "section": "5.3 RESPIRATION",
+          "score": 0.3518162965774536
+        },
+        {
+          "row": 639,
+          "section": "5.5 EXCRETION",
+          "score": 0.32477039098739624
+        },
+        {
+          "row": 571,
+          "section": "4.2 Saturated and Unsaturated Carbon Compounds",
+          "score": 0.3182018995285034
+        },
+        {
+          "row": 583,
+          "section": "4.3 Combustion",
+          "score": 0.30026257038116455
+        }
+      ],
+      "reference_section_hit_at_5": 0,
+      "reference_section_mrr_at_5": 0.0
+    },
+    {
+      "id": "conversation-02",
+      "strategy": "history_concat",
+      "question": "Which gas comes out?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Explain what happens when zinc reacts with dilute acid."
+        },
+        {
+          "role": "assistant",
+          "content": "Zinc reacts with the acid and bubbles appear."
+        }
+      ],
+      "retrieval_query": "Explain what happens when zinc reacts with dilute acid.\nZinc reacts with the acid and bubbles appear.\nWhich gas comes out?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 4.312200006097555,
+      "retrieved": [
+        {
+          "row": 480,
+          "section": "2.1.2 How do Acids and Bases React with Metals?",
+          "score": 0.6152362823486328
+        },
+        {
+          "row": 530,
+          "section": "3.2.3 What happens when Metals react with Acids?",
+          "score": 0.525356650352478
+        },
+        {
+          "row": 534,
+          "section": "3.2.5 The Reactivity Series",
+          "score": 0.5193060636520386
+        },
+        {
+          "row": 529,
+          "section": "3.2.3 What happens when Metals react with Acids?",
+          "score": 0.5129889249801636
+        },
+        {
+          "row": 481,
+          "section": "2.1.2 How do Acids and Bases React with Metals?",
+          "score": 0.5046338438987732
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 1.0
+    },
+    {
+      "id": "conversation-03",
+      "strategy": "raw",
+      "question": "How do they make their food?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Let us study photosynthesis in green plants."
+        },
+        {
+          "role": "assistant",
+          "content": "We can discuss how plants obtain nutrition."
+        }
+      ],
+      "retrieval_query": "How do they make their food?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 3.3492998918518424,
+      "retrieved": [
+        {
+          "row": 612,
+          "section": "5.2.2 Heterotrophic Nutrition",
+          "score": 0.396414190530777
+        },
+        {
+          "row": 463,
+          "section": "13.1.1 Food Chains and Webs",
+          "score": 0.36376988887786865
+        },
+        {
+          "row": 608,
+          "section": "5.2 NUTRITION",
+          "score": 0.35496941208839417
+        },
+        {
+          "row": 464,
+          "section": "13.1.1 Food Chains and Webs",
+          "score": 0.3496965169906616
+        },
+        {
+          "row": 617,
+          "section": "5.2.3 How do Organisms obtain their Nutrition?",
+          "score": 0.33853745460510254
+        }
+      ],
+      "reference_section_hit_at_5": 0,
+      "reference_section_mrr_at_5": 0.0
+    },
+    {
+      "id": "conversation-03",
+      "strategy": "history_concat",
+      "question": "How do they make their food?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Let us study photosynthesis in green plants."
+        },
+        {
+          "role": "assistant",
+          "content": "We can discuss how plants obtain nutrition."
+        }
+      ],
+      "retrieval_query": "Let us study photosynthesis in green plants.\nWe can discuss how plants obtain nutrition.\nHow do they make their food?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 4.1413001017645,
+      "retrieved": [
+        {
+          "row": 611,
+          "section": "5.2.1 Autotrophic Nutrition",
+          "score": 0.6297178268432617
+        },
+        {
+          "row": 646,
+          "section": "5.5.2 Excretion in Plants",
+          "score": 0.611378014087677
+        },
+        {
+          "row": 609,
+          "section": "5.2.1 Autotrophic Nutrition",
+          "score": 0.6046744585037231
+        },
+        {
+          "row": 464,
+          "section": "13.1.1 Food Chains and Webs",
+          "score": 0.5784898996353149
+        },
+        {
+          "row": 612,
+          "section": "5.2.2 Heterotrophic Nutrition",
+          "score": 0.5520474910736084
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 1.0
+    },
+    {
+      "id": "conversation-04",
+      "strategy": "raw",
+      "question": "Why did that happen before I could think?",
+      "history": [
+        {
+          "role": "user",
+          "content": "I touched a hot pan and pulled my hand back immediately."
+        },
+        {
+          "role": "assistant",
+          "content": "This is an example of a reflex action."
+        }
+      ],
+      "retrieval_query": "Why did that happen before I could think?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 3.5788000095635653,
+      "retrieved": [],
+      "reference_section_hit_at_5": 0,
+      "reference_section_mrr_at_5": 0.0
+    },
+    {
+      "id": "conversation-04",
+      "strategy": "history_concat",
+      "question": "Why did that happen before I could think?",
+      "history": [
+        {
+          "role": "user",
+          "content": "I touched a hot pan and pulled my hand back immediately."
+        },
+        {
+          "role": "assistant",
+          "content": "This is an example of a reflex action."
+        }
+      ],
+      "retrieval_query": "I touched a hot pan and pulled my hand back immediately.\nThis is an example of a reflex action.\nWhy did that happen before I could think?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 4.726200015284121,
+      "retrieved": [
+        {
+          "row": 651,
+          "section": "6.1.1 What happens in Reflex Actions?",
+          "score": 0.5631082057952881
+        },
+        {
+          "row": 652,
+          "section": "6.1.1 What happens in Reflex Actions?",
+          "score": 0.5117129683494568
+        },
+        {
+          "row": 654,
+          "section": "6.1.1 What happens in Reflex Actions?",
+          "score": 0.4397694170475006
+        },
+        {
+          "row": 657,
+          "section": "6.1.2 Human Brain",
+          "score": 0.4054233431816101
+        },
+        {
+          "row": 653,
+          "section": "6.1.1 What happens in Reflex Actions?",
+          "score": 0.3779168725013733
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 1.0
+    },
+    {
+      "id": "conversation-05",
+      "strategy": "raw",
+      "question": "What makes a trait inherited?",
+      "history": [
+        {
+          "role": "user",
+          "content": "What do we mean by heredity?"
+        },
+        {
+          "role": "assistant",
+          "content": "It concerns how traits pass from parents to offspring."
+        }
+      ],
+      "retrieval_query": "What makes a trait inherited?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 3.471900010481477,
+      "retrieved": [
+        {
+          "row": 714,
+          "section": "8.2 HEREDITY",
+          "score": 0.6049062013626099
+        },
+        {
+          "row": 722,
+          "section": "8.2.3 How do these Traits get Expressed?",
+          "score": 0.5797392129898071
+        },
+        {
+          "row": 716,
+          "section": "8.2.2 Rules for the Inheritance of Traits –––––",
+          "score": 0.5618735551834106
+        },
+        {
+          "row": 718,
+          "section": "8.2.2 Rules for the Inheritance of Traits –––––",
+          "score": 0.5457444787025452
+        },
+        {
+          "row": 725,
+          "section": "8.2.4 Sex Determination",
+          "score": 0.539295494556427
+        }
+      ],
+      "reference_section_hit_at_5": 0,
+      "reference_section_mrr_at_5": 0.0
+    },
+    {
+      "id": "conversation-05",
+      "strategy": "history_concat",
+      "question": "What makes a trait inherited?",
+      "history": [
+        {
+          "role": "user",
+          "content": "What do we mean by heredity?"
+        },
+        {
+          "role": "assistant",
+          "content": "It concerns how traits pass from parents to offspring."
+        }
+      ],
+      "retrieval_query": "What do we mean by heredity?\nIt concerns how traits pass from parents to offspring.\nWhat makes a trait inherited?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 4.383800085633993,
+      "retrieved": [
+        {
+          "row": 714,
+          "section": "8.2 HEREDITY",
+          "score": 0.7102036476135254
+        },
+        {
+          "row": 716,
+          "section": "8.2.2 Rules for the Inheritance of Traits –––––",
+          "score": 0.5768945217132568
+        },
+        {
+          "row": 722,
+          "section": "8.2.3 How do these Traits get Expressed?",
+          "score": 0.5698272585868835
+        },
+        {
+          "row": 725,
+          "section": "8.2.4 Sex Determination",
+          "score": 0.5615759491920471
+        },
+        {
+          "row": 715,
+          "section": "8.2.1 Inherited Traits",
+          "score": 0.5258111357688904
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 0.2
+    },
+    {
+      "id": "conversation-06",
+      "strategy": "raw",
+      "question": "How can it see things both near and far?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Explain the human eye and accommodation."
+        },
+        {
+          "role": "assistant",
+          "content": "The eye can adjust its lens to focus."
+        }
+      ],
+      "retrieval_query": "How can it see things both near and far?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 3.8878999184817076,
+      "retrieved": [
+        {
+          "row": 369,
+          "section": "10.1.1 Power of Accommodation",
+          "score": 0.4576118290424347
+        },
+        {
+          "row": 386,
+          "section": "10.6.2 Why is the colour of the clear Sky Blue?",
+          "score": 0.4177721440792084
+        },
+        {
+          "row": 368,
+          "section": "10.1.1 Power of Accommodation",
+          "score": 0.405478298664093
+        },
+        {
+          "row": 367,
+          "section": "10.1.1 Power of Accommodation",
+          "score": 0.39967596530914307
+        },
+        {
+          "row": 380,
+          "section": "10.5 ATMOSPHERIC REFRACTION",
+          "score": 0.3902182877063751
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 1.0
+    },
+    {
+      "id": "conversation-06",
+      "strategy": "history_concat",
+      "question": "How can it see things both near and far?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Explain the human eye and accommodation."
+        },
+        {
+          "role": "assistant",
+          "content": "The eye can adjust its lens to focus."
+        }
+      ],
+      "retrieval_query": "Explain the human eye and accommodation.\nThe eye can adjust its lens to focus.\nHow can it see things both near and far?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 4.469499923288822,
+      "retrieved": [
+        {
+          "row": 367,
+          "section": "10.1.1 Power of Accommodation",
+          "score": 0.7266709208488464
+        },
+        {
+          "row": 371,
+          "section": "10.1.1 Power of Accommodation",
+          "score": 0.6401330828666687
+        },
+        {
+          "row": 368,
+          "section": "10.1.1 Power of Accommodation",
+          "score": 0.631081223487854
+        },
+        {
+          "row": 369,
+          "section": "10.1.1 Power of Accommodation",
+          "score": 0.6185245513916016
+        },
+        {
+          "row": 366,
+          "section": "10.1 THE HUMAN EYE",
+          "score": 0.6062785983085632
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 1.0
+    },
+    {
+      "id": "conversation-07",
+      "strategy": "raw",
+      "question": "Why is that representation unique?",
+      "history": [
+        {
+          "role": "user",
+          "content": "We are working on real numbers and prime factorisation."
+        },
+        {
+          "role": "assistant",
+          "content": "A composite number can be written as a product of primes."
+        }
+      ],
+      "retrieval_query": "Why is that representation unique?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 3.3493000082671642,
+      "retrieved": [],
+      "reference_section_hit_at_5": 0,
+      "reference_section_mrr_at_5": 0.0
+    },
+    {
+      "id": "conversation-07",
+      "strategy": "history_concat",
+      "question": "Why is that representation unique?",
+      "history": [
+        {
+          "role": "user",
+          "content": "We are working on real numbers and prime factorisation."
+        },
+        {
+          "role": "assistant",
+          "content": "A composite number can be written as a product of primes."
+        }
+      ],
+      "retrieval_query": "We are working on real numbers and prime factorisation.\nA composite number can be written as a product of primes.\nWhy is that representation unique?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 4.6397000551223755,
+      "retrieved": [
+        {
+          "row": 5,
+          "section": "1.2 The Fundamental Theorem of Arithmetic",
+          "score": 0.6624966859817505
+        },
+        {
+          "row": 3,
+          "section": "1.2 The Fundamental Theorem of Arithmetic",
+          "score": 0.6392636299133301
+        },
+        {
+          "row": 4,
+          "section": "1.2 The Fundamental Theorem of Arithmetic",
+          "score": 0.5590804815292358
+        },
+        {
+          "row": 16,
+          "section": "1.4 Summary",
+          "score": 0.5188037753105164
+        },
+        {
+          "row": 2,
+          "section": "1.2 The Fundamental Theorem of Arithmetic",
+          "score": 0.4777842164039612
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 1.0
+    },
+    {
+      "id": "conversation-08",
+      "strategy": "raw",
+      "question": "What happens in the last case?",
+      "history": [
+        {
+          "role": "user",
+          "content": "How can two linear equations be solved graphically?"
+        },
+        {
+          "role": "assistant",
+          "content": "Their lines may intersect, coincide, or be parallel."
+        }
+      ],
+      "retrieval_query": "What happens in the last case?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 3.392399987205863,
+      "retrieved": [],
+      "reference_section_hit_at_5": 0,
+      "reference_section_mrr_at_5": 0.0
+    },
+    {
+      "id": "conversation-08",
+      "strategy": "history_concat",
+      "question": "What happens in the last case?",
+      "history": [
+        {
+          "role": "user",
+          "content": "How can two linear equations be solved graphically?"
+        },
+        {
+          "role": "assistant",
+          "content": "Their lines may intersect, coincide, or be parallel."
+        }
+      ],
+      "retrieval_query": "How can two linear equations be solved graphically?\nTheir lines may intersect, coincide, or be parallel.\nWhat happens in the last case?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 4.677199991419911,
+      "retrieved": [
+        {
+          "row": 170,
+          "section": "3.4 Summary",
+          "score": 0.7356438040733337
+        },
+        {
+          "row": 149,
+          "section": "3.2 Graphical Method of Solution of a Pair of Linear Equations",
+          "score": 0.7145431637763977
+        },
+        {
+          "row": 151,
+          "section": "3.2 Graphical Method of Solution of a Pair of Linear Equations",
+          "score": 0.657145619392395
+        },
+        {
+          "row": 152,
+          "section": "3.2 Graphical Method of Solution of a Pair of Linear Equations",
+          "score": 0.6393275260925293
+        },
+        {
+          "row": 154,
+          "section": "3.2 Graphical Method of Solution of a Pair of Linear Equations",
+          "score": 0.6002514958381653
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 0.5
+    },
+    {
+      "id": "conversation-09",
+      "strategy": "raw",
+      "question": "Instead, how can the discriminant tell me the number of real roots?",
+      "history": [
+        {
+          "role": "user",
+          "content": "We have been discussing factorisation of quadratic equations."
+        },
+        {
+          "role": "assistant",
+          "content": "That is one way to find the roots."
+        }
+      ],
+      "retrieval_query": "Instead, how can the discriminant tell me the number of real roots?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 3.9579999865964055,
+      "retrieved": [
+        {
+          "row": 185,
+          "section": "4.4 Nature of Roots",
+          "score": 0.5118352174758911
+        },
+        {
+          "row": 186,
+          "section": "4.4 Nature of Roots",
+          "score": 0.506732702255249
+        },
+        {
+          "row": 191,
+          "section": "4.5 Summary",
+          "score": 0.5005084276199341
+        },
+        {
+          "row": 188,
+          "section": "4.4 Nature of Roots",
+          "score": 0.4967024624347687
+        },
+        {
+          "row": 190,
+          "section": "4.5 Summary",
+          "score": 0.48220568895339966
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 1.0
+    },
+    {
+      "id": "conversation-09",
+      "strategy": "history_concat",
+      "question": "Instead, how can the discriminant tell me the number of real roots?",
+      "history": [
+        {
+          "role": "user",
+          "content": "We have been discussing factorisation of quadratic equations."
+        },
+        {
+          "role": "assistant",
+          "content": "That is one way to find the roots."
+        }
+      ],
+      "retrieval_query": "We have been discussing factorisation of quadratic equations.\nThat is one way to find the roots.\nInstead, how can the discriminant tell me the number of real roots?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 4.947899957187474,
+      "retrieved": [
+        {
+          "row": 190,
+          "section": "4.5 Summary",
+          "score": 0.631996214389801
+        },
+        {
+          "row": 185,
+          "section": "4.4 Nature of Roots",
+          "score": 0.5892342925071716
+        },
+        {
+          "row": 182,
+          "section": "4.3 Solution of a Quadratic Equation by Factorisation",
+          "score": 0.5489434003829956
+        },
+        {
+          "row": 186,
+          "section": "4.4 Nature of Roots",
+          "score": 0.5397371053695679
+        },
+        {
+          "row": 188,
+          "section": "4.4 Nature of Roots",
+          "score": 0.5228768587112427
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 0.5
+    },
+    {
+      "id": "conversation-10",
+      "strategy": "raw",
+      "question": "What is the difference between same shape and same size?",
+      "history": [
+        {
+          "role": "user",
+          "content": "We are comparing similar figures."
+        },
+        {
+          "role": "assistant",
+          "content": "They have the same shape even when their sizes differ."
+        }
+      ],
+      "retrieval_query": "What is the difference between same shape and same size?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 3.733599907718599,
+      "retrieved": [
+        {
+          "row": 237,
+          "section": "6.2 Similar Figures",
+          "score": 0.4974552392959595
+        },
+        {
+          "row": 264,
+          "section": "6.5 Summary",
+          "score": 0.4684038758277893
+        },
+        {
+          "row": 235,
+          "section": "6.2 Similar Figures",
+          "score": 0.4327343702316284
+        },
+        {
+          "row": 236,
+          "section": "6.2 Similar Figures",
+          "score": 0.41386866569519043
+        },
+        {
+          "row": 240,
+          "section": "6.2 Similar Figures",
+          "score": 0.4035106599330902
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 1.0
+    },
+    {
+      "id": "conversation-10",
+      "strategy": "history_concat",
+      "question": "What is the difference between same shape and same size?",
+      "history": [
+        {
+          "role": "user",
+          "content": "We are comparing similar figures."
+        },
+        {
+          "role": "assistant",
+          "content": "They have the same shape even when their sizes differ."
+        }
+      ],
+      "retrieval_query": "We are comparing similar figures.\nThey have the same shape even when their sizes differ.\nWhat is the difference between same shape and same size?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 4.281400004401803,
+      "retrieved": [
+        {
+          "row": 237,
+          "section": "6.2 Similar Figures",
+          "score": 0.6310007572174072
+        },
+        {
+          "row": 264,
+          "section": "6.5 Summary",
+          "score": 0.6142202615737915
+        },
+        {
+          "row": 236,
+          "section": "6.2 Similar Figures",
+          "score": 0.5990781784057617
+        },
+        {
+          "row": 235,
+          "section": "6.2 Similar Figures",
+          "score": 0.5959279537200928
+        },
+        {
+          "row": 240,
+          "section": "6.2 Similar Figures",
+          "score": 0.5547380447387695
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 1.0
+    },
+    {
+      "id": "conversation-11",
+      "strategy": "raw",
+      "question": "Switch to trigonometry: what are sine and cosine at thirty and sixty degrees?",
+      "history": [
+        {
+          "role": "user",
+          "content": "I have been studying coordinate geometry."
+        },
+        {
+          "role": "assistant",
+          "content": "We can use coordinates to locate points."
+        }
+      ],
+      "retrieval_query": "Switch to trigonometry: what are sine and cosine at thirty and sixty degrees?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 4.319999949075282,
+      "retrieved": [
+        {
+          "row": 310,
+          "section": "8.3 Trigonometric Ratios of Some Specific Angles",
+          "score": 0.6072677373886108
+        },
+        {
+          "row": 318,
+          "section": "8.5 Summary",
+          "score": 0.5934123396873474
+        },
+        {
+          "row": 308,
+          "section": "8.3 Trigonometric Ratios of Some Specific Angles",
+          "score": 0.57371985912323
+        },
+        {
+          "row": 305,
+          "section": "8.3 Trigonometric Ratios of Some Specific Angles",
+          "score": 0.5606753826141357
+        },
+        {
+          "row": 311,
+          "section": "8.3 Trigonometric Ratios of Some Specific Angles",
+          "score": 0.5514931082725525
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 1.0
+    },
+    {
+      "id": "conversation-11",
+      "strategy": "history_concat",
+      "question": "Switch to trigonometry: what are sine and cosine at thirty and sixty degrees?",
+      "history": [
+        {
+          "role": "user",
+          "content": "I have been studying coordinate geometry."
+        },
+        {
+          "role": "assistant",
+          "content": "We can use coordinates to locate points."
+        }
+      ],
+      "retrieval_query": "I have been studying coordinate geometry.\nWe can use coordinates to locate points.\nSwitch to trigonometry: what are sine and cosine at thirty and sixty degrees?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 4.915900062769651,
+      "retrieved": [
+        {
+          "row": 318,
+          "section": "8.5 Summary",
+          "score": 0.5421910285949707
+        },
+        {
+          "row": 310,
+          "section": "8.3 Trigonometric Ratios of Some Specific Angles",
+          "score": 0.529197096824646
+        },
+        {
+          "row": 305,
+          "section": "8.3 Trigonometric Ratios of Some Specific Angles",
+          "score": 0.5286480188369751
+        },
+        {
+          "row": 304,
+          "section": "8.3 Trigonometric Ratios of Some Specific Angles",
+          "score": 0.5142074227333069
+        },
+        {
+          "row": 308,
+          "section": "8.3 Trigonometric Ratios of Some Specific Angles",
+          "score": 0.5076901912689209
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 0.5
+    },
+    {
+      "id": "conversation-12",
+      "strategy": "raw",
+      "question": "How do I calculate the mean from that?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Explain grouped frequency tables."
+        },
+        {
+          "role": "assistant",
+          "content": "Values are collected into intervals with frequencies."
+        }
+      ],
+      "retrieval_query": "How do I calculate the mean from that?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 3.383000032044947,
+      "retrieved": [
+        {
+          "row": 61,
+          "section": "13.2 Mean of Grouped Data",
+          "score": 0.5201694369316101
+        },
+        {
+          "row": 74,
+          "section": "13.2 Mean of Grouped Data",
+          "score": 0.5156000852584839
+        },
+        {
+          "row": 72,
+          "section": "13.2 Mean of Grouped Data",
+          "score": 0.5086331963539124
+        },
+        {
+          "row": 76,
+          "section": "13.2 Mean of Grouped Data",
+          "score": 0.48634982109069824
+        },
+        {
+          "row": 75,
+          "section": "13.2 Mean of Grouped Data",
+          "score": 0.4825034439563751
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 1.0
+    },
+    {
+      "id": "conversation-12",
+      "strategy": "history_concat",
+      "question": "How do I calculate the mean from that?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Explain grouped frequency tables."
+        },
+        {
+          "role": "assistant",
+          "content": "Values are collected into intervals with frequencies."
+        }
+      ],
+      "retrieval_query": "Explain grouped frequency tables.\nValues are collected into intervals with frequencies.\nHow do I calculate the mean from that?",
+      "status": "ok",
+      "rewrite_ms": 0,
+      "total_retrieval_ms": 4.358800011686981,
+      "retrieved": [
+        {
+          "row": 62,
+          "section": "13.2 Mean of Grouped Data",
+          "score": 0.7106142640113831
+        },
+        {
+          "row": 61,
+          "section": "13.2 Mean of Grouped Data",
+          "score": 0.6815075874328613
+        },
+        {
+          "row": 63,
+          "section": "13.2 Mean of Grouped Data",
+          "score": 0.6472540497779846
+        },
+        {
+          "row": 59,
+          "section": "13.1 Introduction",
+          "score": 0.6133222579956055
+        },
+        {
+          "row": 99,
+          "section": "13.5 Summary",
+          "score": 0.6074928045272827
+        }
+      ],
+      "reference_section_hit_at_5": 1,
+      "reference_section_mrr_at_5": 1.0
+    }
+  ]
+}

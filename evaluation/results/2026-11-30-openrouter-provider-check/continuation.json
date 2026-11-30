@@ -1,0 +1,9 @@
+{
+  "super_vl_rewriting": "../2026-11-30-openrouter-super-vl-rewriting/report.json",
+  "super_vl_api_attempts": 1,
+  "super_vl_api_successes": 0,
+  "super_vl_outcome": "HTTP 429; raw-query fallbacks, not model quality",
+  "ernie_recheck": "ernie-recheck/calls.jsonl",
+  "ernie_recheck_outcome": "HTTP 429",
+  "comparison_complete": false
+}

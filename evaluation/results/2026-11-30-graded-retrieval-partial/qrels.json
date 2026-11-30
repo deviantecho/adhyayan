@@ -1,0 +1,44 @@
+{
+  "corpus_sha256": "9b19d626e3f1c4d7f28f7d5e9610c7275811d7dc7a5740e89a3a9d0180568ded",
+  "scope": "pooled",
+  "assessor_type": "llm",
+  "assessor": "Gemini automated judge; validated partial subset",
+  "status": "machine_labeled",
+  "queries": {
+    "in-01": {
+      "row:338": 2,
+      "row:339": 3,
+      "row:340": 1,
+      "row:341": 1,
+      "row:342": 1,
+      "row:360": 3,
+      "row:588": 0
+    },
+    "in-27": {
+      "row:3": 1,
+      "row:4": 3,
+      "row:5": 3,
+      "row:6": 2,
+      "row:9": 1,
+      "row:16": 3
+    },
+    "in-33": {
+      "row:172": 1,
+      "row:173": 1,
+      "row:174": 1,
+      "row:180": 2,
+      "row:181": 3,
+      "row:182": 3,
+      "row:190": 3
+    },
+    "in-51": {
+      "row:59": 1,
+      "row:62": 2,
+      "row:63": 3,
+      "row:89": 0,
+      "row:91": 0,
+      "row:92": 0,
+      "row:99": 3
+    }
+  }
+}

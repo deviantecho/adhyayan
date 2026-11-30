@@ -1,0 +1,184 @@
+[
+  {
+    "id": "in-01",
+    "judgments": [
+      {
+        "doc_id": "row:338",
+        "grade": 2,
+        "rationale": "This document explains that if the number of atoms is not the same on both sides of an equation, then the equation is unbalanced because the mass is not the same on both sides. This directly relates to the conservation of mass, which is the underlying reason for balancing atoms.",
+        "evidence_quote": "If not, then the equation is unbalanced because the mass is not the same on both sides of the equation."
+      },
+      {
+        "doc_id": "row:339",
+        "grade": 3,
+        "rationale": "This document directly answers the question by stating that the law of conservation of mass dictates that mass can neither be created nor destroyed, meaning the total mass and thus the number of atoms of each element must remain the same before and after a reaction.",
+        "evidence_quote": "Recall the law of conservation of mass that you studied in Class IX; mass can neither be created nor destroyed in a chemical reaction. That is, the total mass of the elements present in the products of a chemical reaction has to be equal to the total mass of the elements present in the reactants. In other words, the number of atoms of each element remains the same, before and after a chemical reaction. Hence, we need to balance a skeletal chemical equation."
+      },
+      {
+        "doc_id": "row:340",
+        "grade": 1,
+        "rationale": "This document describes the process of balancing chemical equations and mentions that formulae cannot be altered to balance atoms, implying the number of atoms must be conserved. However, it doesn't explicitly state *why* the number of atoms must stay equal.",
+        "evidence_quote": "To equalise the number of atoms, it must be remembered that we cannot alter the formulae of the compounds or elements involved in the reactions."
+      },
+      {
+        "doc_id": "row:341",
+        "grade": 1,
+        "rationale": "This document continues the step-by-step process of balancing a chemical equation, emphasizing the need to equalize the number of atoms on both sides. It doesn't explain the fundamental reason *why* this equalization is necessary.",
+        "evidence_quote": "To equalise the number of H atoms, make the number of molecules of hydrogen as four on the RHS."
+      },
+      {
+        "doc_id": "row:342",
+        "grade": 1,
+        "rationale": "This document concludes the balancing method, stating that the numbers of atoms of elements on both sides of the equation are equal once balanced. It describes *how* to balance but not *why* it's required.",
+        "evidence_quote": "The numbers of atoms of elements on both sides of Eq. (1.9) are equal. This equation is now balanced."
+      },
+      {
+        "doc_id": "row:360",
+        "grade": 3,
+        "rationale": "This document explicitly states that a chemical equation is balanced so that the numbers of atoms of each type involved in a chemical reaction are the same on both sides, and that equations must always be balanced. It links this to the conservation of atoms.",
+        "evidence_quote": "A chemical equation is balanced so that the numbers of atoms of each type involved in a chemical reaction are the same on the reactant and product sides of the equation. Equations must always be balanced."
+      },
+      {
+        "doc_id": "row:588",
+        "grade": 0,
+        "rationale": "This document discusses substitution reactions and oxidation reactions but does not address why the number of atoms must stay equal on both sides of a reaction.",
+        "evidence_quote": ""
+      }
+    ]
+  },
+  {
+    "id": "in-27",
+    "judgments": [
+      {
+        "doc_id": "row:3",
+        "grade": 1,
+        "rationale": "This document introduces the concept of factorizing composite numbers into products of primes and states the Fundamental Theorem of Arithmetic, but it does not explain why the factorization is unique.",
+        "evidence_quote": "This leads us to a conjecture that every composite number can be written as the product of powers of primes. In fact, this statement is true, and is called the Fundamental Theorem of Arithmetic because of its basic crucial importance to the study of integers."
+      },
+      {
+        "doc_id": "row:4",
+        "grade": 3,
+        "rationale": "This document directly states the Fundamental Theorem of Arithmetic, which includes the uniqueness of prime factorization, and explicitly mentions that the factorisation is unique apart from the order of prime factors. It also attributes the first correct proof to Carl Friedrich Gauss.",
+        "evidence_quote": "Theorem 1.1 (Fundamental Theorem of Arithmetic) : Every composite number can be expressed (factorised) as a product of primes, and this factorisation is unique, apart from the order in which the prime factors occur. An equivalent version of Theorem 1.2 was probably first recorded as Proposition 14 of Book IX in Euclid’s Elements, before it came to be known as the Fundamental Theorem of Arithmetic. However, the first correct proof was given by Carl Friedrich Gauss in his Disquisitiones Arithmeticae."
+      },
+      {
+        "doc_id": "row:5",
+        "grade": 3,
+        "rationale": "This document elaborates on the uniqueness aspect of the prime factorization, clarifying that the order of primes does not affect uniqueness. It provides an example and reiterates the statement of uniqueness.",
+        "evidence_quote": "It says that given any composite number it can be factorised as a product of prime numbers in a ‘unique’ way, except for the order in which the primes occur. That is, given any composite number there is one and only one way to write it as a product of primes, as long as we are not particular about the order in which the primes occur. So, for example, we regard 2 × 3 × 5 × 7 as the same as 3 × 5 × 7 × 2, or any other possible order in which these primes are written. This fact is also stated in the following form: The prime factorisation of a natural number is unique, except for the order of its factors."
+      },
+      {
+        "doc_id": "row:6",
+        "grade": 2,
+        "rationale": "This document uses the uniqueness of the Fundamental Theorem of Arithmetic to solve an example problem, demonstrating its application. While it doesn't explain *why* it's unique, it reinforces the concept of uniqueness.",
+        "evidence_quote": "So, the uniqueness of the Fundamental Theorem of Arithmetic guarantees that there are no other primes in the factorisation of 4n. So, there is no natural number n for which 4n ends with the digit zero."
+      },
+      {
+        "doc_id": "row:9",
+        "grade": 1,
+        "rationale": "This document provides exercises related to prime factorization and LCM/HCF, which are applications of the Fundamental Theorem of Arithmetic. However, it does not explain the uniqueness of prime factorization itself.",
+        "evidence_quote": "3. Find the LCM and HCF of the following integers by applying the prime factorisation method."
+      },
+      {
+        "doc_id": "row:16",
+        "grade": 3,
+        "rationale": "This document summarizes the Fundamental Theorem of Arithmetic, explicitly stating that every composite number's prime factorization is unique, apart from the order of factors.",
+        "evidence_quote": "1. The Fundamental Theorem of Arithmetic : Every composite number can be expressed (factorised) as a product of primes, and this factorisation is unique, apart from the order in which the prime factors occur."
+      }
+    ]
+  },
+  {
+    "id": "in-33",
+    "judgments": [
+      {
+        "doc_id": "row:172",
+        "grade": 1,
+        "rationale": "This document introduces quadratic equations and provides an example of how a real-life situation leads to one. It mentions that Babylonians knew how to find two positive numbers with a given sum and product, which is equivalent to solving a quadratic equation, but it does not explain how to solve it by splitting into factors.",
+        "evidence_quote": "Many people believe that Babylonians were the first to solve quadratic equations. For instance, they knew how to find two positive numbers with a given positive sum and a given positive product, and this problem is equivalent to solving a quadratic equation of the form x2 – px + q = 0."
+      },
+      {
+        "doc_id": "row:173",
+        "grade": 1,
+        "rationale": "This document discusses the history of solving quadratic equations and mentions different methods like the quadratic formula and completing the square. However, it does not explain the method of solving by splitting into factors.",
+        "evidence_quote": "In this chapter, you will study quadratic equations, and various ways of finding their roots. You will also see some applications of quadratic equations in daily life situations."
+      },
+      {
+        "doc_id": "row:174",
+        "grade": 1,
+        "rationale": "This document defines quadratic equations and provides examples of real-world situations that can be represented by them. It does not, however, explain how to solve them by splitting into factors.",
+        "evidence_quote": "A quadratic equation in the variable x is an equation of the form ax2 + bx + c = 0, where a, b, c are real numbers, a  0. For example, 2x2 + x – 300 = 0 is a quadratic equation."
+      },
+      {
+        "doc_id": "row:180",
+        "grade": 2,
+        "rationale": "This document introduces the concept of finding roots by factorisation and explicitly states that it will use the knowledge of splitting middle terms to find roots. It sets up an example but the full solution is in the next document.",
+        "evidence_quote": "You have learnt in Class IX, how to factorise quadratic polynomials by splitting their middle terms. We shall use this knowledge for finding the roots of a quadratic equation. Let us see how. Example 3 : Find the roots of the equation 2x2 – 5x + 3 = 0, by factorisation. Solution : Let us first split the middle term – 5x as –2x –3x"
+      },
+      {
+        "doc_id": "row:181",
+        "grade": 3,
+        "rationale": "This document directly answers the question by providing a step-by-step example of how to solve a quadratic equation by splitting the middle term and then factorizing it into two linear factors, equating each to zero to find the roots.",
+        "evidence_quote": "Example 3 : Find the roots of the equation 2x2 – 5x + 3 = 0, by factorisation. Solution : Let us first split the middle term – 5x as –2x –3x [because (–2x) × (–3x) = 6x2 = (2x2) × 3]. So, 2x2 – 5x + 3 = 2x2 – 2x – 3x + 3 = 2x (x – 1) –3(x – 1) = (2x – 3)(x – 1) Now, 2x2 – 5x + 3 = 0 can be rewritten as (2x – 3)(x – 1) = 0. So, the values of x for which 2x2 – 5x + 3 = 0 are the same for which (2x – 3)(x – 1) = 0, i.e., either 2x – 3 = 0 or x – 1 = 0.3 Now, 2x – 3 = 0 gives x and x – 1 = 0 gives x = 1.2 3/2 So, x and x = 1 are the solutions of the equation. In other words, 1 and are the roots of the equation 2x2 – 5x + 3 = 0.2 Verify that these are the roots of the given equation. Note that we have found the roots of 2x2 – 5x + 3 = 0 by factorising 2x2 – 5x + 3 into two linear factors and equating each factor to zero."
+      },
+      {
+        "doc_id": "row:182",
+        "grade": 3,
+        "rationale": "This document continues to provide examples of solving quadratic equations by factorisation, demonstrating the process of splitting the middle term and then setting each resulting factor to zero to find the roots. It reinforces the method described in the previous document.",
+        "evidence_quote": "Example 4 : Find the roots of the quadratic equation 6x2 – x – 2 = 0. Solution : We have 6x2 – x – 2 =6x2 + 3x – 4x – 2 =3x (2x + 1) – 2 (2x + 1) =(3x – 2)(2x + 1) The roots of 6x2 – x – 2 = 0 are the values of x for which (3x – 2)(2x + 1) = 0 Therefore, 3x – 2 = 0 or 2x + 1 = 0, 2/3 1/2 i.e., x = or x =  2/3 1/2 Therefore, the roots of 6x2 – x – 2 = 0 are and – ."
+      },
+      {
+        "doc_id": "row:190",
+        "grade": 3,
+        "rationale": "This document summarizes the key points of the chapter, including a direct statement on how to find roots by factorizing a quadratic equation into a product of two linear factors and equating each factor to zero.",
+        "evidence_quote": "If we can factorise ax2 + bx + c, a  0, into a product of two linear factors, then the roots of the quadratic equation ax2 + bx + c = 0 can be found by equating each factor to zero."
+      }
+    ]
+  },
+  {
+    "id": "in-51",
+    "judgments": [
+      {
+        "doc_id": "row:59",
+        "grade": 1,
+        "rationale": "This document introduces the concept of finding the mean for grouped data but does not explain the calculation method.",
+        "evidence_quote": "In this chapter, we shall extend the study of these three measures, i.e., mean, median and mode from ungrouped data to that of grouped data."
+      },
+      {
+        "doc_id": "row:62",
+        "grade": 2,
+        "rationale": "This document begins to explain how to calculate the mean for grouped data by introducing class intervals and the concept of class marks (mid-points) as representatives. It sets up the process but the full calculation is in the next document.",
+        "evidence_quote": "Now, for each class-interval, we require a point which would serve as the representative of the whole class. It is assumed that the frequency of each class- interval is centred around its mid-point. So the mid-point (or class mark) of each class can be chosen to represent the observations falling in the class. Recall that we find the mid-point of a class (or its class mark) by finding the average of its upper and lower limits."
+      },
+      {
+        "doc_id": "row:63",
+        "grade": 3,
+        "rationale": "This document directly explains how to calculate the mean from class intervals and their frequencies using the direct method. It details the steps of finding class marks, multiplying by frequencies, summing these products, and dividing by the total frequency.",
+        "evidence_quote": "That is, Upperclasslimit +Lowerclasslimit Class mark = 10+25 With reference to Table 13.2, for the class 10-25, the class mark is , i.e., 2/17.5. Similarly, we can find the class marks of the remaining class intervals. We put them in Table 13.3. These class marks serve as our x’s. Now, in general, for the ith i class interval, we have the frequency f corresponding to the class mark x. We can i i now proceed to compute the mean in the same manner as in Example 1. Table 13.3 Class interval Number of students (f) Class mark (x) f x i i i i 10 - 25 2 17.5 35.0 25 - 40 3 32.5 97.5 40 - 55 7 47.5 332.5 55 - 70 6 62.5 375.0 70 - 85 6 77.5 465.0 85 - 100 6 92.5 555.0 Total Σ f = 30 Σ f x = 1860.0 i i i The sum of the values in the last column gives us Σ f xi. So, the mean xi of the given data is given by Σf x 1860.0 x = i i = = 62 Σf 30 i This new method of finding the mean is known"
+      },
+      {
+        "doc_id": "row:89",
+        "grade": 0,
+        "rationale": "This document discusses the median of grouped data, not the mean.",
+        "evidence_quote": ""
+      },
+      {
+        "doc_id": "row:91",
+        "grade": 0,
+        "rationale": "This document discusses the median of grouped data, not the mean.",
+        "evidence_quote": ""
+      },
+      {
+        "doc_id": "row:92",
+        "grade": 0,
+        "rationale": "This document discusses the median of grouped data, not the mean.",
+        "evidence_quote": ""
+      },
+      {
+        "doc_id": "row:99",
+        "grade": 3,
+        "rationale": "This document provides a summary of the methods to calculate the mean for grouped data, including the direct method, assumed mean method, and step deviation method, all of which use class intervals and frequencies.",
+        "evidence_quote": "1. The mean for grouped data can be found by : Σf x (i) the direct method : x = i i Σf i Σfd (ii) the assumed mean method : x = a + i i Σf i fu  (i) the step deviation method : x  a   i i h,  f i  with the assumption that the frequency of a class is centred at its mid-point, called its class mark."
+      }
+    ]
+  }
+]

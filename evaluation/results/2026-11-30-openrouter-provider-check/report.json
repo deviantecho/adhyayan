@@ -1,0 +1,26 @@
+{
+  "experiment": "provider_availability",
+  "scope": "One minimal completion per requested model; not an answer-quality benchmark. Probes used default reasoning, unlike the subsequent reasoning-disabled evaluation.",
+  "models": [
+    {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "ok",
+      "error_code": null,
+      "latency_ms": 2379.825499956496
+    },
+    {
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "status": "error",
+      "error_code": 429,
+      "latency_ms": 384.33189992792904
+    },
+    {
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "status": "ok",
+      "error_code": null,
+      "latency_ms": 814.5482999971136
+    }
+  ],
+  "remaining_free_requests_before_evaluation": 46,
+  "daily_free_request_limit": 50
+}

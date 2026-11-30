@@ -7,6 +7,17 @@ The subsequent optimization work and stronger systems measurements are in
 [OPTIMIZATION_RESULTS.md](OPTIMIZATION_RESULTS.md). The earlier audit remains
 a historical baseline; its numbers are not silently replaced by new runs.
 
+The remaining RAG experiments are implemented and documented in
+[EXPERIMENTS.md](EXPERIMENTS.md), including conversational rewriting, graded
+Recall/MRR/NDCG, real-answer LLM judging, token/cost recording, rerun commands and
+interview explanations. Open the [offline dashboard](dashboard/index.html) to
+compare the recorded runs. Live judging is partial because of quota and invalid
+quotes; the dashboard retains sample sizes and failures alongside every score.
+The dashboard now includes light/dark themes, metric switching and readable
+question-level evidence. Gemini, local OmniRoute and HTTPS OpenAI-compatible
+evaluation adapters are available; see the provider setup and access diagnosis
+in [EXPERIMENTS.md](EXPERIMENTS.md#provider-continuation-status).
+
 ## Run the local benchmark
 
 From the repository root, using the project virtual environment:
@@ -227,3 +238,13 @@ retry after a failed development comparison.
 
 Mocked tests establish implementation behavior, not model accuracy or real
 provider speed. The saved benchmark uses actual MiniLM inference and FAISS.
+
+### OpenRouter continuation
+
+Copy `evaluation/provider.env.example` to the ignored root file `evaluation-provider.env` and supply your key there. The harness uses the documented `https://openrouter.ai/api/v1` endpoint. Select a route with `--provider openai-compatible --model MODEL_ID`. The November 30 provider checks and experiments are saved in `results/2026-11-30-openrouter-*`; see [EXPERIMENTS.md](EXPERIMENTS.md) for results, failed calls, quota limits, and interview wording.
+
+OpenRouter-reported costs are stored separately from standard-rate estimates. A reported zero is not an inferred zero for failed calls. The explicitly logged `EVAL_REASONING_ENABLED=false` option applies only to OpenRouter. Keep it consistent when comparing model runs.
+
+### Current completed results
+
+`completion-status.json` lists the current completed runs: 8/8 relevance pools, 12/12 answer-audit cases (9 LLM judgments and 3 deterministic refusal controls), and 12/12 rewrite cases for each of Ultra, Super VL, and ERNIE. `model-comparison.json` contains the verified three-model comparison. Historical partial trials remain in the repository and are labeled separately in the dashboard. See [EXPERIMENTS.md](EXPERIMENTS.md) for methods, limits, and interview wording.

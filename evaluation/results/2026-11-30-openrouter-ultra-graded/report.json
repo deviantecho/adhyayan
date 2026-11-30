@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "experiment": "graded_retrieval",
+  "status": "needs_labels",
+  "scope": "LLM-generated pooled judgments; not human validated",
+  "attempted_queries": 8,
+  "labeled_queries": 5,
+  "pooled_documents": 58,
+  "errors": [
+    {
+      "id": "in-01",
+      "error_type": "ValueError"
+    },
+    {
+      "id": "in-15",
+      "error_type": "ValueError"
+    },
+    {
+      "id": "in-33",
+      "error_type": "ValueError"
+    }
+  ],
+  "strategies": null,
+  "usage": {
+    "attempts": 11,
+    "successes": 11,
+    "priced_calls": 0,
+    "total_estimated_cost_usd": null,
+    "known_estimated_cost_usd": null,
+    "prompt_tokens": 33175,
+    "output_tokens": 7000,
+    "reported_models": [
+      "nvidia/nemotron-3-ultra-550b-a55b:free"
+    ],
+    "pricing_sha256": null,
+    "note": "Gateway-reported token counts and model IDs; upstream identity/settings not independently attested. Gateway billing is unverified, so cost is unknown, not zero. Completion tokens already include any reported reasoning tokens.",
+    "provider": "openai-compatible",
+    "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "endpoint": "https://openrouter.ai/api/v1",
+    "usage_reported_calls": 11,
+    "provider_reported_cost_calls": 11,
+    "provider_reported_cost_usd": 0,
+    "known_provider_reported_cost_usd": 0
+  },
+  "manifest": {
+    "created_utc": "2026-11-30T12:37:02.666729+00:00",
+    "git_commit": "6ae61c8a4075620ba2187aecb7482a6e9adf0de6",
+    "git_dirty": true,
+    "source_sha256": {
+      "evaluation/results/2026-11-30/per-query.json": "59a1ba5d3224072063360ab7eb05fea3efc8d1797d2c856947aa0923851222dd",
+      "evaluation/results/2026-11-30/report.json": "6b6691347bb343c855bc2766fd03c16bb3030fb74091e819cbdb38d0a7a6549b",
+      "data/runtime_metadata.json": "9b19d626e3f1c4d7f28f7d5e9610c7275811d7dc7a5740e89a3a9d0180568ded",
+      "evaluation/pooled_judgments.py": "ef38d59910ef28067a793b5c2d543aace353ae7b8faae297fb5cbc81b94d4550",
+      "evaluation/metrics.py": "db189bf1e030ca1756afc3850d1e4b3aec2f1eab2d33eed05e63a1452dce59e6",
+      "evaluation/model_client.py": "8189449a9793a14a34da716901a60dfd6f2006a9b985c3d22a27a8fe73ffb6dc",
+      "evaluation/pricing.json": "743f67a597771284881fc1bcfae0a26b593d69bfb2497bdb0b02b6c56d6ba81a"
+    },
+    "python": "3.14.5",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 20,
+    "packages": {
+      "numpy": "2.5.3",
+      "faiss-cpu": "1.15.1",
+      "fastembed": "0.8.1",
+      "onnxruntime": "1.30.0",
+      "tokenizers": "0.23.2"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "scope": "Three-model query rewriting on the same 12 constructed development conversations; no independent human validation. API timing excludes deliberate pacing. Failed attempts remain in each source log.",
+  "source_sha256": {
+    "evaluation/conversations.json": "764cbba4334504e7fe31a05a12783d4b0c0593c44cdc3df88683ce9b13b32438",
+    "scripts/query_rewriting.py": "c4a60d20be849b7cc6e2ca560976485f5158fda2ddb207d867d92fc0b92085d5",
+    "data/runtime_metadata.json": "9b19d626e3f1c4d7f28f7d5e9610c7275811d7dc7a5740e89a3a9d0180568ded",
+    "data/faiss_index.bin": "c401e7b8006230a7d81d8c64e62d97b55418be17d4375d078ca0fba03de67514"
+  },
+  "models": [
+    {
+      "label": "Nemotron Ultra",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "report": "evaluation/results/2026-11-30-openrouter-ultra-rewriting/report.json",
+      "cases": 12,
+      "hits_at_5": 10,
+      "mrr_at_5": 0.6666666666666666,
+      "api_attempts": 12,
+      "failed_api_calls": 0,
+      "successful_api_latency_ms": {
+        "n": 12,
+        "p50": 1019.398899981752,
+        "p95": 2528.922235016943,
+        "max": 3182.680999976583
+      }
+    },
+    {
+      "label": "Nemotron Super VL",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "report": "evaluation/results/2026-11-30-comparison-v2-super-vl-rewrite/report.json",
+      "cases": 12,
+      "hits_at_5": 10,
+      "mrr_at_5": 0.6666666666666666,
+      "api_attempts": 12,
+      "failed_api_calls": 0,
+      "successful_api_latency_ms": {
+        "n": 12,
+        "p50": 417.3759000841528,
+        "p95": 770.4062500037251,
+        "max": 898.7768000224605
+      }
+    },
+    {
+      "label": "ERNIE Flash",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "report": "evaluation/results/2026-11-30-comparison-v2-ernie-rewrite/report.json",
+      "cases": 12,
+      "hits_at_5": 11,
+      "mrr_at_5": 0.7916666666666666,
+      "api_attempts": 14,
+      "failed_api_calls": 2,
+      "successful_api_latency_ms": {
+        "n": 12,
+        "p50": 1111.2096000579186,
+        "p95": 2602.305380010511,
+        "max": 3308.0601000692695
+      }
+    }
+  ],
+  "baselines": {
+    "raw_hits": 5,
+    "history_concat_hits": 12,
+    "cases": 12
+  }
+}

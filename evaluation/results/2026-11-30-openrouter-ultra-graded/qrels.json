@@ -1,0 +1,83 @@
+{
+  "corpus_sha256": "9b19d626e3f1c4d7f28f7d5e9610c7275811d7dc7a5740e89a3a9d0180568ded",
+  "scope": "pooled",
+  "assessor_type": "llm",
+  "assessor": "openai-compatible/nvidia/nemotron-3-ultra-550b-a55b:free automated relevance judge",
+  "status": "unreviewed",
+  "queries": {
+    "in-01": {
+      "row:338": null,
+      "row:339": null,
+      "row:340": null,
+      "row:341": null,
+      "row:342": null,
+      "row:360": null,
+      "row:588": null
+    },
+    "in-09": {
+      "row:460": 1,
+      "row:464": 1,
+      "row:608": 1,
+      "row:609": 3,
+      "row:611": 2,
+      "row:612": 0,
+      "row:646": 1
+    },
+    "in-15": {
+      "row:713": null,
+      "row:714": null,
+      "row:715": null,
+      "row:716": null,
+      "row:718": null,
+      "row:721": null,
+      "row:722": null,
+      "row:723": null,
+      "row:725": null
+    },
+    "in-25": {
+      "row:463": 2,
+      "row:464": 3,
+      "row:465": 3,
+      "row:475": 1,
+      "row:476": 0,
+      "row:477": 0,
+      "row:608": 1,
+      "row:622": 0
+    },
+    "in-27": {
+      "row:3": 1,
+      "row:4": 3,
+      "row:5": 3,
+      "row:6": 2,
+      "row:9": 0,
+      "row:16": 2
+    },
+    "in-33": {
+      "row:172": null,
+      "row:173": null,
+      "row:174": null,
+      "row:180": null,
+      "row:181": null,
+      "row:182": null,
+      "row:190": null
+    },
+    "in-39": {
+      "row:133": 0,
+      "row:267": 1,
+      "row:268": 2,
+      "row:269": 2,
+      "row:270": 3,
+      "row:283": 0,
+      "row:288": 3
+    },
+    "in-51": {
+      "row:59": 1,
+      "row:62": 3,
+      "row:63": 3,
+      "row:89": 0,
+      "row:91": 0,
+      "row:92": 0,
+      "row:99": 2
+    }
+  }
+}

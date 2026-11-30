@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "experiment": "graded_retrieval",
+  "status": "partial",
+  "scope": "LLM-generated pooled judgments on only fully validated queries. Nonrandom partial subset; not an overall benchmark or human validation.",
+  "attempted_queries": 8,
+  "labeled_queries": 4,
+  "pooled_documents": 27,
+  "excluded_query_ids": [
+    "in-09",
+    "in-15",
+    "in-25",
+    "in-39"
+  ],
+  "errors": [
+    {
+      "id": "in-09",
+      "error_type": "ValueError"
+    },
+    {
+      "id": "in-15",
+      "error_type": "ValueError"
+    },
+    {
+      "id": "in-25",
+      "error_type": "ValueError"
+    },
+    {
+      "id": "in-39",
+      "error_type": "ClientError"
+    }
+  ],
+  "strategies": {
+    "scoped": {
+      "schema_version": 1,
+      "experiment": "graded_retrieval",
+      "k": 5,
+      "n": 4,
+      "scope": "pooled",
+      "assessor": "Gemini automated judge; validated partial subset",
+      "assessor_type": "llm",
+      "averages": {
+        "recall": {
+          "value": 0.8452380952380952,
+          "denominator": 4
+        },
+        "reciprocal_rank": {
+          "value": 1.0,
+          "denominator": 4
+        },
+        "ndcg": {
+          "value": 0.8839453532780663,
+          "denominator": 4
+        },
+        "judged_fraction": {
+          "value": 1.0,
+          "denominator": 4
+        }
+      },
+      "per_query": {
+        "in-01": {
+          "k": 5,
+          "hit": 1,
+          "recall": 0.8333333333333334,
+          "reciprocal_rank": 1.0,
+          "ndcg": 0.7078883128159497,
+          "judged_fraction": 1.0,
+          "relevant_judged": 6,
+          "retrieved": 5
+        },
+        "in-27": {
+          "k": 5,
+          "hit": 1,
+          "recall": 0.8333333333333334,
+          "reciprocal_rank": 1.0,
+          "ndcg": 0.9223177872949659,
+          "judged_fraction": 1.0,
+          "relevant_judged": 6,
+          "retrieved": 5
+        },
+        "in-33": {
+          "k": 5,
+          "hit": 1,
+          "recall": 0.7142857142857143,
+          "reciprocal_rank": 1.0,
+          "ndcg": 0.9480968463600803,
+          "judged_fraction": 1.0,
+          "relevant_judged": 7,
+          "retrieved": 5
+        },
+        "in-51": {
+          "k": 5,
+          "hit": 1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg": 0.9574784666412693,
+          "judged_fraction": 1.0,
+          "relevant_judged": 4,
+          "retrieved": 5
+        }
+      },
+      "note": "Unjudged documents have zero gain; pooled recall is recall over known relevant judgments, not all relevant corpus documents."
+    },
+    "bm25": {
+      "schema_version": 1,
+      "experiment": "graded_retrieval",
+      "k": 5,
+      "n": 4,
+      "scope": "pooled",
+      "assessor": "Gemini automated judge; validated partial subset",
+      "assessor_type": "llm",
+      "averages": {
+        "recall": {
+          "value": 0.6785714285714286,
+          "denominator": 4
+        },
+        "reciprocal_rank": {
+          "value": 1.0,
+          "denominator": 4
+        },
+        "ndcg": {
+          "value": 0.8575306697602634,
+          "denominator": 4
+        },
+        "judged_fraction": {
+          "value": 1.0,
+          "denominator": 4
+        }
+      },
+      "per_query": {
+        "in-01": {
+          "k": 5,
+          "hit": 1,
+          "recall": 0.6666666666666666,
+          "reciprocal_rank": 1.0,
+          "ndcg": 0.9305087405936502,
+          "judged_fraction": 1.0,
+          "relevant_judged": 6,
+          "retrieved": 5
+        },
+        "in-27": {
+          "k": 5,
+          "hit": 1,
+          "recall": 0.8333333333333334,
+          "reciprocal_rank": 1.0,
+          "ndcg": 1.0,
+          "judged_fraction": 1.0,
+          "relevant_judged": 6,
+          "retrieved": 5
+        },
+        "in-33": {
+          "k": 5,
+          "hit": 1,
+          "recall": 0.7142857142857143,
+          "reciprocal_rank": 1.0,
+          "ndcg": 0.8627755259802693,
+          "judged_fraction": 1.0,
+          "relevant_judged": 7,
+          "retrieved": 5
+        },
+        "in-51": {
+          "k": 5,
+          "hit": 1,
+          "recall": 0.5,
+          "reciprocal_rank": 1.0,
+          "ndcg": 0.6368384124671341,
+          "judged_fraction": 1.0,
+          "relevant_judged": 4,
+          "retrieved": 5
+        }
+      },
+      "note": "Unjudged documents have zero gain; pooled recall is recall over known relevant judgments, not all relevant corpus documents."
+    }
+  },
+  "source_run": "evaluation/results/2026-11-30-graded-retrieval",
+  "usage": null,
+  "manifest": {
+    "created_utc": "2026-11-30T05:27:22.357989+00:00",
+    "git_commit": "6ae61c8a4075620ba2187aecb7482a6e9adf0de6",
+    "git_dirty": true,
+    "source_sha256": {
+      "evaluation/results/2026-11-30-graded-retrieval/report.json": "16031511ebe34fecfa9e85e88d99cbd5bb23fd54f51cf783104f895745bb45d3",
+      "evaluation/results/2026-11-30-graded-retrieval/judgments.json": "2f7b9d88156baf0af9a66c0cea8205484c14bd61049cb1f116e0a1b5e047c8c3",
+      "evaluation/results/2026-11-30-graded-retrieval/worksheet.json": "10e8acaad0381f7957d06d8de5fe2e624b06ca740165558316644bbbbef5419a",
+      "evaluation/results/2026-11-30-graded-retrieval/scoped-run.json": "0c233911ecdfb8cfeacb17719d851f2622438e1a33a932dcda68e0484da43f94",
+      "evaluation/results/2026-11-30-graded-retrieval/bm25-run.json": "681e638dad74753cd9e186273e3da2c7fc01a2e1e48abf34e122909cca1b3fc2",
+      "evaluation/metrics.py": "db189bf1e030ca1756afc3850d1e4b3aec2f1eab2d33eed05e63a1452dce59e6",
+      "evaluation/pooled_judgments.py": "77b582c6d7cebad54a615e2981c21f3c1d2db79c8a0a99ad0ea51140acfbab44"
+    },
+    "python": "3.14.5",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 20,
+    "packages": {
+      "numpy": "2.5.3",
+      "faiss-cpu": "1.15.1",
+      "fastembed": "0.8.1",
+      "onnxruntime": "1.30.0",
+      "tokenizers": "0.23.2"
+    }
+  }
+}

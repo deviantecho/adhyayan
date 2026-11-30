@@ -1,0 +1,117 @@
+{
+  "schema_version": 2,
+  "completion": {
+    "planned": 12,
+    "completed": 12,
+    "attempted": 12,
+    "status": "complete",
+    "blocked_reason": null
+  },
+  "config": {
+    "protocol": "source-excerpt-ids-v2",
+    "experiment": "faithfulness",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "openai-compatible",
+    "endpoint": "https://openrouter.ai/api/v1",
+    "request_options": {
+      "extra_body": {
+        "reasoning": {
+          "enabled": false
+        }
+      }
+    },
+    "min_interval_seconds": 4.0,
+    "generation_tokens": 4096,
+    "judge_tokens": 8192,
+    "rewrite_tokens": 192,
+    "timeout_seconds": 120.0,
+    "same_model_bias": true,
+    "production_rag_function": true,
+    "seed_answers": "evaluation\\results\\2026-11-30-openrouter-ultra-faithfulness",
+    "seed_sha256": {
+      "report.json": "235e8c3a2b2c9fec65125f2617bb86f0c3403971d326f058ef67a6bd6152a0d2",
+      "per-query.jsonl": "72e270626a25df937698c693334578343c0f8f40e06270fb27d94efb552e15c6",
+      "calls.jsonl": "6291cfa0c2b6a9543cc6c2c6d5dd34256c739f05dc9eec445bfe944c91528248"
+    },
+    "generation_policy": "Reuse completed source answers at their original cap; regenerate failed cases at 4096. All cases receive fresh source-ID judgments.",
+    "completion_protocol": "short-excerpt-alias-repair-and-refusal-controls-v2",
+    "inherited_run": "evaluation/results/2026-11-30-completion-v2-ultra-faithfulness",
+    "inherited_sha256": {
+      "checkpoint.json": "793b4120c4f84f0d7b72a6f7c8297d26ed319aa16157284c9092c84ea2602f4b",
+      "report.json": "a7a7a01aab35c9eeb97f37e37f4ed1f8cc2332f2d5ba4c8efe2069dcfe81f45e",
+      "calls.jsonl": "718c478bbbfcf1a3e3df4316660e81f7a7ef40a0bfd7d9e3ddfc8abdf79b8d9f"
+    }
+  },
+  "usage": {
+    "attempts": 16,
+    "successes": 16,
+    "priced_calls": 0,
+    "total_estimated_cost_usd": null,
+    "known_estimated_cost_usd": null,
+    "prompt_tokens": 47395,
+    "output_tokens": 15247,
+    "reported_models": [
+      "nvidia/nemotron-3-ultra-550b-a55b:free"
+    ],
+    "pricing_sha256": null,
+    "note": "Gateway-reported token counts and model IDs; upstream identity/settings not independently attested. Gateway billing is unverified, so cost is unknown, not zero. Completion tokens already include any reported reasoning tokens. API costs include all saved attempts. Wall timings may include deliberate request pacing. Same-model judging is not independent human validation. Includes inherited calls from the explicitly linked source run; copied records are not new API measurements. This report is an offline metric recomputation of the linked source run, not new API usage.",
+    "provider": "openai-compatible",
+    "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "endpoint": "https://openrouter.ai/api/v1",
+    "usage_reported_calls": 16,
+    "provider_reported_cost_calls": 16,
+    "provider_reported_cost_usd": 0,
+    "known_provider_reported_cost_usd": 0
+  },
+  "manifest": {
+    "created_utc": "2026-11-30T14:25:02.482772+00:00",
+    "git_commit": "6ae61c8a4075620ba2187aecb7482a6e9adf0de6",
+    "git_dirty": true,
+    "source_sha256": {
+      "evaluation/results/2026-11-30-completed-v3-ultra-faithfulness/report.json": "89556c3d5e2bc76f5de01c12ead201ed100219537ab3c5dae9e9ee2bc95f5360",
+      "evaluation/results/2026-11-30-completed-v3-ultra-faithfulness/per-query.json": "34154fffa5494b52cc6161f5c3f0c4418e70e285621f8243adccdc4c1d9e3b30",
+      "evaluation/results/2026-11-30-completed-v3-ultra-faithfulness/calls.jsonl": "718c478bbbfcf1a3e3df4316660e81f7a7ef40a0bfd7d9e3ddfc8abdf79b8d9f",
+      "evaluation/faithfulness_report.py": "9145c6e2bb6c2cd3513273d86bc6600567c489d14d096f4e2a9822b29d817c76",
+      "evaluation/faithfulness.py": "fed401c7d159fcc9c8eaf0d47592819cc5b9bb5e48604b41ee5cc5db8a6cac07"
+    },
+    "python": "3.14.5",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 20,
+    "packages": {
+      "numpy": "2.5.3",
+      "faiss-cpu": "1.15.1",
+      "fastembed": "0.8.1",
+      "onnxruntime": "1.30.0",
+      "tokenizers": "0.23.2"
+    }
+  },
+  "experiment": "faithfulness",
+  "summary": {
+    "attempts": 12,
+    "generation_errors": 0,
+    "judged": 12,
+    "judge_errors": 0,
+    "substantive_answers": 8,
+    "judged_refusals": 4,
+    "claims": 70,
+    "supported_claims": 66,
+    "supported_claim_fraction": 0.9428571428571428,
+    "answers_with_unsupported_claim": 3,
+    "generation_ms": {
+      "n": 12,
+      "p50": 17662.974999984726,
+      "p95": 29499.6691249893,
+      "max": 32645.897099981084
+    },
+    "note": "Primary claim support includes only substantive answers. All refusal responses and their extracted claims are excluded from this score and retained separately. Same-model LLM judgments, not human-verified accuracy or a baseline reduction.",
+    "all_extracted_claims": 73,
+    "excluded_refusal_claims": 3,
+    "llm_judged_cases": 9,
+    "deterministic_refusal_controls": 3
+  },
+  "inherited_api_calls": 16,
+  "metric_definition": "substantive-answer-claims-only-v2",
+  "source_run": "evaluation/results/2026-11-30-completed-v3-ultra-faithfulness",
+  "recomputed_without_api_calls": true
+}

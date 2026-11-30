@@ -1,0 +1,45 @@
+{
+  "scope": "Offline explanation of original run failures. No labels or original results changed.",
+  "failures": [
+    {
+      "id": "in-01",
+      "stage": "judge",
+      "reason": "citation_pairing"
+    },
+    {
+      "id": "in-09",
+      "stage": "judge",
+      "reason": "citation_pairing"
+    },
+    {
+      "id": "in-15",
+      "stage": "judge",
+      "reason": "nonverbatim_or_invalid_source_quote"
+    },
+    {
+      "id": "in-27",
+      "stage": "judge",
+      "reason": "nonverbatim_or_invalid_source_quote"
+    },
+    {
+      "id": "in-33",
+      "stage": "generation",
+      "reason": "incomplete_completion"
+    },
+    {
+      "id": "in-39",
+      "stage": "judge",
+      "reason": "nonverbatim_or_invalid_source_quote"
+    },
+    {
+      "id": "in-51",
+      "stage": "judge",
+      "reason": "nonverbatim_or_invalid_source_quote"
+    },
+    {
+      "id": "out-12",
+      "stage": "judge",
+      "reason": "citation_pairing"
+    }
+  ]
+}

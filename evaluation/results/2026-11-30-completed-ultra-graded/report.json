@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "completion": {
+    "planned": 8,
+    "completed": 7,
+    "attempted": 8,
+    "status": "incomplete",
+    "blocked_reason": null
+  },
+  "config": {
+    "protocol": "source-excerpt-ids-v2",
+    "experiment": "graded",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "openai-compatible",
+    "endpoint": "https://openrouter.ai/api/v1",
+    "request_options": {
+      "extra_body": {
+        "reasoning": {
+          "enabled": false
+        }
+      }
+    },
+    "min_interval_seconds": 4.0,
+    "generation_tokens": 4096,
+    "judge_tokens": 8192,
+    "rewrite_tokens": 192,
+    "timeout_seconds": 120.0,
+    "same_model_bias": false,
+    "production_rag_function": false,
+    "completion_protocol": "targeted-format-repair-and-refusal-controls-v1",
+    "inherited_run": "evaluation/results/2026-11-30-completion-v2-ultra-graded",
+    "inherited_sha256": {
+      "checkpoint.json": "eb1405c6319012647985ce96e07ab66e65581da9cd0fd6f58e5ccd29ca2ca6a5",
+      "report.json": "b5abab6303d9d09d5cbe26b3181e4c345586bd9baee1652794082b2fadd3d4e1",
+      "calls.jsonl": "35548577608c0f46ec04bd503f503c7223b18afa8f3f044307afed589b10c8b5"
+    }
+  },
+  "usage": {
+    "attempts": 10,
+    "successes": 10,
+    "priced_calls": 0,
+    "total_estimated_cost_usd": null,
+    "known_estimated_cost_usd": null,
+    "prompt_tokens": 60258,
+    "output_tokens": 8539,
+    "reported_models": [
+      "nvidia/nemotron-3-ultra-550b-a55b:free"
+    ],
+    "pricing_sha256": null,
+    "note": "Gateway-reported token counts and model IDs; upstream identity/settings not independently attested. Gateway billing is unverified, so cost is unknown, not zero. Completion tokens already include any reported reasoning tokens. API costs include all saved attempts. Wall timings may include deliberate request pacing. Same-model judging is not independent human validation. Includes inherited calls from the explicitly linked source run; copied records are not new API measurements.",
+    "provider": "openai-compatible",
+    "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "endpoint": "https://openrouter.ai/api/v1",
+    "usage_reported_calls": 10,
+    "provider_reported_cost_calls": 10,
+    "provider_reported_cost_usd": 0,
+    "known_provider_reported_cost_usd": 0
+  },
+  "manifest": {
+    "created_utc": "2026-11-30T13:49:56.220904+00:00",
+    "git_commit": "6ae61c8a4075620ba2187aecb7482a6e9adf0de6",
+    "git_dirty": true,
+    "source_sha256": {
+      "evaluation/complete_experiments.py": "e4b1601ce1804a7b077a008a2212b54d1ca8e6cea390643eea2b24f19e72a282",
+      "evaluation/evidence_spans.py": "a49fcdc1046e3e374472b27117784978ff858871e1a7b0b10feca50552f4c4d2",
+      "evaluation/model_client.py": "8189449a9793a14a34da716901a60dfd6f2006a9b985c3d22a27a8fe73ffb6dc",
+      "evaluation/faithfulness.py": "fed401c7d159fcc9c8eaf0d47592819cc5b9bb5e48604b41ee5cc5db8a6cac07",
+      "evaluation/metrics.py": "db189bf1e030ca1756afc3850d1e4b3aec2f1eab2d33eed05e63a1452dce59e6",
+      "evaluation/pooled_judgments.py": "ef38d59910ef28067a793b5c2d543aace353ae7b8faae297fb5cbc81b94d4550",
+      "evaluation/benchmark.py": "fc539a48316a90f057d9b524d4bbb8e5c39c76cec1b4a9d2d7de948c48c65026",
+      "evaluation/questions.json": "7f997cc8484087a644260349f3d5951db68d993ab12742382f9764405da065a7",
+      "evaluation/conversations.json": "764cbba4334504e7fe31a05a12783d4b0c0593c44cdc3df88683ce9b13b32438",
+      "scripts/rag_engine.py": "e9a292bd7de66d8e29628fe935e1c512e919f7b8ed71b3d8e37871d9e6c5d5bd",
+      "scripts/query_rewriting.py": "c4a60d20be849b7cc6e2ca560976485f5158fda2ddb207d867d92fc0b92085d5",
+      "scripts/retrieval.py": "0dc88865ac6503e7aa3ed23c1c2f58c62fd2b7a9d934b4f85f1a33cfbc37ff3a",
+      "scripts/answer_schema.py": "c590aa66c4f1fd71a340072446dd35da7abcd179324a754d181718140354db03",
+      "data/runtime_metadata.json": "9b19d626e3f1c4d7f28f7d5e9610c7275811d7dc7a5740e89a3a9d0180568ded",
+      "data/faiss_index.bin": "c401e7b8006230a7d81d8c64e62d97b55418be17d4375d078ca0fba03de67514",
+      "evaluation/results/2026-11-30-openrouter-ultra-graded/worksheet.json": "10e8acaad0381f7957d06d8de5fe2e624b06ca740165558316644bbbbef5419a",
+      "evaluation/results/2026-11-30-openrouter-ultra-graded/scoped-run.json": "0c233911ecdfb8cfeacb17719d851f2622438e1a33a932dcda68e0484da43f94",
+      "evaluation/results/2026-11-30-openrouter-ultra-graded/bm25-run.json": "681e638dad74753cd9e186273e3da2c7fc01a2e1e48abf34e122909cca1b3fc2",
+      "evaluation/finalize_audit.py": "5fe5ebe27074892ed42697bc8b01f58d6f282de8681bd35a9ebf4bb3d013ed04",
+      "evaluation/results/2026-11-30-completion-v2-ultra-graded/checkpoint.json": "eb1405c6319012647985ce96e07ab66e65581da9cd0fd6f58e5ccd29ca2ca6a5",
+      "evaluation/results/2026-11-30-completion-v2-ultra-graded/report.json": "b5abab6303d9d09d5cbe26b3181e4c345586bd9baee1652794082b2fadd3d4e1",
+      "evaluation/results/2026-11-30-completion-v2-ultra-graded/calls.jsonl": "35548577608c0f46ec04bd503f503c7223b18afa8f3f044307afed589b10c8b5"
+    },
+    "python": "3.14.5",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 20,
+    "packages": {
+      "numpy": "2.5.3",
+      "faiss-cpu": "1.15.1",
+      "fastembed": "0.8.1",
+      "onnxruntime": "1.30.0",
+      "tokenizers": "0.23.2"
+    }
+  },
+  "experiment": "graded_retrieval",
+  "status": "needs_labels",
+  "scope": "Automated pooled passage judgments with exact source-ID evidence. No human validation; only complete fixed sets are scored. Valid source-run labels are preserved; failed IDs receive explicitly logged targeted format correction without relaxing source validation.",
+  "attempted_queries": 8,
+  "labeled_queries": 7,
+  "pooled_documents": 58,
+  "errors": [
+    {
+      "id": "in-39",
+      "error_type": "ValueError"
+    }
+  ],
+  "strategies": null,
+  "inherited_api_calls": 9
+}
