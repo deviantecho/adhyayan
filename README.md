@@ -124,7 +124,7 @@ The system follows a Retrieval-Augmented Generation (RAG) architecture:
 ### Technical Implementation
 - **Subject Filtering**: Search within Science or Mathematics specifically
 - **Semantic Retrieval**: Questions match meaning, not just keywords
-- **FAISS Vector Search**: Fast similarity search over 785 knowledge chunks
+- **FAISS Vector Search**: Fast similarity search over the 783 retrieval-eligible textbook chunks (785 indexed vectors including 2 preliminary-page chunks excluded from retrieval)
 - **Chemical Equation Rendering**: Proper subscript formatting (H₂O, CO₂)
 - **Responsive Interface**: Works on desktop and mobile
 - **Friendly Error Handling**: Clear messages when the API is unavailable
