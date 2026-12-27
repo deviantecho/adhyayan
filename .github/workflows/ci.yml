@@ -21,3 +21,5 @@ jobs:
         run: python -m compileall -q api scripts evaluation start_api.py
       - name: Answer schema tests (offline, standard library only)
         run: python -m unittest test_answer_schema_normalization -v
+      - name: Runtime metadata tests (offline, standard library only)
+        run: python -m unittest test_runtime_metadata -v
