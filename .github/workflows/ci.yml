@@ -23,3 +23,5 @@ jobs:
         run: python -m unittest test_answer_schema_normalization -v
       - name: Runtime metadata tests (offline, standard library only)
         run: python -m unittest test_runtime_metadata -v
+      - name: Chunk text tests (offline, standard library only)
+        run: python -m unittest test_chunk_text -v

@@ -7,9 +7,6 @@ import json
 input_root = Path("data/clean_text")
 output_root = Path("data/chunks")
 
-output_root.mkdir(exist_ok=True)
-
-
 section_pattern = re.compile(
     r"^\d+\.\d+(\.\d+)?\s+[A-Z]"
 )
@@ -20,6 +17,12 @@ def split_into_subchunks(
     max_words=250,
     overlap=50
 ):
+
+    if max_words <= 0:
+        raise ValueError("max_words must be positive")
+    if not 0 <= overlap < max_words:
+        # An overlap at or beyond the window size would never advance.
+        raise ValueError("overlap must be at least 0 and smaller than max_words")
 
     words = text.split()
 
@@ -43,193 +46,200 @@ def split_into_subchunks(
 
     return chunks
 
-for subject_folder in input_root.iterdir():
 
-    if not subject_folder.is_dir():
-        continue
+def main():
+    output_root.mkdir(exist_ok=True)
 
-    chunks = []
+    for subject_folder in input_root.iterdir():
 
-    for txt_file in subject_folder.glob("*.txt"):
+        if not subject_folder.is_dir():
+            continue
 
-        text = txt_file.read_text(
-            encoding="utf-8",
-            errors="ignore"
-        )
+        chunks = []
 
-        raw_lines = text.splitlines()
+        for txt_file in subject_folder.glob("*.txt"):
 
-        # ----------------------------------
-        # Merge broken headings
-        # ----------------------------------
-
-        lines = []
-
-        i = 0
-
-        while i < len(raw_lines):
-
-            line = raw_lines[i].strip()
-
-            if section_pattern.match(line):
-
-                merged = line
-
-                j = i + 1
-
-                while (
-                    j < len(raw_lines)
-                    and raw_lines[j].strip()
-                    and not section_pattern.match(
-                        raw_lines[j].strip()
-                    )
-                    and len(
-                        raw_lines[j].strip()
-                    ) < 40
-                    and raw_lines[j].strip().isupper()
-                ):
-
-                    merged += (
-                        " "
-                        + raw_lines[j].strip()
-                    )
-
-                    j += 1
-
-                lines.append(merged)
-
-                i = j
-
-            else:
-
-                lines.append(line)
-
-                i += 1
-
-        # ----------------------------------
-        # Build chunks
-        # ----------------------------------
-
-        current_section = None
-
-        current_text = []
-
-        for line in lines:
-
-            line = line.strip()
-
-            if section_pattern.match(line):
-
-                if current_section:
-
-                    chunk_text = "\n".join(
-                        current_text
-                    )
-
-                    if len(
-                        chunk_text.strip()
-                    ) >= 50:
-
-                        subchunks = (
-                            split_into_subchunks(
-                                chunk_text
-                            )
-                        )
-
-                        for idx, subchunk in enumerate(
-                            subchunks,
-                            start=1
-                        ):
-
-                            chunks.append(
-                                {
-                                    "subject":
-                                        subject_folder.name,
-                                    "chapter_file":
-                                        txt_file.stem,
-                                    "section":
-                                        current_section,
-                                    "chunk_id":
-                                        idx,
-                                    "text":
-                                       current_section
-                                        + "\n\n"
-                                        + subchunk
-                                }
-                            )
-
-                current_section = line
-
-                current_text = []
-
-            else:
-
-                current_text.append(line)
-
-        # ----------------------------------
-        # Last section
-        # ----------------------------------
-
-        if current_section:
-
-            chunk_text = "\n".join(
-                current_text
+            text = txt_file.read_text(
+                encoding="utf-8",
+                errors="ignore"
             )
 
-            if len(
-                chunk_text.strip()
-            ) >= 50:
+            raw_lines = text.splitlines()
 
-                subchunks = (
-                    split_into_subchunks(
-                        chunk_text
-                    )
+            # ----------------------------------
+            # Merge broken headings
+            # ----------------------------------
+
+            lines = []
+
+            i = 0
+
+            while i < len(raw_lines):
+
+                line = raw_lines[i].strip()
+
+                if section_pattern.match(line):
+
+                    merged = line
+
+                    j = i + 1
+
+                    while (
+                        j < len(raw_lines)
+                        and raw_lines[j].strip()
+                        and not section_pattern.match(
+                            raw_lines[j].strip()
+                        )
+                        and len(
+                            raw_lines[j].strip()
+                        ) < 40
+                        and raw_lines[j].strip().isupper()
+                    ):
+
+                        merged += (
+                            " "
+                            + raw_lines[j].strip()
+                        )
+
+                        j += 1
+
+                    lines.append(merged)
+
+                    i = j
+
+                else:
+
+                    lines.append(line)
+
+                    i += 1
+
+            # ----------------------------------
+            # Build chunks
+            # ----------------------------------
+
+            current_section = None
+
+            current_text = []
+
+            for line in lines:
+
+                line = line.strip()
+
+                if section_pattern.match(line):
+
+                    if current_section:
+
+                        chunk_text = "\n".join(
+                            current_text
+                        )
+
+                        if len(
+                            chunk_text.strip()
+                        ) >= 50:
+
+                            subchunks = (
+                                split_into_subchunks(
+                                    chunk_text
+                                )
+                            )
+
+                            for idx, subchunk in enumerate(
+                                subchunks,
+                                start=1
+                            ):
+
+                                chunks.append(
+                                    {
+                                        "subject":
+                                            subject_folder.name,
+                                        "chapter_file":
+                                            txt_file.stem,
+                                        "section":
+                                            current_section,
+                                        "chunk_id":
+                                            idx,
+                                        "text":
+                                           current_section
+                                            + "\n\n"
+                                            + subchunk
+                                    }
+                                )
+
+                    current_section = line
+
+                    current_text = []
+
+                else:
+
+                    current_text.append(line)
+
+            # ----------------------------------
+            # Last section
+            # ----------------------------------
+
+            if current_section:
+
+                chunk_text = "\n".join(
+                    current_text
                 )
 
-                for idx, subchunk in enumerate(
-                    subchunks,
-                    start=1
-                ):
+                if len(
+                    chunk_text.strip()
+                ) >= 50:
 
-                    chunks.append(
-                        {
-                            "subject":
-                                subject_folder.name,
-                            "chapter_file":
-                                txt_file.stem,
-                            "section":
-                                current_section,
-                            "chunk_id":
-                                idx,
-                            "text":
-                                current_section
-                                + "\n\n"
-                                + subchunk
-                        }
+                    subchunks = (
+                        split_into_subchunks(
+                            chunk_text
+                        )
                     )
 
-    output_file = (
-        output_root
-        / f"{subject_folder.name}_chunks.json"
-    )
+                    for idx, subchunk in enumerate(
+                        subchunks,
+                        start=1
+                    ):
 
-    with open(
-        output_file,
-        "w",
-        encoding="utf-8"
-    ) as f:
+                        chunks.append(
+                            {
+                                "subject":
+                                    subject_folder.name,
+                                "chapter_file":
+                                    txt_file.stem,
+                                "section":
+                                    current_section,
+                                "chunk_id":
+                                    idx,
+                                "text":
+                                    current_section
+                                    + "\n\n"
+                                    + subchunk
+                            }
+                        )
 
-        json.dump(
-            chunks,
-            f,
-            indent=2,
-            ensure_ascii=False
+        output_file = (
+            output_root
+            / f"{subject_folder.name}_chunks.json"
         )
 
-    print(
-        f"Created {len(chunks)} chunks "
-        f"for {subject_folder.name}"
-    )
+        with open(
+            output_file,
+            "w",
+            encoding="utf-8"
+        ) as f:
 
-print("Chunking complete.")
+            json.dump(
+                chunks,
+                f,
+                indent=2,
+                ensure_ascii=False
+            )
 
+        print(
+            f"Created {len(chunks)} chunks "
+            f"for {subject_folder.name}"
+        )
+
+    print("Chunking complete.")
+
+
+if __name__ == "__main__":
+    main()
