@@ -46,7 +46,7 @@ Health check endpoint to verify the API is running and resources are loaded.
 ```json
 {
   "status": "healthy",
-  "timestamp": "2026-09-19T12:47:55.008499",
+  "timestamp": "2026-09-19T12:47:55.008499+00:00",
   "resources_loaded": true,
   "chunks_count": 785,
   "faiss_index_size": 785
@@ -55,7 +55,7 @@ Health check endpoint to verify the API is running and resources are loaded.
 
 **Fields:**
 - `status`: Always `"healthy"` when the endpoint responds
-- `timestamp`: UTC timestamp from `datetime.utcnow().isoformat()`
+- `timestamp`: Timezone-aware UTC timestamp from `datetime.now(timezone.utc).isoformat()` (includes the `+00:00` offset)
 - `resources_loaded`: `true` only if the Gemini client, FAISS index, and chunk metadata are all loaded
 - `chunks_count`: Number of loaded chunk metadata records (`0` if not loaded)
 - `faiss_index_size`: `index.ntotal` from the FAISS index (`0` if not loaded)
