@@ -25,3 +25,5 @@ jobs:
         run: python -m unittest test_runtime_metadata -v
       - name: Chunk text tests (offline, standard library only)
         run: python -m unittest test_chunk_text -v
+      - name: Query rewriting tests (offline, standard library only)
+        run: python -m unittest test_query_rewriting -v
