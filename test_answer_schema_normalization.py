@@ -221,5 +221,61 @@ Evaluate the result.
         ))
 
 
+    def test_unclosed_sections_are_repaired_not_rendered_raw(self):
+        # A truncated generation that never closes its markers must still
+        # populate the structured fields instead of leaking raw tags.
+        answer = normalize_response(
+            "<KEY_IDEA>A concept.<EXPLANATION>An explanation."
+        )
+
+        self.assertEqual(answer.keyIdea, "A concept.")
+        self.assertEqual(answer.explanation, "An explanation.")
+        self.assertEqual(answer.blocks, [])
+
+    def test_unclosed_example_and_equation_are_repaired(self):
+        answer = normalize_response(
+            "<KEY_IDEA>A concept.</KEY_IDEA>"
+            "<EXPLANATION>An explanation.</EXPLANATION>"
+            '<EXAMPLE title="Worked">Substitute the values.'
+            "<EQUATION>x + y = z"
+        )
+
+        self.assertEqual(len(answer.blocks), 1)
+        example = answer.blocks[0]
+        self.assertIsInstance(example, ExampleBlock)
+        self.assertEqual(example.title, "Worked")
+        self.assertEqual(
+            [type(block) for block in example.blocks],
+            [MarkdownBlock, EquationBlock],
+        )
+        self.assertEqual(example.blocks[1].content, "x + y = z")
+
+    def test_equation_closed_by_parent_section_is_repaired(self):
+        answer = normalize_response(
+            "<EXAMPLE>Before.<EQUATION>x = 1</EXAMPLE>After."
+        )
+
+        example = answer.blocks[0]
+        self.assertIsInstance(example, ExampleBlock)
+        self.assertEqual(example.blocks[-1].content, "x = 1")
+        self.assertEqual(answer.blocks[1].content, "After.")
+
+    def test_stray_closing_marker_is_dropped(self):
+        answer = normalize_response("Hello </EXAMPLE>world.")
+
+        self.assertEqual(len(answer.blocks), 1)
+        self.assertNotIn("</EXAMPLE>", answer.blocks[0].content)
+        self.assertIn("Hello", answer.blocks[0].content)
+        self.assertIn("world.", answer.blocks[0].content)
+
+    def test_empty_response_gets_fallback_instead_of_blank_block(self):
+        for raw in ("", "   \n\t  "):
+            answer = normalize_response(raw)
+            self.assertEqual(len(answer.blocks), 1)
+            self.assertEqual(
+                answer.blocks[0].content, "No response generated."
+            )
+
+
 if __name__ == "__main__":
     unittest.main()

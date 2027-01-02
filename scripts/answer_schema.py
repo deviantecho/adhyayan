@@ -97,6 +97,56 @@ EQUATION_PATTERN = re.compile(
     re.IGNORECASE
 )
 
+SEMANTIC_TAG_PATTERN = re.compile(
+    r'<(/?)(KEY_IDEA|EXPLANATION|EXAMPLE|EQUATION)\b[^>]*>',
+    re.IGNORECASE
+)
+
+# Sections sit at the top level of an answer; equations nest inside them.
+_SECTION_TAGS = {"KEY_IDEA", "EXPLANATION", "EXAMPLE"}
+
+
+def _repair_semantic_tags(raw_text: str) -> str:
+    """Close semantic markers the model left unclosed and drop stray closers.
+
+    A truncated or sloppy generation can omit closing markers (for example a
+    stream that ends inside <EXAMPLE>). Without repair those markers fall
+    through the extractors below and reach the frontend as raw text. Opening
+    a new section closes whatever is still open, an equation left open is
+    closed by its parent section or the next equation, and anything still
+    open at the end is closed there. Well-formed input is returned unchanged.
+    """
+    parts: List[str] = []
+    stack: List[str] = []
+    position = 0
+
+    for match in SEMANTIC_TAG_PATTERN.finditer(raw_text):
+        parts.append(raw_text[position:match.start()])
+        position = match.end()
+        closing, name = match.group(1), match.group(2).upper()
+
+        if match.group(0).endswith("/>"):
+            continue  # A self-closing marker carries no content.
+        if not closing:
+            if name in _SECTION_TAGS:
+                while stack:
+                    parts.append(f"</{stack.pop()}>")
+            elif stack and stack[-1] == "EQUATION":
+                parts.append(f"</{stack.pop()}>")
+            parts.append(match.group(0))
+            stack.append(name)
+        elif name in stack:
+            while stack[-1] != name:
+                parts.append(f"</{stack.pop()}>")
+            stack.pop()
+            parts.append(match.group(0))
+        # A closing marker with no matching opener is dropped, not rendered.
+
+    parts.append(raw_text[position:])
+    while stack:
+        parts.append(f"</{stack.pop()}>")
+    return "".join(parts)
+
 
 def _parse_equation_content(
     content: str
@@ -150,6 +200,7 @@ def parse_xml_response(raw_text: str) -> Answer:
 
     This is the ONLY place that parses XML. Frontend receives clean structure.
     """
+    raw_text = _repair_semantic_tags(raw_text)
     answer = Answer()
     leading_blocks: List[ContentBlock] = []
 
@@ -297,8 +348,11 @@ def parse_legacy_response(raw_text: str) -> Answer:
     if key_idea_match:
         answer.keyIdea = key_idea_match.group(1).strip()
 
-    # For legacy responses, treat entire content as markdown blocks
-    answer.blocks = [MarkdownBlock(content=raw_text)]
+    # For legacy responses, treat entire content as markdown blocks. An empty
+    # response gets no block so validate_answer supplies the fallback text
+    # instead of the frontend rendering a blank answer.
+    if raw_text.strip():
+        answer.blocks = [MarkdownBlock(content=raw_text)]
 
     return answer
 
@@ -334,6 +388,12 @@ def normalize_response(raw_text: str) -> Answer:
     Detects format (XML vs legacy) and routes to appropriate parser.
     Always returns a validated Answer object.
     """
+    if not raw_text or not raw_text.strip():
+        return validate_answer(Answer())
+
+    # Repair first so stray closing markers never reach the legacy path.
+    raw_text = _repair_semantic_tags(raw_text)
+
     # Recognize supported semantic opening tags regardless of marker case or attributes.
     has_xml = bool(re.search(
         r'<(?:KEY_IDEA|EXPLANATION|EXAMPLE|EQUATION)\b[^>]*>',
